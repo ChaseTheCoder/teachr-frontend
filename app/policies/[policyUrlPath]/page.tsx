@@ -51,11 +51,12 @@ export default function Policy({ params }: { params: { policyUrlPath: string }})
           {policyData?.type}
         </Typography>
 
-        <Typography 
-          variant="body2" 
-          color="text.secondary"
-          sx={{ mb: 4 }}
-        >
+        <Typography
+          variant="body2"
+          sx={{
+            color: "text.secondary",
+            mb: 4
+          }}>
           Last updated: {policyData?.last_updated && 
             format(new Date(policyData.last_updated), 'MMMM d, yyyy')}
         </Typography>

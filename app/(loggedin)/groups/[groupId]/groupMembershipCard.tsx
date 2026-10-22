@@ -1,7 +1,6 @@
-import { Box, Avatar, Typography, Popper, PopperPlacementType, IconButton, Fade, List, ListItemButton, Paper, CircularProgress } from "@mui/material";
+import { Box, Avatar, Typography, Popper, PopperPlacementType, IconButton, Fade, List, ListItemButton, Paper, CircularProgress, Button } from "@mui/material";
 import { IProfileBatch } from "../../../../types/types";
-import { DeleteOutline, MoreVert, PersonAdd, PersonRemove } from "@mui/icons-material";
-import { LoadingButton } from "@mui/lab";
+import { DeleteOutlined, MoreVert, PersonAdd, PersonRemove } from "@mui/icons-material";
 import TeacherAvatar from "../../../../components/post/avatar";
 import Link from "next/link";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -113,37 +112,39 @@ const MemberCard: React.FC<IMemberCard> = ({ member, groupId, profileId, isPendi
   return (
     <Box
       key={member.id}
-      display='flex'
-      flexDirection='row'
-      alignItems='center'
-      justifyContent='space-between'
-      gap={1}
-    >
+      sx={{
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 1
+      }}>
       <Box
-        display='flex'
-        flexDirection='row'
-        alignItems='center'
-        gap={1}
         sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 1,
           paddingY: 1,
           borderRadius: 4,
           bgcolor: '#ffffff',
           width: '100%',
+
           '&:hover': {
             cursor: 'pointer',
             bgcolor: '#fafafa'
           }
-        }}
-      >
+        }}>
         <Link
           href={`/profile/${member.id}`}
         >
           <Box
-            display='flex'
-            flexDirection='row'
-            alignItems='center'
-            width='fit-content'
-          >
+            sx={{
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'center',
+              width: 'fit-content'
+            }}>
             <TeacherAvatar
               verified={member.verified}
               profilePicUrl={member.profile_pic_url}
@@ -156,9 +157,10 @@ const MemberCard: React.FC<IMemberCard> = ({ member, groupId, profileId, isPendi
               }}
             >
               <Typography
-                sx={{ fontSize: { xs: 14, sm: 16 } }}
-                fontWeight='bold'
-              >
+                sx={{
+                  fontWeight: 'bold',
+                  fontSize: { xs: 14, sm: 16 }
+                }}>
                 {member.teacher_name}
               </Typography>
               <Typography
@@ -173,13 +175,14 @@ const MemberCard: React.FC<IMemberCard> = ({ member, groupId, profileId, isPendi
       </Box>
       { isPending && (
         <Box
-          display='flex'
-          flexDirection='row'
-          alignItems='center'
-          gap={{ xs: 2, md: 6 }}
-          mr={1}
-        >
-          <LoadingButton
+          sx={{
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: { xs: 2, md: 6 },
+            mr: 1
+          }}>
+          <Button
             color='success'
             startIcon={<PersonAdd />}
             sx={{
@@ -197,8 +200,8 @@ const MemberCard: React.FC<IMemberCard> = ({ member, groupId, profileId, isPendi
             disabled={isDisabledAccept}
           >
             Accept
-          </LoadingButton>
-          <LoadingButton
+          </Button>
+          <Button
             color='error'
             startIcon={<PersonRemove />}
             sx={{
@@ -216,7 +219,7 @@ const MemberCard: React.FC<IMemberCard> = ({ member, groupId, profileId, isPendi
             disabled={isDisabledReject}
           >
             Reject
-          </LoadingButton>
+          </Button>
         </Box>
       )}
       { (!isPending && isAdmin) && (
@@ -243,8 +246,10 @@ const MemberCard: React.FC<IMemberCard> = ({ member, groupId, profileId, isPendi
                       {isLoadingRemove ? (
                         <CircularProgress size={20} color="error" />
                       ) : (
-                        <DeleteOutline fontSize='small'/>
-                      )}  <Typography fontSize='small'>{isLoadingRemove ? 'Removing...' : 'Remove User'}</Typography>
+                        <DeleteOutlined fontSize='small'/>
+                      )}  <Typography sx={{
+                      fontSize: 'small'
+                    }}>{isLoadingRemove ? 'Removing...' : 'Remove User'}</Typography>
                     </ListItemButton>
                   </List>
                 </Paper>

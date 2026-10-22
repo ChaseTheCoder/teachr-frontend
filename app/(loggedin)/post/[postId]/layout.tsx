@@ -33,7 +33,11 @@ export default function PostLayout({
   
   return (
     <Grid container spacing={1}>
-      <Grid item xs={12} md={10}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 10
+        }}>
         <UserPost
           postId={params.postId}
           currentUserId={profileData?.id}

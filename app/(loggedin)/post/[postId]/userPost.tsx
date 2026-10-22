@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react';
 import MoreVert from '@mui/icons-material/MoreVert';
 import { deleteData, getData } from '../../../../services/authenticatedApiCalls';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { DeleteOutline } from '@mui/icons-material';
+import { DeleteOutlined } from '@mui/icons-material';
 import Link from 'next/link';
 import Post404 from './not-found';
 import { timeAgo } from '../../../../utils/time';
@@ -95,16 +95,23 @@ export default function UserPost({ postId, currentUserId }: Props) {
   };
 
   if (isLoading || isLoadingProfile || !profile) return (
-    <Box sx={{ display: 'flex', flexDirection: 'column' }} gap={1}>
+    <Box
+      sx={{
+        gap: 1,
+        display: 'flex',
+        flexDirection: 'column'
+      }}>
       <Skeleton variant='rectangular' height={80} />
     </Box>
-  )
+  );
 
   if (isError || !post) return <Post404 />;
 
   return (
     <Box
-      sx={{ 
+      key={post.id}
+      sx={{
+        gap: 1,
         paddingX: 2,
         paddingY: 1.5,
         marginBottom: 1.5,
@@ -112,10 +119,7 @@ export default function UserPost({ postId, currentUserId }: Props) {
         bgcolor: '#ffffff',
         display: 'flex',
         flexDirection: 'column'
-      }}
-      key={post.id}
-      gap={1}
-    >
+      }}>
       <Box
         sx={{
           display: 'flex',
@@ -144,7 +148,11 @@ export default function UserPost({ postId, currentUserId }: Props) {
             />
             <Box sx={{ display: 'flex', flexDirection: 'column' }}>
               <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
-                <Typography sx={{ fontSize: { xs: 12, sm: 14 } }} fontWeight='bold'>{profile.teacher_name ?? 'User not found'}</Typography>
+                <Typography
+                  sx={{
+                    fontWeight: 'bold',
+                    fontSize: { xs: 12, sm: 14 }
+                  }}>{profile.teacher_name ?? 'User not found'}</Typography>
                 <Typography sx={{ fontSize: { xs: 12, sm: 14 }, paddingLeft: 1 }} color='textSecondary'>{profile.title ?? ''}</Typography>
               </Box>
               <Typography sx={{ fontSize: { xs: 10, sm: 12 } }} color='textSecondary'>{timeAgo(post.timestamp)}</Typography>
@@ -159,13 +167,18 @@ export default function UserPost({ postId, currentUserId }: Props) {
       </Box>
       <Box
         sx={{
+          gap: 1,
           display: 'flex',
           flexDirection: 'column',
-          width: '100%',
-        }}
-        gap={1}
-      >
-        <Typography variant='h2' component='h1' sx={{ fontSize: { xs: 22, sm: 26 } }} fontWeight='bold'>{post.title}</Typography>
+          width: '100%'
+        }}>
+        <Typography
+          variant='h2'
+          component='h1'
+          sx={{
+            fontWeight: 'bold',
+            fontSize: { xs: 22, sm: 26 }
+          }}>{post.title}</Typography>
         {post.body && (() => {
           const postBody = post.body.replace(/<a /g, '<a target="_blank" rel="noopener noreferrer" ');
           return (
@@ -215,7 +228,9 @@ export default function UserPost({ postId, currentUserId }: Props) {
                   sx={{ padding: 1, gap: 3 }}
                   onClick={() => handleDeletePost()}
                 >
-                  <DeleteOutline fontSize='small'/>   <Typography fontSize='small'>Delete Post</Typography>
+                  <DeleteOutlined fontSize='small'/>   <Typography sx={{
+                  fontSize: 'small'
+                }}>Delete Post</Typography>
                 </ListItemButton>
               </List>
             </Paper>
@@ -223,5 +238,5 @@ export default function UserPost({ postId, currentUserId }: Props) {
         )}
       </Popper>
     </Box>
-  )
+  );
 }

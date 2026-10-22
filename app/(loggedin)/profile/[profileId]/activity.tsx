@@ -17,12 +17,21 @@ type ActivityProps = {
 const NoActivity: React.FC = () => {
   return (
     <Surface>
-      <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', height: '100%', padding: '3rem' }} gap={2} >
+      <Box
+        sx={{
+          gap: 2,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          alignItems: 'center',
+          height: '100%',
+          padding: '3rem'
+        }}>
         <HistoryEduIcon fontSize='large' />
         <Typography color='textSecondary'>No Posts or Comments Yet</Typography>
       </Box>
     </Surface>
-  )
+  );
 }
 
 
@@ -49,13 +58,18 @@ export const Activity: React.FC<ActivityProps> = ({ profileId, profileData }: { 
   );
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column' }} gap={1}>
-        { (posts && posts.length > 0) ? 
-          posts.map((post) => (
-            <Post key={post.id} post={post} profile={profileData} />
-          )) :
-          <NoActivity />
-        }
+    <Box
+      sx={{
+        gap: 1,
+        display: 'flex',
+        flexDirection: 'column'
+      }}>
+      { (posts && posts.length > 0) ? 
+        posts.map((post) => (
+          <Post key={post.id} post={post} profile={profileData} />
+        )) :
+        <NoActivity />
+      }
     </Box>
   );
 };

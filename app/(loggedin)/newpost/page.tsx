@@ -7,7 +7,6 @@ import { getData, postOrPatchData } from '../../../services/authenticatedApiCall
 import Surface from "../../../components/surface/Surface";
 import { useUser } from "@auth0/nextjs-auth0/client";
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { LoadingButton } from '@mui/lab';
 import { IGrade, IProfile } from '../../../types/types';
 import { getDataNoToken } from '../../../services/unauthenticatedApiCalls';
 import { useSearchParams } from 'next/navigation';
@@ -137,22 +136,37 @@ export default function NewPost() {
 
   if (isLoadingUser || isLoadingProfile) return (
     <Grid container spacing={1}>
-      <Grid item xs={12} md={9}>
-        <Box sx={{ display: 'flex', flexDirection: 'column' }} gap={1}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 9
+        }}>
+        <Box
+          sx={{
+            gap: 1,
+            display: 'flex',
+            flexDirection: 'column'
+          }}>
           <Skeleton variant='rectangular' height={80} />
         </Box>
       </Grid>
     </Grid>
-  )
+  );
 
   if(!auth0Id && !profileData) return (
     <Grid container spacing={1}>
-      <Grid item xs={12} md={9}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 9
+        }}>
         <Surface>
           <Typography variant='h4' component='h1' gutterBottom>
             Create a Public Post
           </Typography>
-          <Typography variant='body1' component='p' gutterBottom paddingBottom={3}>
+          <Typography variant='body1' component='p' gutterBottom sx={{
+            paddingBottom: 3
+          }}>
             You need to create an account in order to post.
           </Typography>
           <Button
@@ -170,7 +184,11 @@ export default function NewPost() {
   );
   if(auth0Id && !profileData) return (
     <Grid container spacing={1}>
-      <Grid item xs={12} md={9}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 9
+        }}>
         <Surface>
           <Typography variant='h4' component='h1' gutterBottom>
             Create a Public Post
@@ -196,13 +214,19 @@ export default function NewPost() {
 
   return (
     <Grid container spacing={1}>
-      <Grid item xs={12} md={9}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 9
+        }}>
         <Surface>
           <PostType
             groupData={groupData ?? null}
           />
           <form onSubmit={handleSubmit}>
-          <Box mb={2}>
+          <Box sx={{
+            mb: 2
+          }}>
             <TextField
             color='success'
             variant='outlined'
@@ -220,7 +244,14 @@ export default function NewPost() {
             }}
             value={body}
           />
-          <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }} mb={2} mt={2}>
+          <Box
+            sx={{
+              mb: 2,
+              mt: 2,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start'
+            }}>
             <Button
               variant="text"
               color="success"
@@ -230,7 +261,9 @@ export default function NewPost() {
             >
               {selectedGrades.length > 0 ? 'Unselect All Grades' : 'Select All Grades'}
             </Button>
-            <Box flexDirection='row'>
+            <Box sx={{
+              flexDirection: 'row'
+            }}>
               {gradesData && gradesData.map(grade => {
               const isSelected = selectedGrades.includes(grade.id);
               return (
@@ -252,7 +285,9 @@ export default function NewPost() {
               })}
             </Box>
           </Box>
-            <Box mb={1}>
+            <Box sx={{
+              mb: 1
+            }}>
               <TextField
                 inputRef={tagInputRef}
                 color='success'
@@ -270,17 +305,29 @@ export default function NewPost() {
                 fullWidth
               />
             </Box>
-          <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 1 }} mb={2}>
+          <Box
+            sx={{
+              mb: 2,
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 1
+            }}>
             {tags.length > 0 ?
               tags.map(tag => {
                   return <Chip label={tag.tag} key={tag.id} size='small' onDelete={() => handleDeletechip(tag.id)} />
                 }) :
-              <Typography fontSize={14} color='textSecondary' ml={1}>
+              <Typography
+                color='textSecondary'
+                sx={{
+                  fontSize: 14,
+                  ml: 1
+                }}>
                 Type out a tag and hit &apos;Enter&apos; so others can find your post.
               </Typography>
             }
           </Box>
-          <LoadingButton
+          <Button
             type='submit'
             variant='contained'
             color='success'
@@ -289,12 +336,18 @@ export default function NewPost() {
             sx={{ marginTop: .5 }}
           >
             Post
-          </LoadingButton>
+          </Button>
           </form>
         </Surface>
       </Grid>
       { groupData &&
-        <Grid item display={{ xs: 'none', sm: 'none', md: 'block' }} md={3}>
+        <Grid
+          size={{
+            md: 3
+          }}
+          sx={{
+            display: { xs: 'none', sm: 'none', md: 'block' }
+          }}>
           <GroupAbout
             about={groupData.about}
             rules={groupData.rules}

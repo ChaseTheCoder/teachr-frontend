@@ -28,9 +28,12 @@ const CopyEmail: React.FC = () => {
         variant="body1"
         color="primary"
         onClick={handleClick}
-        sx={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}
-        fontSize={12}
-      >
+        sx={{
+          fontSize: 12,
+          cursor: 'pointer',
+          display: 'flex',
+          alignItems: 'center'
+        }}>
         <EmailIcon sx={{ marginRight: 1 }} fontSize='small' />
         chasesheaff@teacher-lounge.com
       </Typography>

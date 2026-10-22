@@ -29,7 +29,8 @@ export default function GroupCard({ group }: { group: IGroup }) {
   return (
     <Link key={`feed-groups-${group.id}`} href={`/groups/${group.id}`} passHref>
       <Box
-        sx={{ 
+        sx={{
+          gap: .5,
           paddingX: 2,
           paddingY: 1.5,
           borderRadius: 4,
@@ -37,13 +38,12 @@ export default function GroupCard({ group }: { group: IGroup }) {
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-start',
+
           '&:hover': {
             cursor: 'pointer',
             bgcolor: '#fafafa'
           }
-        }}
-        gap={.5}
-      >
+        }}>
         <Box
           sx={{
             display: 'flex',
@@ -54,7 +54,11 @@ export default function GroupCard({ group }: { group: IGroup }) {
             sx={{ width: { xs: 30, md: 35 }, height: { xs: 30, md: 35 }, marginRight: '.5rem' }}
             src={imageUrl}
           />
-          <Typography sx={{ fontSize: { xs: 16, sm: 18 } }} fontWeight='bold'>{group.title}</Typography>
+          <Typography
+            sx={{
+              fontWeight: 'bold',
+              fontSize: { xs: 16, sm: 18 }
+            }}>{group.title}</Typography>
         </Box>
         <Box
           sx={{

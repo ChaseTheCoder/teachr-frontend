@@ -9,29 +9,29 @@ const GroupAbout: React.FC<GroupAboutProps> = ({about, rules}) => {
   return (
     <Box
       sx={{
+        gap: .5,
         paddingX: 2,
         paddingY: 1.5,
         borderRadius: 4,
         bgcolor: '#ffffff',
         display: 'flex',
-        flexDirection: 'column',
-      }}
-      gap={.5}
-    >
+        flexDirection: 'column'
+      }}>
       <Typography
         variant='h2'
         sx={{
+          fontWeight: 'bold',
           fontSize: { xs: 12, sm: 14 },
           width: '100%',
           marginBottom: .5
-        }}
-        fontWeight='bold'
-      >
+        }}>
         About this group
       </Typography>
       <Typography
-        fontSize={{xs: 12, md: 14}}
         color='textSecondary'
+        sx={{
+          fontSize: {xs: 12, md: 14}
+        }}
       >
         {about}
       </Typography>
@@ -40,13 +40,12 @@ const GroupAbout: React.FC<GroupAboutProps> = ({about, rules}) => {
           <Typography
             variant='h2'
             sx={{
+              fontWeight: 'bold',
               fontSize: { xs: 12, sm: 14 },
               width: '100%',
               marginTop: 2,
               marginBottom: .5
-            }}
-            fontWeight='bold'
-          >
+            }}>
             Group Rules
           </Typography>
           <Box

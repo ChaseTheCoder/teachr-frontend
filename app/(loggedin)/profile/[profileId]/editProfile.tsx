@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Surface from '../../../../components/surface/Surface';
-import { LoadingButton } from '@mui/lab';
-import { Box, Divider, Skeleton, TextField, Typography } from '@mui/material';
+import { Box, Divider, Skeleton, TextField, Typography, Button } from '@mui/material';
 import { getData, postOrPatchData } from '../../../../services/authenticatedApiCalls';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useUser } from '@auth0/nextjs-auth0/client';
@@ -135,7 +134,12 @@ export default function EditProfile({ auth0Id, signUpPage }: props) {
   
   return (
     <Surface>
-      <Box sx={{ display: 'flex', flexDirection: 'column' }} gap={3}>
+      <Box
+        sx={{
+          gap: 3,
+          display: 'flex',
+          flexDirection: 'column'
+        }}>
         {pageLoading ?
           <>
             <Skeleton variant='text' sx={{ height: '50px' }} />
@@ -152,9 +156,10 @@ export default function EditProfile({ auth0Id, signUpPage }: props) {
             }
             <Typography
               variant='h2'
-              fontWeight='bold'
-              sx={{ fontSize: '22px'}}
-            >
+              sx={{
+                fontWeight: 'bold',
+                fontSize: '22px'
+              }}>
               Displayed Information
             </Typography>
             <TextField 
@@ -199,7 +204,7 @@ export default function EditProfile({ auth0Id, signUpPage }: props) {
             />
           </>
       }
-      <LoadingButton
+      <Button
         color='success'
         variant='contained'
         disabled={disableUpdate && !isLoadingProfileData}
@@ -209,7 +214,7 @@ export default function EditProfile({ auth0Id, signUpPage }: props) {
         sx={{ width: 'fit-content' }}
         >
         { newProfile ? 'Create Profile' : 'Update Profile' }
-      </LoadingButton>
+      </Button>
       </Box>
     </Surface>
   );

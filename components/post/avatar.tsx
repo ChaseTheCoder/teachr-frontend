@@ -18,8 +18,15 @@ const TeacherAvatar: React.FC<TeacherAvatarProps> = ({ verified, profilePicUrl, 
 
   const size = 64;
   return (
-    <Box display='inline-flex'>
-      <Box position="relative" display="inline-block" sx={{ overflow: 'visible' }}>
+    <Box sx={{
+      display: 'inline-flex'
+    }}>
+      <Box
+        sx={{
+          position: "relative",
+          display: "inline-block",
+          overflow: 'visible'
+        }}>
         {verified &&
           <>
             <div 

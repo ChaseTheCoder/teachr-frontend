@@ -92,7 +92,13 @@ export default function Right({ auth0Id }: { auth0Id: string }) {
 
   return (
     <Box sx={{ flexGrow: 0 }}>
-      <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }} gap={2}>
+      <Box
+        sx={{
+          gap: 2,
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center'
+        }}>
         <Link
           href='/notifications'
           passHref
@@ -105,7 +111,12 @@ export default function Right({ auth0Id }: { auth0Id: string }) {
             </Badge>
           </IconButton>
         </Link>
-        <Typography color='textPrimary' fontWeight='bold' sx={{  display: { xs: 'none', md: 'flex' } }}>{teacherName}</Typography>
+        <Typography
+          color='textPrimary'
+          sx={{
+            fontWeight: 'bold',
+            display: { xs: 'none', md: 'flex' }
+          }}>{teacherName}</Typography>
         <Tooltip title="Open settings">
           <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
             <TeacherAvatar
@@ -139,7 +150,9 @@ export default function Right({ auth0Id }: { auth0Id: string }) {
               <MenuItem
                 onClick={handleCloseUserMenu}
               >
-                <Typography textAlign="center">{menuItem.title}</Typography>
+                <Typography sx={{
+                  textAlign: "center"
+                }}>{menuItem.title}</Typography>
               </MenuItem>
             </Link>
           ))}
@@ -150,11 +163,13 @@ export default function Right({ auth0Id }: { auth0Id: string }) {
             <MenuItem
               onClick={handleLogout}
             >
-              <Typography textAlign="center">Logout</Typography>
+              <Typography sx={{
+                textAlign: "center"
+              }}>Logout</Typography>
             </MenuItem>
           </a>
         </Menu>
       </Box>
     </Box>
-  )
+  );
 }

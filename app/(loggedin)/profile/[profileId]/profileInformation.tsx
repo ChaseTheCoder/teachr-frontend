@@ -27,8 +27,15 @@ export default function ProfileInformation(
   return (
     <Surface>
       <Box sx={{ display: 'flex', flexDirection: 'row' }}>
-      <Box display='inline-flex'>
-        <Box position="relative" display="inline-block" sx={{ overflow: 'visible' }}>
+      <Box sx={{
+        display: 'inline-flex'
+      }}>
+        <Box
+          sx={{
+            position: "relative",
+            display: "inline-block",
+            overflow: 'visible'
+          }}>
           {profileData.verified &&
             <>
               <div 
@@ -70,7 +77,14 @@ export default function ProfileInformation(
           />
         </Box>
       </Box>
-      <Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: { xs: '1rem', sm: '3rem' }, width: '100%' }} gap={1}>
+      <Box
+        sx={{
+          gap: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          paddingLeft: { xs: '1rem', sm: '3rem' },
+          width: '100%'
+        }}>
         {isLoadingUser || isLoadingProfile ? (
           <>
             <Skeleton variant='text' sx={{ height: '50px' }} />
@@ -80,26 +94,29 @@ export default function ProfileInformation(
           ) : error ? (
             <Typography
               variant='h1'
-              fontWeight='bold'
-              sx={{ fontSize: { xs: 22, sm: 32, md: 44 } }}
-            >
+              sx={{
+                fontWeight: 'bold',
+                fontSize: { xs: 22, sm: 32, md: 44 }
+              }}>
               Error loading profile
             </Typography>
             ) : !profileData ? (
               <Typography
                 variant='h1'
-                fontWeight='bold'
-                sx={{ fontSize: { xs: 22, sm: 32, md: 44 } }}
-              >
+                sx={{
+                  fontWeight: 'bold',
+                  fontSize: { xs: 22, sm: 32, md: 44 }
+                }}>
                 Welcome, create your profile
               </Typography>
               ) : (
               <>
                 <Typography
                   variant='h1'
-                  fontWeight='bold'
-                  sx={{ fontSize: { xs: 32, sm: 44 } }}
-                >
+                  sx={{
+                    fontWeight: 'bold',
+                    fontSize: { xs: 32, sm: 44 }
+                  }}>
                   {profileData.teacher_name}
                 </Typography>
                 <Typography

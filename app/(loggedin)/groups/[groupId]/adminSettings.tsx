@@ -1,5 +1,4 @@
-import { LoadingButton } from "@mui/lab";
-import { Box, TextField, Typography } from "@mui/material";
+import { Box, TextField, Typography, Button } from "@mui/material";
 import { useState } from "react";
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -100,28 +99,27 @@ const AdminSettings: React.FC<AdminSettingsProps> = ({
 
   return (
     <Box
-      display='flex'
-      flexDirection='column'
-      gap={3}
-    >
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 3
+      }}>
       <Box
-        display='flex'
-        flexDirection='column'
         sx={{
+          display: 'flex',
+          flexDirection: 'column',
           paddingX: 2,
           paddingY: 1.5,
           borderRadius: 4,
           bgcolor: '#ffffff',
-          width: '100%',
-          display: 'flex',
-          flexDirection: 'column'
-        }}
-      >
+          width: '100%'
+        }}>
         <Typography
-          fontSize={{ xs: 12, md: 14 }}
-          fontWeight='bold'
-          paddingBottom={2}
-        >
+          sx={{
+            fontSize: { xs: 12, md: 14 },
+            fontWeight: 'bold',
+            paddingBottom: 2
+          }}>
           Update Group Profile Pic
         </Typography>
         <UploadProfilePicGroups
@@ -130,11 +128,12 @@ const AdminSettings: React.FC<AdminSettingsProps> = ({
         />
 
         <Typography
-          fontSize={{ xs: 12, md: 14 }}
-          fontWeight='bold'
-          paddingBottom={2}
-          paddingTop={6}
-        >
+          sx={{
+            fontSize: { xs: 12, md: 14 },
+            fontWeight: 'bold',
+            paddingBottom: 2,
+            paddingTop: 6
+          }}>
           Update Group Information
         </Typography>
         <TextField
@@ -158,10 +157,11 @@ const AdminSettings: React.FC<AdminSettingsProps> = ({
           sx={{ marginBottom: 2 }}
         />
         <Typography
-          fontSize={{ xs: 10, md: 12 }}
           color='textSecondary'
-          sx={{ marginLeft: 1.5 }}
-        >
+          sx={{
+            fontSize: { xs: 10, md: 12 },
+            marginLeft: 1.5
+          }}>
           Group Rules
         </Typography>
         <Editor
@@ -170,7 +170,7 @@ const AdminSettings: React.FC<AdminSettingsProps> = ({
           }}
           value={groupRules}
         />
-        <LoadingButton
+        <Button
           color='success'
           size='small'
           variant='contained'
@@ -182,36 +182,36 @@ const AdminSettings: React.FC<AdminSettingsProps> = ({
           }}
         >
           Update Group
-        </LoadingButton>
+        </Button>
       </Box>
-  
+
       <Box
-        display='flex'
-        flexDirection='column'
-        gap={1}
         sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 1,
           paddingX: 2,
           paddingY: 1.5,
           borderRadius: 4,
           bgcolor: '#ffffff',
-          width: '100%',
-          display: 'flex',
-          flexDirection: 'column'
-        }}
-      >
+          width: '100%'
+        }}>
         <Typography
-          fontSize={{ xs: 12, md: 14 }}
-          fontWeight='bold'
-        >
+          sx={{
+            fontSize: { xs: 12, md: 14 },
+            fontWeight: 'bold'
+          }}>
           Delete Group
         </Typography>
         <Typography
-          fontSize={{ xs: 12, md: 14 }}
           color='textSecondary'
+          sx={{
+            fontSize: { xs: 12, md: 14 }
+          }}
         >
           Deleting a group is permanent and cannot be undone. All group content will be lost and all members will be removed.
         </Typography>
-        <LoadingButton
+        <Button
           color='error'
           size='small'
           variant='contained'
@@ -224,7 +224,7 @@ const AdminSettings: React.FC<AdminSettingsProps> = ({
           }}
         >
           Delete Group
-        </LoadingButton>
+        </Button>
       </Box>
     </Box>
   );

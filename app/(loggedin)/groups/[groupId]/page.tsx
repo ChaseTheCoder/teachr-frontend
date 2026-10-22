@@ -65,26 +65,34 @@ export default function GroupLayout({
   
   return (
     <Grid container spacing={1}>
-      <Grid item xs={12} md={9}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 9
+        }}>
         <GroupInformation
           groupData={groupData}
           profileId={profileData?.id}
         />
-        <Box 
-          sx={{ 
+        <Box
+          sx={{
+            gap: 1,
+            my: 1,
+            pr: 1,
             display: 'flex',
             overflowX: 'auto',
             flexWrap: 'nowrap',
+
             '&::-webkit-scrollbar': {
               display: 'none',
             },
-            '-ms-overflow-style': 'none', // For Internet Explorer and Edge
-            'scrollbar-width': 'none', // For Firefox
-          }}
-          gap={1}
-          my={1}
-          pr={1}
-        >
+
+            // For Internet Explorer and Edge
+            '-ms-overflow-style': 'none',
+
+            // For Firefox
+            'scrollbar-width': 'none'
+          }}>
           <Chip
             label="Activity"
             color="success"
@@ -173,7 +181,13 @@ export default function GroupLayout({
           />
         )}        
       </Grid>
-      <Grid item display={{ xs: 'none', sm: 'none', md: 'block' }} md={3}>
+      <Grid
+        size={{
+          md: 3
+        }}
+        sx={{
+          display: { xs: 'none', sm: 'none', md: 'block' }
+        }}>
         <GroupAbout
           about={groupData.about}
           rules={groupData.rules}

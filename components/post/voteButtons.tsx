@@ -78,10 +78,13 @@ const VoteButtons: React.FC<VoteButtonsProps> = ({ type, upvotes, downvotes, has
 
   return (
     <Box
-      sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
-      gap={0.25}
       onClick={(e) => e.stopPropagation()}
-    >
+      sx={{
+        gap: 0.25,
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'center'
+      }}>
       <IconButton
         size='small'
         sx={{ padding: '2px' }}

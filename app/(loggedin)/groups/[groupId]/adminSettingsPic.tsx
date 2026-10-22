@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Avatar, Button, Stack } from '@mui/material';
 import { postProfilePic } from '../../../../services/authenticatedApiCalls';
-import { LoadingButton } from '@mui/lab';
 
 interface ProfilePicProps {
   groupId: string;
@@ -91,13 +90,15 @@ export default function UploadProfilePicGroups({ groupId, profileId }: ProfilePi
   });
 
   return (
-    <Stack gap={2}>
+    <Stack sx={{
+      gap: 2
+    }}>
       <Avatar 
         src={previewUrl || undefined}
         sx={{ width: 100, height: 100 }} // Optional: make avatar bigger for better preview
       />
       <input type="file" onChange={handleFileChange} />
-      <LoadingButton 
+      <Button 
         onClick={() => mutationPatch.mutate()} 
         disabled={!selectedFile} 
         color="success" 
@@ -107,7 +108,7 @@ export default function UploadProfilePicGroups({ groupId, profileId }: ProfilePi
         sx={{ width: 'fit-content' }}
       >
         Upload Pic
-      </LoadingButton>
+      </Button>
     </Stack>
   );
 }

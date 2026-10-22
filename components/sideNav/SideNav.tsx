@@ -18,7 +18,9 @@ export default function SideNav() {
       >
         <Stack 
           style={{textAlign: "center"}}
-          gap={2}
+          sx={{
+            gap: 2
+          }}
         >
           <Link
             href='/newpost'
@@ -62,5 +64,5 @@ export default function SideNav() {
         </Stack>
       </Box>
     </aside>
-  )
+  );
 }

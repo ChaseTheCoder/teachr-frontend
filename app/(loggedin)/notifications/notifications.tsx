@@ -131,10 +131,20 @@ export default function Notifications() {
   }
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column' }} gap={.5}>
+    <Box
+      sx={{
+        gap: .5,
+        display: 'flex',
+        flexDirection: 'column'
+      }}>
       <Surface>
         {isLoadingUser || isLoadingProfileData || isFetchingProfileData || (isLoadingNotificationData && page === 1) || (isFetchingNotificationData && page === 1) || isFetchingBatchProfiles || isLoadingBatchProfiles ? 
-          <Box sx={{ display: 'flex', flexDirection: 'column' }} gap={1}>
+          <Box
+            sx={{
+              gap: 1,
+              display: 'flex',
+              flexDirection: 'column'
+            }}>
             <Skeleton variant='rounded' height={80} />
             <Skeleton variant='rounded' height={80} />
             <Skeleton variant='rounded' height={80} />
@@ -142,13 +152,12 @@ export default function Notifications() {
           <>
             <Typography
               component="h2"
-              fontWeight="medium"
               sx={{
+                fontWeight: "medium",
                 padding: 2,
                 borderBottom: '1px solid',
                 borderColor: 'divider'
-              }}
-            >
+              }}>
               Your Notifications
             </Typography>
             

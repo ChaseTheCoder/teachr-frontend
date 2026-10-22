@@ -1,5 +1,4 @@
-import { Box, Stack, Typography } from "@mui/material";
-import { LoadingButton } from "@mui/lab";
+import { Box, Stack, Typography, Button } from "@mui/material";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { getData, postOrPatchData } from "../../../../services/authenticatedApiCalls";
@@ -61,28 +60,29 @@ const GroupMembership: React.FC<GroupMembershipProps> = ({ groupId, isAdmin, pro
     <Stack spacing={2}>
       <Box
         sx={{
+          gap: 2,
           paddingX: 2,
           paddingY: 1.5,
           borderRadius: 4,
           bgcolor: '#ffffff',
           display: 'flex',
-          flexDirection: 'column',
-        }}
-        gap={2}
-      >
+          flexDirection: 'column'
+        }}>
         <Typography
-          fontSize={{ xs: 12, md: 14 }}
-          fontWeight='bold'
-        >
+          sx={{
+            fontSize: { xs: 12, md: 14 },
+            fontWeight: 'bold'
+          }}>
           Your Membership
         </Typography>
         {!isAdmin && (
           <Box
-            display='flex'
-            flexDirection='column'
-            gap={.5}
-          >
-            <LoadingButton
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: .5
+            }}>
+            <Button
               color='error'
               size='small'
               variant='outlined'
@@ -91,7 +91,7 @@ const GroupMembership: React.FC<GroupMembershipProps> = ({ groupId, isAdmin, pro
               onClick={() => leaveGroupMutation.mutate()}
             >
               Leave Group
-            </LoadingButton>
+            </Button>
             <Typography
               sx={{ fontSize: { xs: 12, sm: 14 } }}
               color='textSecondary'
@@ -121,24 +121,27 @@ const GroupMembership: React.FC<GroupMembershipProps> = ({ groupId, isAdmin, pro
       >
         {isLoadingMembers ? (
           <Typography
-            fontSize={{ xs: 12, md: 14 }}
-            fontWeight='bold'
             color='textSecondary'
-          >
+            sx={{
+              fontSize: { xs: 12, md: 14 },
+              fontWeight: 'bold'
+            }}>
             Loading members...
           </Typography>
         ) : (
           <>
             {isAdmin && (
               <Box
-                display='flex'
-                flexDirection='column'
-                mb={5}
-              >
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  mb: 5
+                }}>
                 <Typography
-                  fontSize={{ xs: 12, md: 14 }}
-                  fontWeight='bold'
-                >
+                  sx={{
+                    fontSize: { xs: 12, md: 14 },
+                    fontWeight: 'bold'
+                  }}>
                   {membersData?.pending.length} {membersData?.pending.length === 1 ? 'Member Pending' : 'Members Pending'}
                 </Typography>
                 {membersData?.pending.map((member) => (
@@ -153,9 +156,10 @@ const GroupMembership: React.FC<GroupMembershipProps> = ({ groupId, isAdmin, pro
               </Box>
             )}
             <Typography
-              fontSize={{ xs: 12, md: 14 }}
-              fontWeight='bold'
-            >
+              sx={{
+                fontSize: { xs: 12, md: 14 },
+                fontWeight: 'bold'
+              }}>
               Admin
             </Typography>
             {membersData?.admins.map((member) => (
@@ -167,9 +171,10 @@ const GroupMembership: React.FC<GroupMembershipProps> = ({ groupId, isAdmin, pro
               />
             ))}
             <Typography
-              fontSize={{ xs: 12, md: 14 }}
-              fontWeight='bold'
-            >
+              sx={{
+                fontSize: { xs: 12, md: 14 },
+                fontWeight: 'bold'
+              }}>
               Members
             </Typography>
             {membersData?.members.map((member) => (

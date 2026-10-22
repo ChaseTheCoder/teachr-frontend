@@ -81,7 +81,12 @@ export default function SearchFeed({
   if(status === 'pending') { return <ActivityLoadingMultiSize /> }
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column' }} gap={1}>
+    <Box
+      sx={{
+        gap: 1,
+        display: 'flex',
+        flexDirection: 'column'
+      }}>
       {feedPosts?.pages.map((page, pageIndex) => (
       <React.Fragment key={`page-${pageIndex}`}>
         {page?.map((post, index) => {

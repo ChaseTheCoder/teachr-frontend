@@ -7,7 +7,6 @@ import { postOrPatchData } from '../../../../services/authenticatedApiCalls';
 import Surface from "../../../../components/surface/Surface";
 import { useUser } from "@auth0/nextjs-auth0/client";
 import { useQuery } from '@tanstack/react-query';
-import { LoadingButton } from '@mui/lab';
 import { IProfile } from '../../../../types/types';
 import { getDataNoToken } from '../../../../services/unauthenticatedApiCalls';
 
@@ -56,13 +55,19 @@ export default function NewGroup() {
 
   return (
     <Grid container spacing={1}>
-      <Grid item xs={12} md={9}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 9
+        }}>
         <Surface>
           <Typography variant='h4' component='h1' gutterBottom>
             Create a Group
           </Typography>
           <form onSubmit={handleSubmit}>
-            <Box mb={2}>
+            <Box sx={{
+              mb: 2
+            }}>
               <TextField
                 color='success'
                 variant='outlined'
@@ -79,7 +84,9 @@ export default function NewGroup() {
                 disabled={isFormDisabled}
               />
             </Box>
-            <Box mb={2}>
+            <Box sx={{
+              mb: 2
+            }}>
               <TextField
                 color='success'
                 variant='outlined'
@@ -94,8 +101,12 @@ export default function NewGroup() {
                 disabled={isFormDisabled}
               />
             </Box>
-            <Box mb={2}>
-              <Typography color="textSecondary" mb={1}>
+            <Box sx={{
+              mb: 2
+            }}>
+              <Typography color="textSecondary" sx={{
+                mb: 1
+              }}>
                 Group Type
               </Typography>
               <RadioGroup
@@ -126,7 +137,7 @@ export default function NewGroup() {
                 />
               </RadioGroup>
             </Box>
-            <LoadingButton
+            <Button
               type='submit'
               variant='contained'
               color='success'
@@ -134,7 +145,7 @@ export default function NewGroup() {
               loading={isLoading}
             >
               Create Group
-            </LoadingButton>
+            </Button>
             {isFormDisabled && (
               <Typography color="textSecondary" sx={{ mb: 2 }}>
                 Loading user data...

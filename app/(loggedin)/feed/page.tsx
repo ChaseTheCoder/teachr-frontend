@@ -19,10 +19,24 @@ export default function Home() {
 
   return (
     <Grid container spacing={{ xs: 1 , md: 2}}>
-      <Grid item xs={12} md={9} order={{ xs: 2, sm: 2, md: 1 }}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 9
+        }}
+        sx={{
+          order: { xs: 2, sm: 2, md: 1 }
+        }}>
         <InfiniteFeed selectedGrades={selectedGrades} selectedTags={selectedTags} />
       </Grid>
-      <Grid item xs={12} md={3} order={{ xs: 1, sm: 1, md: 2 }}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 3
+        }}
+        sx={{
+          order: { xs: 1, sm: 1, md: 2 }
+        }}>
         <Popular  onGradesChange={handleGradesChange} onTagsChange={handleTagsChange} />
       </Grid>
     </Grid>

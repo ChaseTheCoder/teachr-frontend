@@ -25,17 +25,6 @@ export default function SearchBar() {
       value={searchQuery}
       onChange={(e) => setSearchQuery(e.target.value)}
       onKeyPress={handleKeyPress}
-      InputProps={{
-        startAdornment: (
-          <InputAdornment position="start">
-            <SearchIcon aria-label="search icon" />
-          </InputAdornment>
-        ),
-        disableUnderline: true,
-      }}
-      inputProps={{
-        'aria-label': 'search',
-      }}
       sx={{
         width: '100%',
         maxWidth: '600px',
@@ -43,6 +32,19 @@ export default function SearchBar() {
           borderRadius: '25px',
         },
       }}
-    />
+      slotProps={{
+        input: {
+          startAdornment: (
+            <InputAdornment position="start">
+              <SearchIcon aria-label="search icon" />
+            </InputAdornment>
+          ),
+          disableUnderline: true,
+        },
+
+        htmlInput: {
+          'aria-label': 'search',
+        }
+      }} />
   );
 }
