@@ -11,7 +11,6 @@ import "react-day-picker/style.css";
 import { Box } from '@mui/material';
 import { UserProvider } from '../context/UserContext';
 import { usePathname } from 'next/navigation';
-import GoogleAnalytics from '../components/GoogleAnalytics';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -30,16 +29,7 @@ export default function RootLayout({
   let pathname = usePathname()
   return (
     <html lang="en">
-      <head>
-        {/* plain <script> rather than next/script: AdSense rejects next/script's data-nscript attribute */}
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_GOOGLE_ADS_CLIENT_ID}`}
-          crossOrigin="anonymous"
-        ></script>
-      </head>
       <body suppressHydrationWarning>
-        <GoogleAnalytics />
         <QueryClientProvider client={queryClient}>
           <Auth0UserProvider>
             <UserProvider>

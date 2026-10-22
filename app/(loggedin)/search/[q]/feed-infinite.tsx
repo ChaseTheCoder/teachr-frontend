@@ -5,7 +5,6 @@ import { Box, Skeleton } from '@mui/material';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import Post from '../../../../components/post/post';
 import { getDataNoToken, getDataWithParamsNoToken } from '../../../../services/unauthenticatedApiCalls';
-import FeedAd from '../../../../components/googleAdsense/feed-ad';
 import { ActivityLoading, ActivityLoadingMultiSize } from '../../../../components/activityLoading';
 
 export default function SearchFeed({
@@ -106,7 +105,6 @@ export default function SearchFeed({
           );
         }
         })}
-        <FeedAd key={`ad-${pageIndex}`} />
       </React.Fragment>
       ))}
       {isFetchingNextPage && <ActivityLoading />}

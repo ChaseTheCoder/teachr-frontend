@@ -5,7 +5,6 @@ import { Box } from '@mui/material';
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import Post from '../../../components/post/post';
 import { getDataNoToken } from '../../../services/unauthenticatedApiCalls';
-import FeedAd from '../../../components/googleAdsense/feed-ad';
 import { ActivityLoading, ActivityLoadingMultiSize } from '../../../components/activityLoading';
 import { IProfile } from '../../../types/types';
 import { getData } from '../../../services/authenticatedApiCalls';
@@ -144,7 +143,6 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
           );
         }
         })}
-        <FeedAd key={`ad-${pageIndex}`} />
       </React.Fragment>
       ))}
       {isFetchingNextPage && <ActivityLoading />}

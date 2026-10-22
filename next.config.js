@@ -8,16 +8,8 @@ const nextConfig = {
           {
             key: 'Content-Security-Policy',
             value: `
-              frame-ancestors 'self' https://www.google.com https://*.google.com;
-              script-src-elem 'self' 'unsafe-inline' 'unsafe-eval'
-                https://www.googletagmanager.com 
-                https://www.google-analytics.com 
-                https://ssl.google-analytics.com 
-                https://www.google.com 
-                https://*.google.com
-                https://pagead2.googlesyndication.com
-                https://*.adtrafficquality.google
-                https://ep2.adtrafficquality.google;
+              frame-ancestors 'self';
+              script-src-elem 'self' 'unsafe-inline' 'unsafe-eval';
             `.replace(/\s+/g, ' ').trim()
           },
           { key: 'Access-Control-Allow-Credentials', value: 'true' },
