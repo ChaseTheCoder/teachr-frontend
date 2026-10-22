@@ -69,22 +69,23 @@ const BottomMobileNav = () => {
         justifyContent: 'space-around',
       }}
     >
-      <Link href='/feed' passHref>
-        <BottomNavigationAction 
-          label='Home'
-          icon={<Home />}
-          sx={{ color: pathname === '/feed' && 'success.main' }}
-        />
-      </Link>
+      {/* actions must be BottomNavigation's direct children (it injects props into them), so render each as a Link */}
+      <BottomNavigationAction
+        component={Link}
+        href='/feed'
+        label='Home'
+        icon={<Home />}
+        sx={{ color: pathname === '/feed' && 'success.main' }}
+      />
 
       {profileData ? (
-        <Link href='/groups' passHref>
-          <BottomNavigationAction 
-            label='Groups'
-            icon={<Group />}
-            sx={{ color: pathname.startsWith('/groups') && 'success.main' }}
-          />
-        </Link>
+        <BottomNavigationAction
+          component={Link}
+          href='/groups'
+          label='Groups'
+          icon={<Group />}
+          sx={{ color: pathname.startsWith('/groups') && 'success.main' }}
+        />
       ) : (
         <BottomNavigationAction 
           label='Groups'
@@ -94,26 +95,26 @@ const BottomMobileNav = () => {
         />
       )}
 
-      <Link href='/newpost' passHref>
-        <BottomNavigationAction
-          label="Post"
-          icon={<Add />}
-          sx={{ color: pathname === '/newpost' && 'success.main' }}
-        />
-      </Link>
+      <BottomNavigationAction
+        component={Link}
+        href='/newpost'
+        label="Post"
+        icon={<Add />}
+        sx={{ color: pathname === '/newpost' && 'success.main' }}
+      />
 
       {profileData ? (
-        <Link href='/notifications' passHref>
-          <BottomNavigationAction
-            label="Notifications"
-            icon={
-              <Badge badgeContent={notifications?.count ?? 0} color='error'>
-                <NotificationsIcon />
-              </Badge>
-            }
-            sx={{ color: pathname === '/notifications' && 'success.main' }}
-          />
-        </Link>
+        <BottomNavigationAction
+          component={Link}
+          href='/notifications'
+          label="Notifications"
+          icon={
+            <Badge badgeContent={notifications?.count ?? 0} color='error'>
+              <NotificationsIcon />
+            </Badge>
+          }
+          sx={{ color: pathname === '/notifications' && 'success.main' }}
+        />
       ) : (
         <BottomNavigationAction
           label="Notifications"

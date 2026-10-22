@@ -1,11 +1,10 @@
 'use client'
 
 import React, { useState } from 'react';
-import { Typography, Box, Container, Skeleton, TextField } from '@mui/material';
+import { Typography, Box, Container, Skeleton, TextField, Button } from '@mui/material';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { getData, postOrPatchData } from '../../../services/authenticatedApiCalls';
 import { format } from 'date-fns';
-import { LoadingButton } from '@mui/lab';
 import Editor from '../../../components/editor';
 import Surface from '../../../components/surface/Surface';
 import { useUserContext } from '../../../context/UserContext';
@@ -137,21 +136,21 @@ export default function PolicyAdmin() {
                 value={editedContent}
               />
               <Box sx={{ display: 'flex', gap: 2, mt: 2 }}>
-                <LoadingButton
+                <Button
                   type="submit"
                   variant="contained"
                   color="success"
                   loading={mutationUpdate.isPending}
                 >
                   Save Changes
-                </LoadingButton>
-                <LoadingButton
+                </Button>
+                <Button
                   variant="outlined"
                   color="success"
                   onClick={handleCancel}
                 >
                   Cancel
-                </LoadingButton>
+                </Button>
               </Box>
             </Box>
           ) : (
@@ -167,20 +166,21 @@ export default function PolicyAdmin() {
                 >
                   {policy.type}
                 </Typography>
-                <LoadingButton
+                <Button
                   variant="contained"
                   color="success"
                   size="small"
                   onClick={() => handleEdit(policy)}
                 >
                   Edit
-                </LoadingButton>
+                </Button>
               </Box>
-              <Typography 
-                variant="body2" 
-                color="text.secondary"
-                sx={{ mb: 4 }}
-              >
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                  mb: 4
+                }}>
                 Last updated: {format(new Date(policy.last_updated), 'MMMM d, yyyy')}
               </Typography>
               <Box 
@@ -251,15 +251,15 @@ export default function PolicyAdmin() {
               value={newPolicy.content}
             />
             <Box sx={{ display: 'flex', gap: 2, mt: 2 }}>
-              <LoadingButton
+              <Button
                 type="submit"
                 variant="contained"
                 color="success"
                 loading={mutationCreate.isPending}
               >
                 Create Policy
-              </LoadingButton>
-              <LoadingButton
+              </Button>
+              <Button
                 variant="outlined"
                 color="success"
                 onClick={() => {
@@ -268,20 +268,20 @@ export default function PolicyAdmin() {
                 }}
               >
                 Cancel
-              </LoadingButton>
+              </Button>
             </Box>
           </Box>
         </Surface>
       ) : (
         <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
-          <LoadingButton
+          <Button
             variant="contained"
             color="success"
             onClick={() => setIsCreating(true)}
             startIcon={<AddIcon />}
           >
             Create New Policy
-          </LoadingButton>
+          </Button>
         </Box>
       )}
     </Container>

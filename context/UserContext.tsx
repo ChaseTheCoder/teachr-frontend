@@ -27,7 +27,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
       // Handle auth error by redirecting to login
       setPersistedUser(null);
       setPersistedAuth0Id(null);
-      router.push('/api/auth/login');
+      router.push('/auth/login');
       return;
     }
 

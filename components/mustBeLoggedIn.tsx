@@ -44,7 +44,7 @@ export default function MustBeLoggedIn() {
       >
         You need to be logged in to access this page. Please login or create an account to continue.
       </Typography>
-      <Link href="/api/auth/login" passHref>
+      <Link href="/auth/login" passHref>
         <Button
           variant="contained"
           color="success"

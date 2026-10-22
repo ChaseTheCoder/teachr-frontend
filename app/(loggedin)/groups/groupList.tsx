@@ -7,7 +7,7 @@ import { Box, Button, Typography } from '@mui/material';
 import GroupCard from './groupCard';
 import { ActivityLoadingMultiSize } from '../../../components/activityLoading';
 import MustBeLoggedIn from '../../../components/mustBeLoggedIn';
-import { AddCircleOutline } from '@mui/icons-material';
+import { AddCircleOutlined } from '@mui/icons-material';
 import Link from 'next/link';
 
 const GroupList: React.FC = () => {
@@ -43,25 +43,26 @@ const GroupList: React.FC = () => {
 
   return (
     <Box
-      display='flex'
-      flexDirection='column'
-      gap={.5}
-    >
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: .5
+      }}>
       <Box
         sx={{
+          paddingX: 2,
+          gap: 1,
           display: 'flex',
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-between'
-        }}
-        paddingX={2}
-        gap={1}
-      >
+        }}>
         <Typography
           variant='h1'
-          fontWeight={600}
-          fontSize={20}
-        >
+          sx={{
+            fontWeight: 600,
+            fontSize: 20
+          }}>
           Groups
         </Typography>
         <Link
@@ -69,7 +70,7 @@ const GroupList: React.FC = () => {
           passHref
         >
           <Button
-            startIcon={<AddCircleOutline />}
+            startIcon={<AddCircleOutlined />}
             color='success'
             size='small'
             sx={{
@@ -81,7 +82,12 @@ const GroupList: React.FC = () => {
           </Button>
         </Link>
       </Box>
-      <Box sx={{ display: 'flex', flexDirection: 'column' }} gap={1}>
+      <Box
+        sx={{
+          gap: 1,
+          display: 'flex',
+          flexDirection: 'column'
+        }}>
         { groupData && groupData.length > 0 &&
           groupData.map((group: any) => (
             <GroupCard

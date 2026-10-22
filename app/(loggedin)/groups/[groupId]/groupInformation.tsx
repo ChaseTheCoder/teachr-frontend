@@ -11,18 +11,19 @@ const GroupInformation: React.FC<GroupInformationProps> = ({groupData, profileId
 
   return (
     <Box
-      sx={{ 
+      sx={{
+        gap: 1,
         paddingX: 2,
         paddingY: 1.5,
         borderRadius: 4,
         bgcolor: '#ffffff',
         display: 'flex',
         flexDirection: 'row',
-        alignItems: 'flex-start',
-      }}
-      gap={1}
-    >
-      <Box display='inline-flex'>
+        alignItems: 'flex-start'
+      }}>
+      <Box sx={{
+        display: 'inline-flex'
+      }}>
         <Avatar
           alt="Profile Image"
           sx={{ width: { xs: 75, md: 100 }, height: { xs: 75, md: 100 }, marginRight: '.5rem' }}
@@ -37,10 +38,11 @@ const GroupInformation: React.FC<GroupInformationProps> = ({groupData, profileId
       >
         <Typography
           variant='h1'
-          fontWeight='bold'
           color='textPrimary'
-          sx={{ fontSize: { xs: 24, sm: 32 } }}
-        >
+          sx={{
+            fontWeight: 'bold',
+            fontSize: { xs: 24, sm: 32 }
+          }}>
           {groupData.title}
         </Typography>
         <Typography

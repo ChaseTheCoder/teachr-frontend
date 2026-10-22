@@ -1,5 +1,5 @@
 import { Box, Typography, Popper, IconButton, Fade, List, ListItemButton, Paper, PopperPlacementType, CircularProgress } from '@mui/material';
-import { DeleteOutline, MoreVert } from '@mui/icons-material';
+import { DeleteOutlined, MoreVert } from '@mui/icons-material';
 import React, { useState, useMemo } from 'react';
 import { IPost, IProfileBatch } from '../../types/types';
 import Link from 'next/link';
@@ -72,7 +72,14 @@ export default function Post({ post, profile, adminId }: Props) {
 
   return (
     <Box
-      sx={{ 
+      onClick={(e) => {
+        // Prevent navigation if clicking on existing links
+        if (!(e.target as HTMLElement).closest('a') && !anchorEl) {
+          router.push(`/post/${post.id}`);
+        }
+      }}
+      sx={{
+        gap: 1,
         paddingX: 2,
         paddingY: 1.5,
         borderRadius: 4,
@@ -80,26 +87,22 @@ export default function Post({ post, profile, adminId }: Props) {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-start',
-        position: 'relative', // Add this for popper positioning
+
+        // Add this for popper positioning
+        position: 'relative',
+
         '&:hover': {
           cursor: 'pointer',
           bgcolor: '#fdfdfd',
         }
-      }}
-      gap={1}
-      onClick={(e) => {
-        // Prevent navigation if clicking on existing links
-        if (!(e.target as HTMLElement).closest('a') && !anchorEl) {
-          router.push(`/post/${post.id}`);
-        }
-      }}
-    >
+      }}>
       <Box
-        display='flex'
-        flexDirection='row'
-        justifyContent='space-between'
-        sx={{ width: '100%' }}
-      >
+        sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          width: '100%'
+        }}>
         {profile &&
           <Link key={`feed-profile-${profile.id}`} href={`/profile/${profile.id}`} passHref>
             <Box 
@@ -123,7 +126,11 @@ export default function Post({ post, profile, adminId }: Props) {
               />
               <Box sx={{ display: 'flex', flexDirection: 'column' }}>
                 <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
-                  <Typography sx={{ fontSize: { xs: 12, sm: 14 } }} fontWeight='bold'>{profile.teacher_name ?? 'User not found'}</Typography>
+                  <Typography
+                    sx={{
+                      fontWeight: 'bold',
+                      fontSize: { xs: 12, sm: 14 }
+                    }}>{profile.teacher_name ?? 'User not found'}</Typography>
                   <Typography sx={{ fontSize: { xs: 12, sm: 14 }, paddingLeft: 1 }} color='textSecondary'>{profile.title ?? ''}</Typography>
                 </Box>
                 <Typography sx={{ fontSize: { xs: 10, sm: 12 } }} color='textSecondary'>{timeAgo(post.timestamp)}</Typography>
@@ -158,9 +165,11 @@ export default function Post({ post, profile, adminId }: Props) {
                     {isLoadingDelete ? (
                       <CircularProgress size={20} color="error" />
                     ) : (
-                      <DeleteOutline fontSize='small'/>
+                      <DeleteOutlined fontSize='small'/>
                     )}
-                    <Typography fontSize='small'>
+                    <Typography sx={{
+                      fontSize: 'small'
+                    }}>
                       {isLoadingDelete ? 'Deleting...' : 'Delete Post'}
                     </Typography>
                   </ListItemButton>
@@ -177,13 +186,18 @@ export default function Post({ post, profile, adminId }: Props) {
       >
         <Box
           sx={{
+            gap: 1,
             display: 'flex',
             flexDirection: 'column',
-            width: '100%',
-          }}
-          gap={1}
-        >
-          <Typography variant='h2' sx={{ fontSize: { xs: 16, sm: 18 }, width: '100%' }} fontWeight='bold'>{post.title}</Typography>
+            width: '100%'
+          }}>
+          <Typography
+            variant='h2'
+            sx={{
+              fontWeight: 'bold',
+              fontSize: { xs: 16, sm: 18 },
+              width: '100%'
+            }}>{post.title}</Typography>
             {post.body && (
             <Box
               sx={{ 
@@ -218,5 +232,5 @@ export default function Post({ post, profile, adminId }: Props) {
         <CommentCount comments={post.comments} />
       </Box>
     </Box>
-  )
+  );
 }

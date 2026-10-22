@@ -2,7 +2,6 @@ import { AdminPanelSettings, Group } from "@mui/icons-material";
 import { Box, Button, Typography } from "@mui/material";
 import { postOrPatchData } from "../../../services/authenticatedApiCalls";
 import { useState } from "react";
-import { LoadingButton } from "@mui/lab";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 interface JoinGroupProps {
@@ -57,11 +56,12 @@ const JoinGroup: React.FC<JoinGroupProps> = ({
   if(isPending) {
     return (
       <Box
-        display='flex'
-        flexDirection='row'
-        alignItems='center'
-        gap={1}
-      >
+        sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 1
+        }}>
         <Group color='warning' fontSize='small' />
         <Typography
           sx={{
@@ -72,17 +72,18 @@ const JoinGroup: React.FC<JoinGroupProps> = ({
           Your request to join this group is pending
         </Typography>
       </Box>
-    )
+    );
   } 
 
   if(isMember) {
     return (
       <Box
-        display='flex'
-        flexDirection='row'
-        alignItems='center'
-        gap={1}
-      >
+        sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 1
+        }}>
         {isAdmin ?
           <AdminPanelSettings color='success' fontSize='small' /> :
           <Group color='success' fontSize='small' />}
@@ -95,7 +96,7 @@ const JoinGroup: React.FC<JoinGroupProps> = ({
           {isAdmin? 'You are an Admin' : 'You are a member'}
         </Typography>
       </Box>
-    )
+    );
   } 
 
   if(isPending) {
@@ -112,7 +113,7 @@ const JoinGroup: React.FC<JoinGroupProps> = ({
     )
   }
   return (
-    <LoadingButton
+    <Button
       color='success'
       size='small'
       variant='contained'
@@ -121,7 +122,7 @@ const JoinGroup: React.FC<JoinGroupProps> = ({
       onClick={() => mutationPatch.mutate()}
     >
       {isPublic ? 'Join Group' : 'Request to Join'}
-    </LoadingButton>
+    </Button>
   );
 }
 

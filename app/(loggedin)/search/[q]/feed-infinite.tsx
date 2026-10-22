@@ -5,7 +5,6 @@ import { Box, Skeleton } from '@mui/material';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import Post from '../../../../components/post/post';
 import { getDataNoToken, getDataWithParamsNoToken } from '../../../../services/unauthenticatedApiCalls';
-import FeedAd from '../../../../components/googleAdsense/feed-ad';
 import { ActivityLoading, ActivityLoadingMultiSize } from '../../../../components/activityLoading';
 
 export default function SearchFeed({
@@ -31,7 +30,7 @@ export default function SearchFeed({
     ...result
   } = useInfiniteQuery({
     queryKey: ['searchFeed', searchParam],
-    queryFn: ({ pageParam }) => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/search/?page=${pageParam}&page_size=8&search=${searchParam}`),
+    queryFn: ({ pageParam }) => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/search/?page=${pageParam}&page_size=8&search=${encodeURIComponent(searchParam)}`),
     initialPageParam: 1,
     getNextPageParam: (lastPage, allPages) => {
       return allPages.length + 1;
@@ -81,7 +80,12 @@ export default function SearchFeed({
   if(status === 'pending') { return <ActivityLoadingMultiSize /> }
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column' }} gap={1}>
+    <Box
+      sx={{
+        gap: 1,
+        display: 'flex',
+        flexDirection: 'column'
+      }}>
       {feedPosts?.pages.map((page, pageIndex) => (
       <React.Fragment key={`page-${pageIndex}`}>
         {page?.map((post, index) => {
@@ -101,7 +105,6 @@ export default function SearchFeed({
           );
         }
         })}
-        <FeedAd key={`ad-${pageIndex}`} />
       </React.Fragment>
       ))}
       {isFetchingNextPage && <ActivityLoading />}

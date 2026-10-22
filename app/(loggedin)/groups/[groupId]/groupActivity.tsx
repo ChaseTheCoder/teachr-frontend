@@ -27,11 +27,12 @@ const GroupActivity: React.FC<GroupActivityProps> = ({isPublic, isMember, isAdmi
     return (
       <div>
         <Typography
-          fontSize={{xs: 24, md: 28}}
-          fontWeight='bold'
           color='textSecondary'
-          mt={2}
-        >
+          sx={{
+            fontSize: {xs: 24, md: 28},
+            fontWeight: 'bold',
+            mt: 2
+          }}>
           Join the group to see activity
         </Typography>
       </div>
@@ -42,11 +43,12 @@ const GroupActivity: React.FC<GroupActivityProps> = ({isPublic, isMember, isAdmi
     return (
       <div>
         <Typography
-          fontSize={{xs: 24, md: 28}}
-          fontWeight='bold'
           color='textSecondary'
-          mt={2}
-        >
+          sx={{
+            fontSize: {xs: 24, md: 28},
+            fontWeight: 'bold',
+            mt: 2
+          }}>
           Loading activity...
         </Typography>
       </div>
@@ -56,7 +58,12 @@ const GroupActivity: React.FC<GroupActivityProps> = ({isPublic, isMember, isAdmi
   return (
     <>
       {groupPosts && groupPosts.length > 0 ? (
-        <Box sx={{ display: 'flex', flexDirection: 'column' }} gap={1}>
+        <Box
+          sx={{
+            gap: 1,
+            display: 'flex',
+            flexDirection: 'column'
+          }}>
           {groupPosts.map((post) => (
             <Post
               key={post.id}
@@ -69,11 +76,12 @@ const GroupActivity: React.FC<GroupActivityProps> = ({isPublic, isMember, isAdmi
       ) : (
         <div>
           <Typography
-            fontSize={{xs: 24, md: 28}}
-            fontWeight='bold'
             color='textSecondary'
-            mt={2}
-          >
+            sx={{
+              fontSize: {xs: 24, md: 28},
+              fontWeight: 'bold',
+              mt: 2
+            }}>
             No activity yet
           </Typography>
         </div>

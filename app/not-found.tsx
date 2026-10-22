@@ -1,3 +1,5 @@
+'use client';
+
 import SentimentNeutralIcon from '@mui/icons-material/SentimentNeutral';
 import { Box, Stack } from '@mui/material';
 import SideNav from '../components/sideNav/SideNav';
@@ -9,14 +11,15 @@ export default function Custom404() {
         <SideNav/>
       </Box>
       <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        height="85vh"
-        flexDirection="column"
-        width="100%"
-        gap={3}
-      >
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "85vh",
+          flexDirection: "column",
+          width: "100%",
+          gap: 3
+        }}>
         <SentimentNeutralIcon
           width="100px"
           height="100px"
@@ -24,5 +27,5 @@ export default function Custom404() {
         <h1>404 - Page Not Found</h1>
       </Box>
     </Stack>
-  )
+  );
 }

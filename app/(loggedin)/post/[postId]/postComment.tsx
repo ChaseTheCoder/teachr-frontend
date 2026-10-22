@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { Box, Button, Skeleton } from '@mui/material';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { LoadingButton } from '@mui/lab';
 import { getData, postOrPatchData } from '../../../../services/authenticatedApiCalls';
 import { IProfile } from '../../../../types/types';
 import { useUserContext } from '../../../../context/UserContext';
@@ -74,7 +73,7 @@ export default function PostComment({ postId }: Props) {
   if(!isLoadingUser && !user) return (
     <Button
       color='success'
-      href={'/api/auth/signup'}
+      href={'/auth/login?screen_hint=signup&returnTo=/signup'}
       variant='contained'
       size='large'
       sx={{ marginBottom: 1.5}}
@@ -85,7 +84,8 @@ export default function PostComment({ postId }: Props) {
 
   return (
     <Box
-      sx={{ 
+      sx={{
+        gap: 1,
         paddingX: 2,
         paddingTop: 1.5,
         marginBottom: 1.5,
@@ -93,11 +93,11 @@ export default function PostComment({ postId }: Props) {
         bgcolor: '#ffffff',
         display: 'flex',
         flexDirection: 'column'
-      }}
-      gap={1}
-    >
+      }}>
       <form onSubmit={handleSubmit}>
-        <Box mb={2}>
+        <Box sx={{
+          mb: 2
+        }}>
           <Editor
             onChange={(data) => {
               setBody(data);
@@ -115,7 +115,7 @@ export default function PostComment({ postId }: Props) {
             >
               Cancel
             </Button>
-            <LoadingButton
+            <Button
               type='submit'
               variant='contained'
               color='success'
@@ -123,7 +123,7 @@ export default function PostComment({ postId }: Props) {
               loading={isLoading}
             >
               Post
-            </LoadingButton>
+            </Button>
           </Box>
         )}
       </form>

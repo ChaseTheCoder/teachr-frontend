@@ -66,8 +66,15 @@ export default function UploadProfilePic({ profileId }: ProfilePicProps) {
   });
 
   return (
-    <Stack gap={2}>
-      <Typography variant='h2' fontWeight='bold' sx={{ fontSize: '22px'}}>Upload new profile picture</Typography>
+    <Stack sx={{
+      gap: 2
+    }}>
+      <Typography
+        variant='h2'
+        sx={{
+          fontWeight: 'bold',
+          fontSize: '22px'
+        }}>Upload new profile picture</Typography>
       <Avatar 
         src={previewUrl || undefined}
         sx={{ width: 100, height: 100 }} // Optional: make avatar bigger for better preview

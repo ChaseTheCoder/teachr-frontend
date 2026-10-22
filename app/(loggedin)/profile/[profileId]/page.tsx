@@ -13,13 +13,10 @@ import { IProfile } from '../../../../types/types';
 import { getDataNoToken } from '../../../../services/unauthenticatedApiCalls';
 import { useUserContext } from '../../../../context/UserContext';
 import { ActivityLoading } from '../../../../components/activityLoading';
-import { useRouter } from 'next/navigation';
+import { useRouter, useParams } from 'next/navigation';
 
-export default function Profile({
-  params,
-}: {
-  params: { profileId: string };
-}) {
+export default function Profile() {
+  const params = useParams<{ profileId: string }>();
   const router = useRouter();
   const [sectionSelected, setSectionSelected] = useState('activity');
   const [currentUser, setCurrentUser] = useState(null);
@@ -78,7 +75,14 @@ export default function Profile({
 
   return (
     <Grid container spacing={2}>
-      <Grid item xs={12} md={9} order={{ xs: 2, sm: 2, md: 1 }}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 9
+        }}
+        sx={{
+          order: { xs: 2, sm: 2, md: 1 }
+        }}>
         <Box sx={{ marginBottom: 4 }}>
           <ProfileInformation
           profileData={currentUser ? profileData : otherProfileData}
@@ -86,7 +90,12 @@ export default function Profile({
           isLoadingProfile={currentUser ? isLoadingProfileData : isLoadingOtherProfile}
           error={currentUser ? isErrorProfileData : isErrorOtherProfile}
           />
-          <Box sx={{ display: 'flex', flexDirection: 'row' }} gap={2}>
+          <Box
+            sx={{
+              gap: 2,
+              display: 'flex',
+              flexDirection: 'row'
+            }}>
           {currentUser && (
             <>
               <Button
@@ -116,9 +125,17 @@ export default function Profile({
           )}
         </Box>
       </Grid>
-      <Grid item xs={12} md={3} order={{ xs: 1, sm: 1, md: 2 }} display={{ xs: 'none', md: 'block' }}>
+      <Grid
+        size={{
+          xs: 12,
+          md: 3
+        }}
+        sx={{
+          order: { xs: 1, sm: 1, md: 2 },
+          display: { xs: 'none', md: 'block' }
+        }}>
         {/* Something in the future like an Ad */}
       </Grid>
     </Grid>
-  )
+  );
 }

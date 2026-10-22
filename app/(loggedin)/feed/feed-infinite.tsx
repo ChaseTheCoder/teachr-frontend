@@ -5,7 +5,6 @@ import { Box } from '@mui/material';
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import Post from '../../../components/post/post';
 import { getDataNoToken } from '../../../services/unauthenticatedApiCalls';
-import FeedAd from '../../../components/googleAdsense/feed-ad';
 import { ActivityLoading, ActivityLoadingMultiSize } from '../../../components/activityLoading';
 import { IProfile } from '../../../types/types';
 import { getData } from '../../../services/authenticatedApiCalls';
@@ -24,7 +23,6 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
   const [profileParam, setProfileParam] = useState<string>('');
   const [gradeParams, setGradeParams] = useState<string>('');
   const [tagParams, setTagParams] = useState<string>('');
-  const [feedUrl, setFeedUrl] = useState<string>(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/feed/`);
 
   const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
     queryKey: ['profile'],
@@ -65,11 +63,8 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
     }
   }, [selectedGrades, selectedTags]);
 
-  useEffect(() => {
-    if (isProfileParamReady) {
-      setFeedUrl(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/feed/?page=1${gradeParams}${tagParams}${profileParam}`);
-    }
-  }, [gradeParams, isProfileParamReady, profileData, profileParam, tagParams]);
+  // derived during render (not synced via an effect) so the query never runs with a stale base URL
+  const feedUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/feed/?page=1${gradeParams}${tagParams}${profileParam}`;
 
 
   const {
@@ -126,7 +121,13 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
   if(status === 'pending') { return <ActivityLoadingMultiSize /> }
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column' }} gap={1}>
+    <Box
+      sx={{
+        gap: 1,
+        display: 'flex',
+        flexDirection: 'column'
+      }}>
+      <p>banana</p>
       {feedPosts?.pages.map((page, pageIndex) => (
       <React.Fragment key={`page-${pageIndex}`}>
         {page?.map((post) => {
@@ -142,7 +143,6 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
           );
         }
         })}
-        <FeedAd key={`ad-${pageIndex}`} />
       </React.Fragment>
       ))}
       {isFetchingNextPage && <ActivityLoading />}

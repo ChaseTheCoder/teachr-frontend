@@ -1,8 +1,7 @@
 'use client'
 
 import { useUser } from '@auth0/nextjs-auth0/client';
-import { Box, TextField, Typography, Alert } from '@mui/material';
-import { LoadingButton } from '@mui/lab';
+import { Box, TextField, Typography, Alert, Button } from '@mui/material';
 import { useEffect, useState } from 'react';
 import Surface from '../../components/surface/Surface';
 import { postOrPatchData } from '../../services/authenticatedApiCalls';
@@ -63,7 +62,12 @@ export default function SignUp() {
       <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <Typography variant='h4' component='h1' gutterBottom>Create Profile Before Using App</Typography>
         <Surface>
-          <Box sx={{ display: 'flex', flexDirection: 'column' }} gap={3}>
+          <Box
+            sx={{
+              gap: 3,
+              display: 'flex',
+              flexDirection: 'column'
+            }}>
             {error && (
               <Alert severity="error" sx={{ mb: 2 }}>
                 Error creating profile. Please refersh page and try again.
@@ -76,9 +80,10 @@ export default function SignUp() {
             )}
             <Typography
               variant='h2'
-              fontWeight='bold'
-              sx={{ fontSize: '22px'}}
-            >
+              sx={{
+                fontWeight: 'bold',
+                fontSize: '22px'
+              }}>
               Displayed Information
             </Typography>
             <TextField 
@@ -121,7 +126,7 @@ export default function SignUp() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
             />
-            <LoadingButton
+            <Button
               color='success'
               variant='contained'
               disabled={disableUpdate}
@@ -131,10 +136,10 @@ export default function SignUp() {
               sx={{ width: 'fit-content' }}
             >
                 Create Profile
-            </LoadingButton>
+            </Button>
           </Box>
         </Surface>
       </Box>
     </Box>
-  )
+  );
 }
