@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { postOrPatchData } from "../../../../services/authenticatedApiCalls";
 import { useState } from "react";
-import { set } from "@auth0/nextjs-auth0/dist/session";
 
 interface IMemberCard {
   member: IProfileBatch;

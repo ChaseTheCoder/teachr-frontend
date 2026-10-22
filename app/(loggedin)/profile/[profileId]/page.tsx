@@ -13,13 +13,10 @@ import { IProfile } from '../../../../types/types';
 import { getDataNoToken } from '../../../../services/unauthenticatedApiCalls';
 import { useUserContext } from '../../../../context/UserContext';
 import { ActivityLoading } from '../../../../components/activityLoading';
-import { useRouter } from 'next/navigation';
+import { useRouter, useParams } from 'next/navigation';
 
-export default function Profile({
-  params,
-}: {
-  params: { profileId: string };
-}) {
+export default function Profile() {
+  const params = useParams<{ profileId: string }>();
   const router = useRouter();
   const [sectionSelected, setSectionSelected] = useState('activity');
   const [currentUser, setCurrentUser] = useState(null);

@@ -11,11 +11,12 @@ The request names a **subject** (from the catalog below, or free text you map to
 
 ## Project context
 
-- Next.js 13 App Router, React 18, TypeScript, MUI (`@mui/material`), Auth0 (`@auth0/nextjs-auth0`). Node 18 via nvm.
+- Next.js 16 App Router (Turbopack), React 18, TypeScript, MUI 9 (`@mui/material`), Auth0 v4 (`@auth0/nextjs-auth0`: `lib/auth0.ts` + `proxy.ts`, routes under `/auth/*`). Node 22 via nvm.
+- Next 16: route `params`/`searchParams` are Promises. Server components `await` them; client components use `useParams()`/`useSearchParams()` (React 18 has no `use()`). `useSearchParams()` needs a `<Suspense>` boundary.
 - Server vs. client components matter: hooks, state, refs, and context only work in files with `'use client'`. Never add hooks to a server component without making it a client component, and say so if you do.
 - React 18: `forwardRef` is still required to receive `ref` on function components. Strict Mode runs effects twice in dev, which is not a bug.
 - MUI already portals Modal/Dialog/Menu/Popover/Tooltip. Don't hand-roll portals for those.
-- Next 13 App Router supports `error.tsx` and `loading.tsx` segment files (built-in error boundaries and Suspense).
+- The App Router supports `error.tsx` and `loading.tsx` segment files (built-in error boundaries and Suspense).
 
 ## Workflow
 
@@ -29,7 +30,7 @@ The request names a **subject** (from the catalog below, or free text you map to
 4. **Verify.** Run, from the repo root:
    ```sh
    export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nvm.sh"; nvm use >/dev/null
-   npx tsc --noEmit && npm run lint && npm run build
+   npx tsc --noEmit && npx next build
    ```
    If something fails because of your change, fix it. If it was already failing before your change, say so and don't paper over it.
 5. **Report** using the format at the bottom. Also save the same report to `.claude/react-reviews/YYYY-MM-DD-<subject-slug>.md` so the developer keeps a learning log.

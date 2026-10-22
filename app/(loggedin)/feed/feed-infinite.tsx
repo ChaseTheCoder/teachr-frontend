@@ -24,7 +24,6 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
   const [profileParam, setProfileParam] = useState<string>('');
   const [gradeParams, setGradeParams] = useState<string>('');
   const [tagParams, setTagParams] = useState<string>('');
-  const [feedUrl, setFeedUrl] = useState<string>(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/feed/`);
 
   const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
     queryKey: ['profile'],
@@ -65,11 +64,8 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
     }
   }, [selectedGrades, selectedTags]);
 
-  useEffect(() => {
-    if (isProfileParamReady) {
-      setFeedUrl(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/feed/?page=1${gradeParams}${tagParams}${profileParam}`);
-    }
-  }, [gradeParams, isProfileParamReady, profileData, profileParam, tagParams]);
+  // derived during render (not synced via an effect) so the query never runs with a stale base URL
+  const feedUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/feed/?page=1${gradeParams}${tagParams}${profileParam}`;
 
 
   const {

@@ -1,15 +1,23 @@
 'use client'
 
+import { useParams } from 'next/navigation';
+
 import React from 'react';
 import { Grid } from '@mui/material';
 import SearchFeed from './feed-infinite';
 
-export default function search({
-  params,
-}: {
-  params: { q: string };
-}) {
-  const searchParam = params.q;
+const safeDecode = (value: string) => {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+};
+
+export default function search() {
+  const params = useParams<{ q: string }>();
+  // normalize to plain text whether or not Next already decoded the segment
+  const searchParam = safeDecode(params.q);
 
   return (
     <Grid container spacing={2}>

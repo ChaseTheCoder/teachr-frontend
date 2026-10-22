@@ -1,6 +1,6 @@
 'use client'
 
-import { UserProvider as Auth0UserProvider } from '@auth0/nextjs-auth0/client';
+import { Auth0Provider as Auth0UserProvider } from '@auth0/nextjs-auth0/client';
 import React from 'react'
 import './globals.css'
 import ResponsiveAppBar from '../components/ResponsiveAppBar/ResponsiveAppBar';
@@ -9,7 +9,6 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import Footer from '../components/footer';
 import "react-day-picker/style.css";
 import { Box } from '@mui/material';
-import Script from 'next/script';
 import { UserProvider } from '../context/UserContext';
 import { usePathname } from 'next/navigation';
 import GoogleAnalytics from '../components/GoogleAnalytics';
@@ -31,12 +30,14 @@ export default function RootLayout({
   let pathname = usePathname()
   return (
     <html lang="en">
-      <Script
-        async
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_GOOGLE_ADS_CLIENT_ID}`}
-        strategy="lazyOnload"
-        crossOrigin="anonymous"
-        ></Script>
+      <head>
+        {/* plain <script> rather than next/script: AdSense rejects next/script's data-nscript attribute */}
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_GOOGLE_ADS_CLIENT_ID}`}
+          crossOrigin="anonymous"
+        ></script>
+      </head>
       <body suppressHydrationWarning>
         <GoogleAnalytics />
         <QueryClientProvider client={queryClient}>

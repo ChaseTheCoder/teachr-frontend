@@ -28,6 +28,7 @@ export default function HomePage() {
                   }}>
                   <Image
                     src="/AppleHappySmile1.png"
+                    loading="eager"
                     alt="Educational Illustration"
                     width={0}
                     height={0}
@@ -78,7 +79,7 @@ export default function HomePage() {
                   }}>
                   <Button
                     color='success'
-                    href={'/api/auth/signup'}
+                    href={'/auth/login?screen_hint=signup&returnTo=/signup'}
                     variant='contained'
                     size='large'
                   >
@@ -318,7 +319,7 @@ export default function HomePage() {
             </Box>
             <Button
               color='success'
-              href={'/api/auth/signup'}
+              href={'/auth/login?screen_hint=signup&returnTo=/signup'}
               variant='contained'
               size='large'
             >

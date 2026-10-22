@@ -1,8 +1,8 @@
 import PostLayout from "./layout";
 import { getDataNoToken } from "../../../../services/unauthenticatedApiCalls";
 
-export async function generateMetadata({ params }) {
-  const postId = params.postId;
+export async function generateMetadata({ params }: { params: Promise<{ postId: string }> }) {
+  const { postId } = await params;
   const post = await getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/post/${postId}/`);
   return {
     title: `${post.title} - Teacher Lounge`,
@@ -11,15 +11,10 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function Page({
-  params,
-}: {
-  params: { postId: string };
-}) {
-
+export default function Page() {
   return (
     <div>
-      <PostLayout params={params} />
+      <PostLayout />
     </div>
   );
 }

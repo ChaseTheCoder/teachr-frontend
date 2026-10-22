@@ -1,7 +1,17 @@
 'use server'
-import { getAccessToken, getSession } from '@auth0/nextjs-auth0';
+import { auth0 } from '../lib/auth0';
 import { NextRequest, NextResponse } from 'next/server';
 import { redirect } from 'next/navigation';
+
+// Auth0 v4 returns { token }; keep the v3 { accessToken } shape the functions below rely on
+async function getAccessToken() {
+  const { token } = await auth0.getAccessToken();
+  return { accessToken: token };
+}
+
+async function getSession() {
+  return auth0.getSession();
+}
 
 export async function getData(apiUrl) {
   try {

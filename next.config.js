@@ -29,12 +29,10 @@ const nextConfig = {
     ]
   },
   reactStrictMode: true,
-  swcMinify: true,
-  experimental: {
-    serverActions: true,
-  },
   images: {
-    domains: ['teachr-backend.onrender.com'],
+    remotePatterns: [
+      { protocol: 'https', hostname: 'teachr-backend.onrender.com' },
+    ],
   },
 }
 

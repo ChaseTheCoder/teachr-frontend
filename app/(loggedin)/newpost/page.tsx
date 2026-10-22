@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useRef } from 'react';
+import React, { Suspense, useState, useRef } from 'react';
 import { Box, Button, Chip, Grid, Skeleton, TextField, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import { getData, postOrPatchData } from '../../../services/authenticatedApiCalls';
@@ -14,7 +14,16 @@ import Editor from '../../../components/editor';
 import { PostType } from './postType';
 import GroupAbout from '../groups/[groupId]/groupAbout';
 
-export default function NewPost() {
+// useSearchParams() needs a Suspense boundary so the page can be prerendered
+export default function NewPostPage() {
+  return (
+    <Suspense fallback={null}>
+      <NewPost />
+    </Suspense>
+  );
+}
+
+function NewPost() {
   const { user, error, isLoading: isLoadingUser } = useUser();
   const auth0Id = user?.sub;
   const searchParams = useSearchParams();
@@ -171,7 +180,7 @@ export default function NewPost() {
           </Typography>
           <Button
             color='success'
-            href={'/api/auth/signup'}
+            href={'/auth/login?screen_hint=signup&returnTo=/signup'}
             variant='contained'
             size='large'
             sx={{ marginBottom: 2 }}

@@ -73,7 +73,7 @@ export default function PostComment({ postId }: Props) {
   if(!isLoadingUser && !user) return (
     <Button
       color='success'
-      href={'/api/auth/signup'}
+      href={'/auth/login?screen_hint=signup&returnTo=/signup'}
       variant='contained'
       size='large'
       sx={{ marginBottom: 1.5}}

@@ -158,7 +158,7 @@ export default function Right({ auth0Id }: { auth0Id: string }) {
           ))}
           <a
             key='logout'
-            href='/api/auth/logout/'
+            href='/auth/logout'
           >
             <MenuItem
               onClick={handleLogout}

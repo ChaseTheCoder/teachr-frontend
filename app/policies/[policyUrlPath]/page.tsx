@@ -1,5 +1,7 @@
 'use client'
 
+import { useParams } from 'next/navigation';
+
 import React from 'react';
 import { Typography, Box, Container, Skeleton } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
@@ -14,7 +16,8 @@ interface PolicyData {
   url_path_name: string;
 }
 
-export default function Policy({ params }: { params: { policyUrlPath: string }}) {
+export default function Policy() {
+  const params = useParams<{ policyUrlPath: string }>();
   const { data: policyData, isLoading } = useQuery<PolicyData>({
     queryKey: ['policy', params.policyUrlPath],
     queryFn: () => getDataNoToken(

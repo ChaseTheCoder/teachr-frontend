@@ -1,5 +1,7 @@
 'use client'
 
+import { useParams } from 'next/navigation';
+
 import { useEffect } from 'react';
 import { Box, Chip, Grid, Skeleton, useMediaQuery, useTheme } from "@mui/material";
 import { Add } from '@mui/icons-material';
@@ -16,11 +18,8 @@ import AdminSettings from "./adminSettings";
 import GroupMembership from "./groupMembership";
 import Link from 'next/link';
 
-export default function GroupLayout({
-  params
-}: {
-  params: { groupId: string };
-}) {
+export default function GroupLayout() {
+  const params = useParams<{ groupId: string }>();
   const { user, auth0Id, isLoadingUser } = useUserContext();
   const theme = useTheme();
   const isMediumScreen = useMediaQuery(theme.breakpoints.up('md'));
