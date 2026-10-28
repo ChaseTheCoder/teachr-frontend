@@ -21,8 +21,6 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
   const queryClient = useQueryClient();
   const [isProfileParamReady, setIsProfileParamReady] = useState(false);
   const [profileParam, setProfileParam] = useState<string>('');
-  const [gradeParams, setGradeParams] = useState<string>('');
-  const [tagParams, setTagParams] = useState<string>('');
 
   const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
     queryKey: ['profile'],
@@ -48,22 +46,8 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
     }
   }, [profileData, isFetchingProfileData, isLoadingProfileData, isLoadingUser]);
 
-  useEffect(() => {
-    if (selectedGrades.length > 0) {
-      const params = selectedGrades.map(grade => `&grade_ids=${grade}`).join('');
-      setGradeParams(params);
-    } else {
-      setGradeParams('');
-    }
-    if (selectedTags.length > 0) {
-      const params = selectedTags.map(tag => `&tag_ids=${tag}`).join('');
-      setTagParams(params);
-    } else {
-      setTagParams('');
-    }
-  }, [selectedGrades, selectedTags]);
-
-  // derived during render (not synced via an effect) so the query never runs with a stale base URL
+  const gradeParams = selectedGrades.map(grade => `&grade_ids=${grade}`).join('');
+  const tagParams = selectedTags.map(tag => `&tag_ids=${tag}`).join('');
   const feedUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/feed/?page=1${gradeParams}${tagParams}${profileParam}`;
 
 
@@ -127,7 +111,6 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
         display: 'flex',
         flexDirection: 'column'
       }}>
-      <p>banana</p>
       {feedPosts?.pages.map((page, pageIndex) => (
       <React.Fragment key={`page-${pageIndex}`}>
         {page?.map((post) => {
