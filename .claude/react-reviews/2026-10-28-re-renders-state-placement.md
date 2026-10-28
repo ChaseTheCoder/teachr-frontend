@@ -2,7 +2,7 @@
 
 **Subject:** Re-renders & state placement (catalog #1), plus closely linked reconciliation (#4), context (#6), and memoization (#3) findings that drive re-renders in the same code.
 **Scope:** `app/(loggedin)/feed/{page,feed-infinite,popular}.tsx`, plus `components/post/{post,avatar,voteButtons}.tsx` and `context/UserContext.tsx`, since the feed renders them N times.
-**Mode:** Suggestions, with #1, #2, and #5 applied (the three behind the chip-click trace). `tsc --noEmit` passes; build not run.
+**Mode:** Suggestions, with #1, #2, #3, and #5 applied. `tsc --noEmit` passes; build not run.
 **Findings:** 9 (2 bugs, 5 perf, 2 maintainability).
 
 ---
@@ -51,7 +51,7 @@ That was 3 commits where 1 would do, and 2 of them were wasted.
   ```
   `[].map().join('')` is already `''`, so the `length > 0` branches aren't needed.
 
-## 3. `profileParam` / `isProfileParamReady` derived via an effect (perf, with a caveat)
+## 3. `profileParam` / `isProfileParamReady` derived via an effect (perf, with a caveat) — ✅ applied
 `feed-infinite.tsx:22-23, 40-49`
 
 - **Problem:** Same pattern as #2. The feed query can only be enabled one render after the profile settles.
