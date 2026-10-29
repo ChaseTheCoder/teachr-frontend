@@ -66,7 +66,7 @@ const Popular: React.FC<FilterProps> = (filterProps) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
-  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
+  const { data: profileData, isLoading: isLoadingProfileData } = useQuery<IProfile>({
     queryKey: ['profile'],
     queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
     staleTime: 1000 * 60 * 60,
@@ -79,7 +79,7 @@ const Popular: React.FC<FilterProps> = (filterProps) => {
     },
   });
 
-  const { data: gradesData, isFetching: isFetchingGradesData, isLoading: isLoadingGradesData, isError: isErrorGradesData } = useQuery({
+  const { data: gradesData, isLoading: isLoadingGradesData } = useQuery({
     queryKey: ['grades'],
     queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/grades/`),
     staleTime: 1000 * 60 * 60,
@@ -88,7 +88,7 @@ const Popular: React.FC<FilterProps> = (filterProps) => {
     refetchOnMount: false,
   });
 
-  const { data: tagsData, isFetching: isFetchingTagsData, isLoading: isLoadingTagsData, isError: isErrorTagsData } = useQuery({
+  const { data: tagsData, isLoading: isLoadingTagsData } = useQuery({
     queryKey: ['tags'],
     queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/tags/`),
     staleTime: 1000 * 60 * 60,

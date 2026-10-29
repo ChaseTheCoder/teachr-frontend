@@ -2,7 +2,7 @@
 
 **Subject:** Re-renders & state placement (catalog #1), plus closely linked reconciliation (#4), context (#6), and memoization (#3) findings that drive re-renders in the same code.
 **Scope:** `app/(loggedin)/feed/{page,feed-infinite,popular}.tsx`, plus `components/post/{post,avatar,voteButtons}.tsx` and `context/UserContext.tsx`, since the feed renders them N times.
-**Mode:** Suggestions, with #1–#5 applied. `tsc --noEmit` passes; build not run.
+**Mode:** Suggestions, with #1–#8 applied. `tsc --noEmit` passes; build not run.
 **Findings:** 9 (2 bugs, 5 perf, 2 maintainability).
 
 ---
@@ -83,20 +83,20 @@ That was 3 commits where 1 would do, and 2 of them were wasted.
 - **Suggestion:** Move it to module scope with props `{ grades, tags, selectedGrades, selectedTags, onToggleGrade, onToggleTag }`. This pairs naturally with #1.
 - **See it:** Tab to a chip and press Space. Focus jumps to `<body>`.
 
-## 6. Rest-spreading `useInfiniteQuery` disables tracked props (perf)
+## 6. Rest-spreading `useInfiniteQuery` disables tracked props (perf) — ✅ applied
 `feed-infinite.tsx:70-82`
 
 - **Concept:** TanStack Query v5 re-renders a component only for the result fields it reads (tracked via a proxy). Object rest (`...result`) enumerates every field, so the component subscribes to all of them.
 - **Problem:** `...result` (unused), plus unused `isFetching`, `fetchPreviousPage`, `hasPreviousPage`, and `isFetchingPreviousPage`, make InfiniteFeed re-render on every fetch-status, `dataUpdatedAt`, and refetch change. Each of those re-renders every `Post` on every loaded page (see #7).
 - **Suggestion:** Destructure only `data, fetchNextPage, hasNextPage, isFetchingNextPage, status`. The same applies to the unused `isError…`/`isFetching…` fields in `popular.tsx` and `voteButtons.tsx`. Each one you read is a subscription.
 
-## 7. Every InfiniteFeed render re-renders all N posts (perf, measure first)
+## 7. Every InfiniteFeed render re-renders all N posts (perf, measure first) — ✅ applied (`React.memo(Post)`; not profiled)
 `feed-infinite.tsx:131-147`, `components/post/post.tsx:21`
 
 - **Problem:** `Post` isn't memoized, so any InfiniteFeed render re-renders every loaded post. That includes `isFetchingNextPage` going true and then false on each page load, which also recreates `lastPostElementRef` and re-runs the observer setup. After 5 pages, that's 5×page-size posts re-rendering twice per scroll load.
 - **Suggestion, in order:** (a) fix #4 and #6 first, which removes most of these renders; (b) then, *if the Profiler still shows it*, wrap `Post` in `React.memo`. It would actually work here: `post` and `post.user` are reference-stable across page fetches thanks to `structuralSharing`, and no function or inline-children props are passed. Moving `<ActivityLoading/>` and the sentinel into a small sibling component would keep the `isFetchingNextPage` toggle from touching the list at all.
 
-## 8. `UserContext` value is a new object every provider render (perf)
+## 8. `UserContext` value is a new object every provider render (perf) — ✅ applied
 `context/UserContext.tsx:47`
 
 - **Concept:** Context consumers re-render whenever the `value` reference changes.

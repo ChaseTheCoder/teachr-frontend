@@ -51,16 +51,12 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
   const {
     data: feedPosts,
     fetchNextPage,
-    fetchPreviousPage,
     hasNextPage,
-    hasPreviousPage,
     isFetching,
     isLoading,
     isFetchingNextPage,
-    isFetchingPreviousPage,
     isPlaceholderData,
     status,
-    ...result
   } = useInfiniteQuery({
     queryKey: ['postsFeed', feedUrl],
     queryFn: ({ pageParam }) => getDataNoToken(feedUrl + `&page=${pageParam}`),

@@ -27,7 +27,7 @@ const VoteButtons: React.FC<VoteButtonsProps> = ({ type, upvotes, downvotes, has
   const [hasUpvoted, setHasUpvoted] = useState(has_upvoted);
   const [hasDownvoted, setHasDownvoted] = useState(has_downvoted);
 
-  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
+  const { data: profileData } = useQuery<IProfile>({
     queryKey: ['profile'],
     queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
     staleTime: 1000 * 60 * 60,

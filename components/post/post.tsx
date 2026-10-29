@@ -18,7 +18,7 @@ type Props = {
   adminId?: string | null;
 }
 
-export default function Post({ post, profile, adminId }: Props) {
+function Post({ post, profile, adminId }: Props) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
@@ -234,3 +234,7 @@ export default function Post({ post, profile, adminId }: Props) {
     </Box>
   );
 }
+
+// feeds re-render on every fetch-status change; post/profile keep their identity across refetches
+// (structuralSharing), so memo lets unchanged posts skip those renders
+export default React.memo(Post);
