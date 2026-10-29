@@ -71,11 +71,9 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
     staleTime: 1000 * 60 * 5, // Add stale time to preserve cache
     enabled: isProfileParamReady && !!feedUrl,
     structuralSharing: true, // Enable structural sharing
-    // keep showing the previous filter's posts while the new filter loads, instead of going back to 'pending'
     placeholderData: keepPreviousData,
   });
 
-  // refetching with posts already on screen (e.g. after a chip click), as opposed to loading the next page
   const isRefreshing = isFetching && !isFetchingNextPage;
 
   // Pre-load images for next page
@@ -92,10 +90,11 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
     }
   }, [feedPosts?.pages]);
 
-  const lastPostElementRef = useCallback(node => {
+  // observes a single sentinel after the list, so posts never need a wrapper or ref of their own
+  const sentinelRef = useCallback((node: HTMLDivElement | null) => {
+    if (observer.current) observer.current.disconnect();
     // placeholder posts belong to the previous filter, so don't page through them
     if (isLoading || isFetchingNextPage || isPlaceholderData) return;
-    if (observer.current) observer.current.disconnect();
     observer.current = new IntersectionObserver(entries => {
       if (entries[0].isIntersecting && hasNextPage) {
         fetchNextPage();
@@ -126,21 +125,12 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
       }}>
       {feedPosts?.pages.map((page, pageIndex) => (
       <React.Fragment key={`page-${pageIndex}`}>
-        {page?.map((post) => {
-        if (feedPosts.pages.length === pageIndex + 1) {
-          return (
-          <div ref={lastPostElementRef} key={post.id}>
-            <Post post={post} profile={post.user} />
-          </div>
-          );
-        } else {
-          return (
-          <Post key={`feed-${post.id}`} post={post} profile={post.user} />
-          );
-        }
-        })}
+        {page?.map((post) => (
+          <Post key={post.id} post={post} profile={post.user} />
+        ))}
       </React.Fragment>
       ))}
+      <div ref={sentinelRef} />
       {isFetchingNextPage && <ActivityLoading />}
     </Box>
   );

@@ -2,7 +2,7 @@
 
 **Subject:** Re-renders & state placement (catalog #1), plus closely linked reconciliation (#4), context (#6), and memoization (#3) findings that drive re-renders in the same code.
 **Scope:** `app/(loggedin)/feed/{page,feed-infinite,popular}.tsx`, plus `components/post/{post,avatar,voteButtons}.tsx` and `context/UserContext.tsx`, since the feed renders them N times.
-**Mode:** Suggestions, with #1, #2, #3, and #5 applied. `tsc --noEmit` passes; build not run.
+**Mode:** Suggestions, with #1–#5 applied. `tsc --noEmit` passes; build not run.
 **Findings:** 9 (2 bugs, 5 perf, 2 maintainability).
 
 ---
@@ -58,7 +58,7 @@ That was 3 commits where 1 would do, and 2 of them were wasted.
 - **Suggestion:** Derive `profileParam` from `profileData?.id` during render. **Caveat:** the effect *latches* `isProfileParamReady = true` and never resets it, while a derived `!isFetchingProfileData && …` would turn false again on a profile refetch. That's harmless, since `enabled: false` keeps existing data, but it is a behavior change. Base readiness on `!isLoadingUser && !isLoadingProfileData` (not `isFetching`) to stay close to today's behavior.
 - **Related (out of subject):** this is a request waterfall. The feed waits for the profile fetch.
 
-## 4. The last page's posts remount when the next page arrives (**bug**)
+## 4. The last page's posts remount when the next page arrives (**bug**) — ✅ applied (kept per-page Fragments instead of `flatMap`, since offset paging can repeat a post id across pages)
 `feed-infinite.tsx:131-146`
 
 - **Concept:** Reconciliation matches by type and key. A different element type or key means unmount + mount, which loses state.
