@@ -1,34 +1,20 @@
 'use client'
 
 import { Grid } from "@mui/material";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { getData } from "../../../../services/authenticatedApiCalls";
-import { IProfile } from "../../../../types/types";
 import { useUserContext } from "../../../../context/UserContext";
 import UserPost from "./userPost";
 import Comments from "./comments";
 import PostComment from "./postComment";
+import { useProfile } from '../../../../queries/profile';
 
 type Props = {
   postId: string
 }
 
 export default function PostView({ postId }: Props) {
-  const { user, auth0Id, isLoadingUser } = useUserContext();
-  const queryClient = useQueryClient()
-  
-  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
-    queryKey: ['profile'],
-    queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
-    staleTime: 1000 * 60 * 60,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    refetchOnMount: false,
-    enabled: !!auth0Id,
-    initialData: () => {
-      return queryClient.getQueryData(['profile']);
-    },
-  });
+  const { isLoadingUser } = useUserContext();
+  // the one profile subscription on this page; children get the id as a prop
+  const { data: profileData, isLoading: isLoadingProfileData } = useProfile();
 
   if(isLoadingUser || isLoadingProfileData) return (null);
   
@@ -43,7 +29,7 @@ export default function PostView({ postId }: Props) {
           postId={postId}
           currentUserId={profileData?.id}
         />
-        <PostComment postId={postId} />
+        <PostComment postId={postId} currentUserId={profileData?.id} />
         <Comments
           postId={postId}
           currentUserId={profileData?.id}

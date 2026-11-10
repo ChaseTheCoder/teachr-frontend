@@ -6,9 +6,7 @@ import { useRouter } from 'next/navigation';
 import { postOrPatchData } from '../../../../services/authenticatedApiCalls';
 import Surface from "../../../../components/surface/Surface";
 import { useUser } from "@auth0/nextjs-auth0/client";
-import { useQuery } from '@tanstack/react-query';
-import { IProfile } from '../../../../types/types';
-import { getDataNoToken } from '../../../../services/unauthenticatedApiCalls';
+import { useProfile } from '../../../../queries/profile';
 
 export default function NewGroup() {
   const { user, error, isLoading: isLoadingUser } = useUser();
@@ -19,12 +17,7 @@ export default function NewGroup() {
   const [isLoading, setLoading] = useState(false);
   const router = useRouter();
   
-  const { data: profileData, isLoading: isLoadingProfile } = useQuery<IProfile>({
-    queryKey: ['profile'],
-    queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
-    staleTime: 1000 * 60 * 60,
-    enabled: !!auth0Id,
-  });
+  const { data: profileData, isLoading: isLoadingProfile } = useProfile();
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();

@@ -5,9 +5,8 @@ import { Box, IconButton, Typography } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import { useUserContext } from '../../context/UserContext';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { getData, postOrPatchData } from '../../services/authenticatedApiCalls';
-import { IProfile } from '../../types/types';
+import { postOrPatchData } from '../../services/authenticatedApiCalls';
+import { useProfile } from '../../queries/profile';
 
 interface VoteButtonsProps {
   upvotes: number;
@@ -19,25 +18,13 @@ interface VoteButtonsProps {
 }
 
 const VoteButtons: React.FC<VoteButtonsProps> = ({ type, upvotes, downvotes, has_upvoted, has_downvoted, postId }) => {
-  const { user, auth0Id, isLoadingUser } = useUserContext();
-  const queryClient = useQueryClient();
+  const { user, isLoadingUser } = useUserContext();
   const [upvotesCount, setUpvotesCount] = useState(upvotes);
   const [downvotesCount, setDownvotesCount] = useState(downvotes);
   const [hasUpvoted, setHasUpvoted] = useState(has_upvoted);
   const [hasDownvoted, setHasDownvoted] = useState(has_downvoted);
 
-  const { data: profileData } = useQuery<IProfile>({
-    queryKey: ['profile'],
-    queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
-    staleTime: 1000 * 60 * 60,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    refetchOnMount: false,
-    enabled: !!auth0Id,
-    initialData: () => {
-      return queryClient.getQueryData(['profile']);
-    },
-  });
+  const { data: profileData } = useProfile();
 
   // derived from the profile query, so it's correct on the first render instead of one effect later
   const disabled = !profileData;

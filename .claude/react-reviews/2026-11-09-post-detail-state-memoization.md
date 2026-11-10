@@ -2,7 +2,7 @@
 
 **Subject:** Re-renders & state placement (catalog #1) and memoization (#3), plus linked reconciliation (#4) and data-fetching findings that drive renders in the same code.
 **Scope:** `app/(loggedin)/post/[postId]/{page,layout,userPost,comments,postComment}.tsx`, plus `components/editor.tsx` since the comment form renders it.
-**Mode:** Suggestions, with #1–#4 applied. `tsc --noEmit` passes.
+**Mode:** Suggestions, with #1–#5 applied. `tsc --noEmit` passes.
 **Findings:** 8 (3 bugs, 3 perf, 2 maintainability).
 **Already helps here:** the feed work memoized the `UserContext` value and derived `disabled` in `VoteButtons`, and both apply on this page.
 
@@ -80,7 +80,7 @@ Deleting a comment does the same.
   Drop the `profileParam !== null` checks in `enabled`. The parent already waits for the user and profile before rendering these components, so `currentUserId` is final on their first render.
 - **Caveat / small bug:** `userPost`'s query key is `['post', postId]` but the URL includes `user_id`, and the response has user-specific fields (`has_upvoted`). Add `profileParam` to the key (`['post', postId, profileParam]`), as `Comments` already does, so a cached logged-out copy is never shown to a logged-in user.
 
-## 5. Redundant `['profile']` queries and unused query fields (perf, maintainability)
+## 5. Redundant `['profile']` queries and unused query fields (perf, maintainability) — ✅ applied (query definition moved to `queries/profile.ts`; `PostView` is the only subscriber on this page)
 `layout.tsx:18`, `userPost.tsx:29-44`, `postComment.tsx:17-33`, `comments.tsx:53`
 
 - **Concept:** Feed #6. Every `useQuery` is a subscription, and every result field you read is something that can trigger a re-render.

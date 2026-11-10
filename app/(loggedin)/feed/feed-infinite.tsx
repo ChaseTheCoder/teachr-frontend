@@ -3,13 +3,12 @@
 import React, { useEffect, useRef, useCallback } from 'react';
 import { Box } from '@mui/material';
 import { keyframes } from '@mui/material/styles';
-import { keepPreviousData, useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import Post from '../../../components/post/post';
 import { getDataNoToken } from '../../../services/unauthenticatedApiCalls';
 import { ActivityLoading, ActivityLoadingMultiSize } from '../../../components/activityLoading';
-import { IProfile } from '../../../types/types';
-import { getData } from '../../../services/authenticatedApiCalls';
 import { useUserContext } from '../../../context/UserContext';
+import { useProfile } from '../../../queries/profile';
 
 const shimmer = keyframes`
   from { background-position: 100% 0; }
@@ -23,21 +22,9 @@ interface InfiniteFeedProps {
 
 export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteFeedProps) {
   const observer = useRef<IntersectionObserver>();
-  const { auth0Id, isLoadingUser } = useUserContext();
-  const queryClient = useQueryClient();
+  const { isLoadingUser } = useUserContext();
 
-  const { data: profileData, isLoading: isLoadingProfileData } = useQuery<IProfile>({
-    queryKey: ['profile'],
-    queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
-    staleTime: 1000 * 60 * 60,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    refetchOnMount: false,
-    enabled: !!auth0Id,
-    initialData: () => {
-      return queryClient.getQueryData(['profile']);
-    },
-  });
+  const { data: profileData, isLoading: isLoadingProfileData } = useProfile();
 
   // isLoading (not isFetching) so a background profile refetch doesn't pause the feed
   const isProfileParamReady = !isLoadingUser && !isLoadingProfileData;

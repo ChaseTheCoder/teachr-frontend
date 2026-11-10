@@ -3,8 +3,8 @@
 import { Box, Fade, IconButton, List, ListItemButton, Paper, Popper, PopperPlacementType, Skeleton, Typography } from '@mui/material';
 import React from 'react';
 import MoreVert from '@mui/icons-material/MoreVert';
-import { deleteData, getData } from '../../../../services/authenticatedApiCalls';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { deleteData } from '../../../../services/authenticatedApiCalls';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { DeleteOutlined } from '@mui/icons-material';
 import Link from 'next/link';
 import Post404 from './not-found';
@@ -12,8 +12,6 @@ import { timeAgo } from '../../../../utils/time';
 import { getDataNoToken } from '../../../../services/unauthenticatedApiCalls';
 import TeacherAvatar from '../../../../components/post/avatar';
 import VoteButtons from '../../../../components/post/voteButtons';
-import { useUserContext } from '../../../../context/UserContext';
-import { IProfile } from '../../../../types/types';
 import CommentCount from '../../../../components/post/comment';
 import Tags from '../../../../components/tag';
 
@@ -26,22 +24,6 @@ export default function UserPost({ postId, currentUserId }: Props) {
   const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
   const [open, setOpen] = React.useState(false);
   const [placement, setPlacement] = React.useState<PopperPlacementType>();
-  const { user, auth0Id, isLoadingUser } = useUserContext();
-  const queryClient = useQueryClient();
-
-  const { data: profileData } = useQuery<IProfile>({
-    queryKey: ['profile'],
-    queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
-    staleTime: 1000 * 60 * 60,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    refetchOnMount: false,
-    enabled: !!auth0Id,
-    initialData: () => {
-      return queryClient.getQueryData(['profile']);
-    },
-  });
-
   const profileParam = currentUserId ? `?user_id=${currentUserId}` : '';
 
   const handleClickPopper =
@@ -52,14 +34,14 @@ export default function UserPost({ postId, currentUserId }: Props) {
       setPlacement(newPlacement);
     };
   
-  const { data: post, isFetching, isLoading, isError } = useQuery({
+  const { data: post, isLoading, isError } = useQuery({
     // profileParam is in the key because the response has per-user fields (has_upvoted / has_downvoted)
     queryKey: ['post', postId, profileParam],
     queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/post/${postId}/${profileParam}`),
     staleTime: 1000 * 60 * 60,
   })
   
-  const { data: profile, isFetching: isFetchingProfile, isLoading: isLoadingProfile, isError: isErrorProfile } = useQuery({
+  const { data: profile, isLoading: isLoadingProfile } = useQuery({
     queryKey: ['posterProfile', post?.user],
     queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile/${post.user}`),
     staleTime: 1000 * 60 * 60,
@@ -68,7 +50,7 @@ export default function UserPost({ postId, currentUserId }: Props) {
 
   const mutationDelete = useMutation({
     mutationFn: () => {
-      return deleteData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/post/${post.id}/?user_id=${profileData.id}`);
+      return deleteData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/post/${post.id}/?user_id=${currentUserId}`);
     },
     onSuccess: () => {
       window.location.href = '/feed';

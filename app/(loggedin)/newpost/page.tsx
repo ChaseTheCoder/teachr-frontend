@@ -7,12 +7,13 @@ import { getData, postOrPatchData } from '../../../services/authenticatedApiCall
 import Surface from "../../../components/surface/Surface";
 import { useUser } from "@auth0/nextjs-auth0/client";
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { IGrade, IProfile } from '../../../types/types';
+import { IGrade } from '../../../types/types';
 import { getDataNoToken } from '../../../services/unauthenticatedApiCalls';
 import { useSearchParams } from 'next/navigation';
 import Editor from '../../../components/editor';
 import { PostType } from './postType';
 import GroupAbout from '../groups/[groupId]/groupAbout';
+import { useProfile } from '../../../queries/profile';
 
 // useSearchParams() needs a Suspense boundary so the page can be prerendered
 export default function NewPostPage() {
@@ -38,18 +39,7 @@ function NewPost() {
   const tagInputRef = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
   
-  const { data: profileData, isLoading: isLoadingProfile, isError } = useQuery<IProfile>({
-    queryKey: ['profile'],
-    queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
-    staleTime: 1000 * 60 * 60,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    refetchOnMount: false,
-    enabled: !!auth0Id,
-    initialData: () => {
-      return queryClient.getQueryData(['profile']);
-    },
-  });
+  const { data: profileData, isLoading: isLoadingProfile, isError } = useProfile();
 
   const { data: groupData, isFetching: isFetchingGroupData, isLoading: isLoadingGroupData, isError: isErrorGroupData } = useQuery({
     queryKey: ['group', groupId],

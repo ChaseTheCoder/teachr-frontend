@@ -2,26 +2,19 @@ import React, { useEffect } from 'react';
 import { useUserContext } from '../../../context/UserContext';
 import { useQuery } from '@tanstack/react-query';
 import { getData } from '../../../services/authenticatedApiCalls';
-import { IGroupList, IProfile } from '../../../types/types';
+import { IGroupList } from '../../../types/types';
 import { Box, Button, Typography } from '@mui/material';
 import GroupCard from './groupCard';
 import { ActivityLoadingMultiSize } from '../../../components/activityLoading';
 import MustBeLoggedIn from '../../../components/mustBeLoggedIn';
 import { AddCircleOutlined } from '@mui/icons-material';
 import Link from 'next/link';
+import { useProfile } from '../../../queries/profile';
 
 const GroupList: React.FC = () => {
   const { auth0Id, isLoadingUser } = useUserContext();
   
-  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
-    queryKey: ['profile'],
-    queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
-    staleTime: 1000 * 60 * 60,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    refetchOnMount: false,
-    enabled: !!auth0Id,
-  });
+  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useProfile();
 
   const { data: groupData, isFetching: isFetchingGroupData, isLoading: isLoadingGroupData, isError: isErrorGroupData } = useQuery<IGroupList>({
     queryKey: ['groups'],

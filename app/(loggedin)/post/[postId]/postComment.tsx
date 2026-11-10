@@ -2,43 +2,30 @@
 
 import React, { useState } from 'react';
 import { Box, Button, Skeleton } from '@mui/material';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { getData, postOrPatchData } from '../../../../services/authenticatedApiCalls';
-import { IProfile } from '../../../../types/types';
+import { useQueryClient } from '@tanstack/react-query';
+import { postOrPatchData } from '../../../../services/authenticatedApiCalls';
 import { useUserContext } from '../../../../context/UserContext';
 import Editor from '../../../../components/editor';
 
 type Props = {
   postId: string
+  currentUserId: string | undefined
 }
 
-export default function PostComment({ postId }: Props) {
+export default function PostComment({ postId, currentUserId }: Props) {
   const queryClient = useQueryClient();
-  const { user, auth0Id, isLoadingUser } = useUserContext();
+  const { user, isLoadingUser } = useUserContext();
   const [body, setBody] = useState('');
   const [isLoading, setLoading] = useState(false);
   const [isTextFieldFocused, setTextFieldFocused] = useState(false);
   // stay open while there's a draft, even after the editor loses focus, so text and the Post button never disappear
   const isExpanded = isTextFieldFocused || body !== '';
-  
-  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
-    queryKey: ['profile'],
-    queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
-    staleTime: 1000 * 60 * 60,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    refetchOnMount: false,
-    enabled: !!auth0Id,
-    initialData: () => {
-      return queryClient.getQueryData(['profile']);
-    },
-  });
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     
-    // Add validation to ensure profileData exists
-    if (!profileData?.id) {
+    // need the profile id to attribute the comment
+    if (!currentUserId) {
       console.error('Profile data not available');
       return;
     }
@@ -46,7 +33,7 @@ export default function PostComment({ postId }: Props) {
     setLoading(true);
 
     const newComment = {
-      user: profileData.id,
+      user: currentUserId,
       body: body
     };
 
@@ -62,7 +49,7 @@ export default function PostComment({ postId }: Props) {
     }
   };
 
-  if (isLoadingUser || isLoadingProfileData) return (
+  if (isLoadingUser) return (
     <Box sx={{ display: 'flex', flexDirection: 'column' }} >
       <Skeleton variant='rounded' height={80} />
     </Box>
@@ -149,7 +136,7 @@ export default function PostComment({ postId }: Props) {
               type='submit'
               variant='contained'
               color='success'
-              disabled={body === '' || isLoadingProfileData || !profileData?.id} // Check for profileData.id specifically
+              disabled={body === '' || !currentUserId}
               loading={isLoading}
             >
               Post

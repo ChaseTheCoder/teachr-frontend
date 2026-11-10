@@ -5,9 +5,8 @@ import { useParams } from 'next/navigation';
 import { useEffect } from 'react';
 import { Box, Chip, Grid, Skeleton, useMediaQuery, useTheme } from "@mui/material";
 import { Add } from '@mui/icons-material';
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { getData } from "../../../../services/authenticatedApiCalls";
-import { IProfile } from "../../../../types/types";
 import { useUserContext } from "../../../../context/UserContext";
 import GroupInformation from "./groupInformation";
 import { useState } from "react";
@@ -17,13 +16,13 @@ import GroupAbout from "./groupAbout";
 import AdminSettings from "./adminSettings";
 import GroupMembership from "./groupMembership";
 import Link from 'next/link';
+import { useProfile } from '../../../../queries/profile';
 
 export default function GroupLayout() {
   const params = useParams<{ groupId: string }>();
   const { user, auth0Id, isLoadingUser } = useUserContext();
   const theme = useTheme();
   const isMediumScreen = useMediaQuery(theme.breakpoints.up('md'));
-  const queryClient = useQueryClient()
   const { groupId } = params;
   const [sectionSelected, setSectionSelected] = useState('activity');
 
@@ -33,18 +32,7 @@ export default function GroupLayout() {
     }
   }, [isMediumScreen, sectionSelected]);
   
-  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
-    queryKey: ['profile'],
-    queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
-    staleTime: 1000 * 60 * 60,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    refetchOnMount: false,
-    enabled: !!auth0Id,
-    initialData: () => {
-      return queryClient.getQueryData(['profile']);
-    },
-  });
+  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useProfile();
 
   const { data: groupData, isFetching: isFetchingGroupData, isLoading: isLoadingGroupData, isError: isErrorGroupData } = useQuery({
     queryKey: ['group', groupId],
