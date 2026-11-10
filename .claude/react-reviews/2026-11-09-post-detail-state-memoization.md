@@ -2,7 +2,7 @@
 
 **Subject:** Re-renders & state placement (catalog #1) and memoization (#3), plus linked reconciliation (#4) and data-fetching findings that drive renders in the same code.
 **Scope:** `app/(loggedin)/post/[postId]/{page,layout,userPost,comments,postComment}.tsx`, plus `components/editor.tsx` since the comment form renders it.
-**Mode:** Suggestions, with #1 and #2 applied. `tsc --noEmit` passes.
+**Mode:** Suggestions, with #1, #2, and #3 applied. `tsc --noEmit` passes.
 **Findings:** 8 (3 bugs, 3 perf, 2 maintainability).
 **Already helps here:** the feed work memoized the `UserContext` value and derived `disabled` in `VoteButtons`, and both apply on this page.
 
@@ -50,7 +50,7 @@ Deleting a comment does the same.
   ```
 - **Related:** once comments stop remounting, `VoteButtons`' copy-props-into-state means a comment keeps its local vote count even if a refetch brings new numbers. That's acceptable for now, but it's the same "update the cache on vote" item left open from the feed review.
 
-## 3. One menu state for the whole comment list (**bug** + perf)
+## 3. One menu state for the whole comment list (**bug** + perf) — ✅ applied (`commentItem.tsx`; MUI `Menu` instead of `Popper` + `ClickAwayListener`)
 `comments.tsx:19-43, 147-151, 190-215`
 
 - **Concept:** Put state at the lowest component that needs it. A per-item UI toggle shouldn't live in the list's parent.

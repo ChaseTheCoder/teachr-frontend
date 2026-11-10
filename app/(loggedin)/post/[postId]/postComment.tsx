@@ -34,12 +34,8 @@ export default function PostComment({ postId }: Props) {
     },
   });
 
-  console.log('Profile Data:', profileData);
-
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    console.log('Submitting comment:', body);
-    console.log('Current User ID:', profileData?.id);
     
     // Add validation to ensure profileData exists
     if (!profileData?.id) {
