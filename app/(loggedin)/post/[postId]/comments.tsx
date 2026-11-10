@@ -1,5 +1,5 @@
 import { Box, Skeleton, Typography } from '@mui/material';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { getDataNoToken } from '../../../../services/unauthenticatedApiCalls';
 import { IComment } from '../../../../types/types';
@@ -24,21 +24,13 @@ type Props = {
 }
 
 export default function Comments({ postId, currentUserId }: Props) {
-  const [profileParam, setProfileParam] = useState<string>(null);
+  // derived during render: PostView only mounts this once the user/profile have loaded, so it's final on the first render
+  const profileParam = currentUserId ? `/?user_id=${currentUserId}` : '/';
 
-  useEffect(() => {
-    if(currentUserId) {
-      setProfileParam(`/?user_id=${currentUserId}`);
-    } else {
-      setProfileParam('/');
-    }
-  }, [currentUserId]);
-    
   const { data: comments, isLoading: isLoadingComments } = useQuery<IComment[]>({
     queryKey: ['comments', postId, profileParam],
     queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/post/${postId}/comments${profileParam}`),
     staleTime: 1000 * 60 * 60,
-    enabled: profileParam !== null,
   })
 
   return (

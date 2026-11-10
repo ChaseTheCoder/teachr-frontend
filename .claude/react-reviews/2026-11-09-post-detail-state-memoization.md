@@ -2,7 +2,7 @@
 
 **Subject:** Re-renders & state placement (catalog #1) and memoization (#3), plus linked reconciliation (#4) and data-fetching findings that drive renders in the same code.
 **Scope:** `app/(loggedin)/post/[postId]/{page,layout,userPost,comments,postComment}.tsx`, plus `components/editor.tsx` since the comment form renders it.
-**Mode:** Suggestions, with #1, #2, and #3 applied. `tsc --noEmit` passes.
+**Mode:** Suggestions, with #1–#4 applied. `tsc --noEmit` passes.
 **Findings:** 8 (3 bugs, 3 perf, 2 maintainability).
 **Already helps here:** the feed work memoized the `UserContext` value and derived `disabled` in `VoteButtons`, and both apply on this page.
 
@@ -65,7 +65,7 @@ Deleting a comment does the same.
   ))}
   ```
 
-## 4. `profileParam` derived via effects in `Comments` and `UserPost` (perf)
+## 4. `profileParam` derived via effects in `Comments` and `UserPost` (perf) — ✅ applied (incl. `profileParam` in the post query key)
 `comments.tsx:24, 45-51`, `userPost.tsx:31, 46-54`
 
 - **Concept:** Same as feed #2/#3. If you can compute it from props or state, compute it during render.

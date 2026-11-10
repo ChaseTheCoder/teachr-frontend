@@ -1,7 +1,7 @@
 'use client'
 
 import { Box, Fade, IconButton, List, ListItemButton, Paper, Popper, PopperPlacementType, Skeleton, Typography } from '@mui/material';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import MoreVert from '@mui/icons-material/MoreVert';
 import { deleteData, getData } from '../../../../services/authenticatedApiCalls';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -18,8 +18,8 @@ import CommentCount from '../../../../components/post/comment';
 import Tags from '../../../../components/tag';
 
 type Props = {
-  postId: String
-  currentUserId: String | undefined;
+  postId: string
+  currentUserId: string | undefined;
 }
 
 export default function UserPost({ postId, currentUserId }: Props) {
@@ -28,9 +28,8 @@ export default function UserPost({ postId, currentUserId }: Props) {
   const [placement, setPlacement] = React.useState<PopperPlacementType>();
   const { user, auth0Id, isLoadingUser } = useUserContext();
   const queryClient = useQueryClient();
-  const [profileParam, setProfileParam] = useState<string>(null);
 
-  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
+  const { data: profileData } = useQuery<IProfile>({
     queryKey: ['profile'],
     queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
     staleTime: 1000 * 60 * 60,
@@ -43,15 +42,7 @@ export default function UserPost({ postId, currentUserId }: Props) {
     },
   });
 
-  useEffect(() => {
-    if(!isLoadingProfileData && !isFetchingProfileData && !isLoadingUser) {
-      if(profileData && profileData.id) {
-        setProfileParam(`?user_id=${profileData.id}`);
-      } else {
-        setProfileParam('');
-      }
-    }
-  }, [profileData, isFetchingProfileData, isLoadingProfileData, isLoadingUser]);
+  const profileParam = currentUserId ? `?user_id=${currentUserId}` : '';
 
   const handleClickPopper =
     (newPlacement: PopperPlacementType) =>
@@ -62,10 +53,10 @@ export default function UserPost({ postId, currentUserId }: Props) {
     };
   
   const { data: post, isFetching, isLoading, isError } = useQuery({
-    queryKey: ['post', postId],
+    // profileParam is in the key because the response has per-user fields (has_upvoted / has_downvoted)
+    queryKey: ['post', postId, profileParam],
     queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/post/${postId}/${profileParam}`),
     staleTime: 1000 * 60 * 60,
-    enabled: profileParam !== null,
   })
   
   const { data: profile, isFetching: isFetchingProfile, isLoading: isLoadingProfile, isError: isErrorProfile } = useQuery({
