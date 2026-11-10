@@ -52,6 +52,7 @@ export interface EditorProps {
   value: string;
   placeholder?: string;
   setIsTextFieldFocused?: (focused: boolean) => void;
+  autoFocus?: boolean;
 }
 
 export interface IGroup {

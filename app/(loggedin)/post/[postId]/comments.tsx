@@ -10,6 +10,19 @@ import PostComment from './postComment';
 import TeacherAvatar from '../../../../components/post/avatar';
 import VoteButtons from '../../../../components/post/voteButtons';
 
+const CommentsSkeleton: React.FC = () => (
+  <Box
+    sx={{
+      gap: 1,
+      display: 'flex',
+      flexDirection: 'column'
+    }}>
+    <Skeleton variant='rounded' height={80} />
+    <Skeleton variant='rounded' height={80} />
+    <Skeleton variant='rounded' height={80} />
+  </Box>
+);
+
 type Props = {
   postId: string
   currentUserId: String | undefined;
@@ -50,7 +63,7 @@ export default function Comments({ postId, currentUserId }: Props) {
     }
   }, [currentUserId]);
     
-  const { data: comments, isFetching: isFetchingComments, isLoading: isLoadingComments, isError } = useQuery({
+  const { data: comments, isLoading: isLoadingComments, isError } = useQuery({
     queryKey: ['comments', postId, profileParam],
     queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/post/${postId}/comments${profileParam}`),
     staleTime: 1000 * 60 * 60,
@@ -76,23 +89,9 @@ export default function Comments({ postId, currentUserId }: Props) {
     mutationDelete.mutate();
   };
 
-  if (isLoadingComments || isFetchingComments) return (
-    <Box
-      sx={{
-        gap: 1,
-        display: 'flex',
-        flexDirection: 'column'
-      }}>
-      <Skeleton variant='rounded' height={80} />
-      <Skeleton variant='rounded' height={80} />
-      <Skeleton variant='rounded' height={80} />
-    </Box>
-  );
-
   return (
     <>
-      <PostComment postId={postId} />
-      {(comments && comments.length > 0) ? comments.map((comment) => {
+      {isLoadingComments ? <CommentsSkeleton /> : (comments && comments.length > 0) ? comments.map((comment) => {
         return (
           <Box
             id={`comment-${comment.id}`}

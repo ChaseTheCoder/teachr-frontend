@@ -18,6 +18,8 @@ export default function PostComment({ postId }: Props) {
   const [body, setBody] = useState('');
   const [isLoading, setLoading] = useState(false);
   const [isTextFieldFocused, setTextFieldFocused] = useState(false);
+  // stay open while there's a draft, even after the editor loses focus, so text and the Post button never disappear
+  const isExpanded = isTextFieldFocused || body !== '';
   
   const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
     queryKey: ['profile'],
@@ -96,21 +98,53 @@ export default function PostComment({ postId }: Props) {
       }}>
       <form onSubmit={handleSubmit}>
         <Box sx={{
-          mb: 2
+          mb: isExpanded ? 2 : 1.5
         }}>
-          <Editor
-            onChange={(data) => {
-              setBody(data);
-            }}
-            value={body}
-            placeholder='Respond to Post'
-            setIsTextFieldFocused={setTextFieldFocused}
-          />
+          {isExpanded ? (
+            <Editor
+              onChange={(data) => {
+                setBody(data);
+              }}
+              value={body}
+              placeholder='Respond to Post'
+              setIsTextFieldFocused={setTextFieldFocused}
+              autoFocus
+            />
+          ) : (
+            // lightweight stand-in until the user starts a reply; focusing it swaps in the full editor
+            <Box
+              component='button'
+              type='button'
+              onFocus={() => setTextFieldFocused(true)}
+              onClick={() => setTextFieldFocused(true)}
+              sx={{
+                width: '100%',
+                textAlign: 'left',
+                paddingX: '15px',
+                paddingY: 1.25,
+                border: '1px solid #ccc',
+                borderRadius: 3,
+                bgcolor: '#fff',
+                color: 'text.disabled',
+                fontStyle: 'italic',
+                fontSize: { xs: 14, sm: 16 },
+                fontFamily: 'inherit',
+                cursor: 'text',
+                '&:hover': { borderColor: '#999' },
+              }}
+            >
+              Respond to Post
+            </Box>
+          )}
         </Box>
-        {isTextFieldFocused && (
+        {isExpanded && (
           <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'flex-end', paddingBottom: 1 }}>
             <Button
-              onClick={() => setTextFieldFocused(false)}
+              onClick={() => {
+                // discard the draft and collapse back to the one-line box
+                setBody('');
+                setTextFieldFocused(false);
+              }}
               color='error'
             >
               Cancel

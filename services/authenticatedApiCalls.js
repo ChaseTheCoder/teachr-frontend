@@ -1,6 +1,5 @@
 'use server'
 import { auth0 } from '../lib/auth0';
-import { NextRequest, NextResponse } from 'next/server';
 import { redirect } from 'next/navigation';
 
 // Auth0 v4 returns { token }; keep the v3 { accessToken } shape the functions below rely on
@@ -11,6 +10,13 @@ async function getAccessToken() {
 
 async function getSession() {
   return auth0.getSession();
+}
+
+// Server actions can only return plain data to the client, never a Response/NextResponse.
+// Returns the parsed JSON body, or null when there is none (e.g. 204 No Content from a DELETE).
+async function readJsonBody(response) {
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
 }
 
 export async function getData(apiUrl) {
@@ -159,8 +165,7 @@ export async function patchData(apiUrl) {
   if (!response.ok) {
     throw new Error(`HTTP error! Status: ${response.status}`);
 }
-  const result = await NextResponse.json(response);
-  return result;
+  return readJsonBody(response);
 }
 
 export async function deleteData(apiUrl) {
@@ -175,8 +180,7 @@ export async function deleteData(apiUrl) {
   if (!response.ok) {
     throw new Error(`HTTP error! Status: ${response.status}`);
 }
-  const result = await NextResponse.json(response);
-  return result;
+  return readJsonBody(response);
 }
 
 export async function navigate(url) {

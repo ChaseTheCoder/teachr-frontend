@@ -1,4 +1,4 @@
-import PostLayout from "./layout";
+import PostView from "./postView";
 import { getDataNoToken } from "../../../../services/unauthenticatedApiCalls";
 
 export async function generateMetadata({ params }: { params: Promise<{ postId: string }> }) {
@@ -11,10 +11,11 @@ export async function generateMetadata({ params }: { params: Promise<{ postId: s
   };
 }
 
-export default function Page() {
+export default async function Page({ params }: { params: Promise<{ postId: string }> }) {
+  const { postId } = await params;
   return (
     <div>
-      <PostLayout />
+      <PostView postId={postId} />
     </div>
   );
 }

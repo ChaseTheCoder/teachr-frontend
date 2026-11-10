@@ -1,7 +1,5 @@
 'use client'
 
-import { useParams } from 'next/navigation';
-
 import { Grid } from "@mui/material";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getData } from "../../../../services/authenticatedApiCalls";
@@ -9,9 +7,13 @@ import { IProfile } from "../../../../types/types";
 import { useUserContext } from "../../../../context/UserContext";
 import UserPost from "./userPost";
 import Comments from "./comments";
+import PostComment from "./postComment";
 
-export default function PostLayout() {
-  const params = useParams<{ postId: string }>();
+type Props = {
+  postId: string
+}
+
+export default function PostView({ postId }: Props) {
   const { user, auth0Id, isLoadingUser } = useUserContext();
   const queryClient = useQueryClient()
   
@@ -38,11 +40,12 @@ export default function PostLayout() {
           md: 10
         }}>
         <UserPost
-          postId={params.postId}
+          postId={postId}
           currentUserId={profileData?.id}
         />
+        <PostComment postId={postId} />
         <Comments
-          postId={params.postId}
+          postId={postId}
           currentUserId={profileData?.id}
         />
       </Grid>
