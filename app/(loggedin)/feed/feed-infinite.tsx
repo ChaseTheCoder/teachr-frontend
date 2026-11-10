@@ -120,11 +120,11 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
         }),
       }}>
       {feedPosts?.pages.map((page, pageIndex) => (
-      <React.Fragment key={`page-${pageIndex}`}>
-        {page?.map((post) => (
-          <Post key={post.id} post={post} profile={post.user} />
-        ))}
-      </React.Fragment>
+        <React.Fragment key={`page-${pageIndex}`}>
+          {page?.map((post) => (
+            <Post key={post.id} post={post} profile={post.user} />
+          ))}
+        </React.Fragment>
       ))}
       <div ref={sentinelRef} />
       {isFetchingNextPage && <ActivityLoading />}

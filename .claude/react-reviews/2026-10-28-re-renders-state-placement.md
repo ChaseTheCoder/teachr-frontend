@@ -2,7 +2,7 @@
 
 **Subject:** Re-renders & state placement (catalog #1), plus closely linked reconciliation (#4), context (#6), and memoization (#3) findings that drive re-renders in the same code.
 **Scope:** `app/(loggedin)/feed/{page,feed-infinite,popular}.tsx`, plus `components/post/{post,avatar,voteButtons}.tsx` and `context/UserContext.tsx`, since the feed renders them N times.
-**Mode:** Suggestions, with #1–#8 applied. `tsc --noEmit` passes; build not run.
+**Mode:** Suggestions, with #1–#9 applied. `tsc --noEmit` passes; build not run.
 **Findings:** 9 (2 bugs, 5 perf, 2 maintainability).
 
 ---
@@ -103,7 +103,7 @@ That was 3 commits where 1 would do, and 2 of them were wasted.
 - **Problem:** `value={{ user, isLoadingUser, auth0Id }}` is rebuilt on every `UserProvider` render. Consumers on this page include InfiniteFeed, Popular, and **every `VoteButtons` instance**.
 - **Suggestion:** `const value = useMemo(() => ({ user: persistedUser, isLoadingUser: persistedLoading, auth0Id: persistedAuth0Id }), [persistedUser, persistedLoading, persistedAuth0Id]);`. This is the one place where memoizing by default is right. The impact is small today, because UserProvider rarely re-renders after load, but the fix is cheap and correct.
 
-## 9. `VoteButtons` stores `disabled` as effect-synced state (perf, maintainability)
+## 9. `VoteButtons` stores `disabled` as effect-synced state (perf, maintainability) — ✅ applied (the cache-update "Related" item is not)
 `components/post/voteButtons.tsx:24, 73-77`
 
 - **Problem:** Each of the N posts does an extra render after mount just to flip `disabled`. Combined with #4, this repeats on every remount.
@@ -124,8 +124,8 @@ That was 3 commits where 1 would do, and 2 of them were wasted.
 
 ## Out-of-scope issues noticed
 - `feed-infinite.tsx:130`: leftover `<p>banana</p>` is rendered in production.
-- `post.tsx:28-30`: `imageUrl` with `new Date().getTime()` is computed every render and never used.
-- `post.tsx:77`: `anchorEl` is never reset after the admin popper opens, so clicking the post body never navigates afterwards.
+- `post.tsx:28-30`: `imageUrl` with `new Date().getTime()` is computed every render and never used. ✅ removed
+- `post.tsx:77`: `anchorEl` is never reset after the admin popper opens, so clicking the post body never navigates afterwards. ✅ fixed (guard on `open`; body click closes the menu)
 - `feed-infinite.tsx:86-88`: `getNextPageParam` always returns a number, so `hasNextPage` is always true. Infinite scroll keeps requesting past the end.
 - `feed-infinite.tsx:84`: the URL gets `page=1` *and* `&page=N`. This relies on the backend taking the last value.
 - `feed-infinite.tsx:95-106`: the image preload loops over all pages on every page addition.

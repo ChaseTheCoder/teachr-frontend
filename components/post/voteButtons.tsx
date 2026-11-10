@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Box, IconButton, Typography } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
@@ -21,7 +21,6 @@ interface VoteButtonsProps {
 const VoteButtons: React.FC<VoteButtonsProps> = ({ type, upvotes, downvotes, has_upvoted, has_downvoted, postId }) => {
   const { user, auth0Id, isLoadingUser } = useUserContext();
   const queryClient = useQueryClient();
-  const [disabled, setDisabled] = useState(true);
   const [upvotesCount, setUpvotesCount] = useState(upvotes);
   const [downvotesCount, setDownvotesCount] = useState(downvotes);
   const [hasUpvoted, setHasUpvoted] = useState(has_upvoted);
@@ -39,6 +38,9 @@ const VoteButtons: React.FC<VoteButtonsProps> = ({ type, upvotes, downvotes, has
       return queryClient.getQueryData(['profile']);
     },
   });
+
+  // derived from the profile query, so it's correct on the first render instead of one effect later
+  const disabled = !profileData;
 
   const handleVote = async (voteType: string) => {
     if(!profileData) return;
@@ -69,12 +71,6 @@ const VoteButtons: React.FC<VoteButtonsProps> = ({ type, upvotes, downvotes, has
     }
     await postOrPatchData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/${type}/${postId}/vote/`, 'PATCH', { action: voteType, user: profileData.id });
   }
-
-  useEffect(() => {
-    if(profileData) {
-      setDisabled(false);
-    }
-  }, [profileData]);
 
   return (
     <Box
