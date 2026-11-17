@@ -2,18 +2,17 @@
 
 import React, { useEffect, useState } from 'react';
 import { Box, Button, Grid } from '@mui/material';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { getData } from '../../../../services/authenticatedApiCalls';
+import { useQuery } from '@tanstack/react-query';
 import DynamicFeedIcon from '@mui/icons-material/DynamicFeed';
 import EditIcon from '@mui/icons-material/Edit';
 import Activity from './activity';
 import EditProfile from './editProfile';
 import ProfileInformation from './profileInformation';
-import { IProfile } from '../../../../types/types';
 import { getDataNoToken } from '../../../../services/unauthenticatedApiCalls';
 import { useUserContext } from '../../../../context/UserContext';
 import { ActivityLoading } from '../../../../components/activityLoading';
 import { useRouter, useParams } from 'next/navigation';
+import { useProfile } from '../../../../queries/profile';
 
 export default function Profile() {
   const params = useParams<{ profileId: string }>();
@@ -21,20 +20,8 @@ export default function Profile() {
   const [sectionSelected, setSectionSelected] = useState('activity');
   const [currentUser, setCurrentUser] = useState(null);
   const { user, auth0Id, isLoadingUser } = useUserContext();
-  const queryClient = useQueryClient();
   
-  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
-    queryKey: ['profile'],
-    queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
-    staleTime: 1000 * 60 * 60,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    refetchOnMount: false,
-    enabled: !!auth0Id,
-    initialData: () => {
-      return queryClient.getQueryData(['profile']);
-    },
-  });
+  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useProfile();
 
   useEffect(() => {
     if (!isLoadingUser && !isFetchingProfileData && !profileData && user) {

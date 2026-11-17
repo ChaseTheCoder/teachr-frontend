@@ -2,32 +2,20 @@ import React, { useEffect, useState } from 'react';
 import { Badge, BottomNavigation, BottomNavigationAction } from '@mui/material';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import { Add, Group, Home } from '@mui/icons-material';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { getData } from '../../services/authenticatedApiCalls';
-import { IProfile } from '../../types/types';
 import { useUserContext } from '../../context/UserContext';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { useProfile } from '../../queries/profile';
 
 const BottomMobileNav = () => {
-  const { auth0Id, user } = useUserContext();
-  const queryClient = useQueryClient();
+  const { user } = useUserContext();
   let pathname = usePathname();
   const [visible, setVisible] = useState(true);
   let lastScrollY = 0;
 
-  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
-    queryKey: ['profile'],
-    queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
-    staleTime: 1000 * 60 * 60,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    refetchOnMount: false,
-    enabled: !!auth0Id,
-    initialData: () => {
-      return queryClient.getQueryData(['profile']);
-    },
-  })
+  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useProfile()
 
   const { data: notifications, isFetching: isFetchingNotifications, isLoading: isLoadingNotifications, isError: isErrorNotifications } = useQuery({
     queryKey: ['unreadnotifications'],

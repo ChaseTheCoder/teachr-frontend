@@ -4,11 +4,10 @@ import React from 'react';
 import { Accordion, AccordionDetails, AccordionSummary, Box, Chip, Skeleton, Typography, useMediaQuery, useTheme } from '@mui/material';
 import VerifyEmail from '../../../components/verifyEmail';
 import { useUserContext } from '../../../context/UserContext';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { getData } from '../../../services/authenticatedApiCalls';
-import { IProfile } from '../../../types/types';
+import { useQuery } from '@tanstack/react-query';
 import { getDataNoToken } from '../../../services/unauthenticatedApiCalls';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { useProfile } from '../../../queries/profile';
 
 interface FilterProps {
   selectedGrades: string[];
@@ -61,25 +60,13 @@ const GradesAndTags: React.FC<GradesAndTagsProps> = ({ grades, tags, selectedGra
 }
 
 const Popular: React.FC<FilterProps> = (filterProps) => {
-  const { user, auth0Id, isLoadingUser } = useUserContext();
-  const queryClient = useQueryClient();
+  const { user, isLoadingUser } = useUserContext();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
-  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
-    queryKey: ['profile'],
-    queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
-    staleTime: 1000 * 60 * 60,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    refetchOnMount: false,
-    enabled: !!auth0Id,
-    initialData: () => {
-      return queryClient.getQueryData(['profile']);
-    },
-  });
+  const { data: profileData, isLoading: isLoadingProfileData } = useProfile();
 
-  const { data: gradesData, isFetching: isFetchingGradesData, isLoading: isLoadingGradesData, isError: isErrorGradesData } = useQuery({
+  const { data: gradesData, isLoading: isLoadingGradesData } = useQuery({
     queryKey: ['grades'],
     queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/grades/`),
     staleTime: 1000 * 60 * 60,
@@ -88,7 +75,7 @@ const Popular: React.FC<FilterProps> = (filterProps) => {
     refetchOnMount: false,
   });
 
-  const { data: tagsData, isFetching: isFetchingTagsData, isLoading: isLoadingTagsData, isError: isErrorTagsData } = useQuery({
+  const { data: tagsData, isLoading: isLoadingTagsData } = useQuery({
     queryKey: ['tags'],
     queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/tags/`),
     staleTime: 1000 * 60 * 60,

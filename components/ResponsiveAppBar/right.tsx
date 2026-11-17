@@ -12,9 +12,9 @@ import { Badge } from '@mui/material';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getData } from '../../services/authenticatedApiCalls';
 import { useEffect, useState } from 'react';
-import { IProfile } from '../../types/types';
 import TeacherAvatar from '../post/avatar';
 import Link from 'next/link';
+import { useProfile } from '../../queries/profile';
 
 const settings = [
   {
@@ -36,15 +36,7 @@ export default function Right({ auth0Id }: { auth0Id: string }) {
   
   const queryClient = useQueryClient();
   
-  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData, error: errorProfileData } = useQuery<IProfile>({
-    queryKey: ['profile'],
-    queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
-    staleTime: 1000 * 60 * 60,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    refetchOnMount: false,
-    enabled: !!auth0Id,
-  })
+  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData, error: errorProfileData } = useProfile()
 
   useEffect(() => {
     if (!isLoadingProfileData && !isFetchingProfileData) {

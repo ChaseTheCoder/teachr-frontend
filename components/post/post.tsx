@@ -18,16 +18,13 @@ type Props = {
   adminId?: string | null;
 }
 
-export default function Post({ post, profile, adminId }: Props) {
+function Post({ post, profile, adminId }: Props) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
   const [open, setOpen] = useState(false);
   const [placement, setPlacement] = useState<PopperPlacementType>();
   const [isLoadingDelete, setIsLoadingDelete] = useState(false);
-  const imageUrl = profile.profile_pic_url ? 
-  `${profile.profile_pic_url}?t=${new Date().getTime()}` : 
-  undefined;
 
   const handleClickPopper = 
     (newPlacement: PopperPlacementType) => 
@@ -73,8 +70,13 @@ export default function Post({ post, profile, adminId }: Props) {
   return (
     <Box
       onClick={(e) => {
+        // A click outside the open admin menu just closes it
+        if (open) {
+          setOpen(false);
+          return;
+        }
         // Prevent navigation if clicking on existing links
-        if (!(e.target as HTMLElement).closest('a') && !anchorEl) {
+        if (!(e.target as HTMLElement).closest('a')) {
           router.push(`/post/${post.id}`);
         }
       }}
@@ -155,7 +157,8 @@ export default function Post({ post, profile, adminId }: Props) {
         >
           {({ TransitionProps }) => (
             <Fade {...TransitionProps} timeout={350}>
-              <Paper>
+              {/* Popper is portaled, but React still bubbles its clicks to the post's onClick */}
+              <Paper onClick={(e) => e.stopPropagation()}>
                 <List>
                   <ListItemButton
                     sx={{ padding: 1, gap: 3 }}
@@ -234,3 +237,7 @@ export default function Post({ post, profile, adminId }: Props) {
     </Box>
   );
 }
+
+// feeds re-render on every fetch-status change; post/profile keep their identity across refetches
+// (structuralSharing), so memo lets unchanged posts skip those renders
+export default React.memo(Post);

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useRouter } from 'next/navigation';
 
@@ -43,8 +43,14 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setPersistedLoading(false);
   }, [user, isLoading, error, router]);
 
+  // stable reference so consumers only re-render when one of these values actually changes
+  const value = useMemo(
+    () => ({ user: persistedUser, isLoadingUser: persistedLoading, auth0Id: persistedAuth0Id }),
+    [persistedUser, persistedLoading, persistedAuth0Id]
+  );
+
   return (
-    <UserContext.Provider value={{ user: persistedUser, isLoadingUser: persistedLoading, auth0Id: persistedAuth0Id }}>
+    <UserContext.Provider value={value}>
       {children}
     </UserContext.Provider>
   );

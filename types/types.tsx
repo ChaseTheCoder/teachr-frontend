@@ -33,6 +33,17 @@ export interface IProfileBatch {
   profile_pic_url: string | null;
 }
 
+export interface IComment {
+  id: string;
+  user: IProfileBatch;
+  body: string | null;
+  timestamp: string;
+  upvotes: number;
+  downvotes: number;
+  has_upvoted: boolean | null;
+  has_downvoted: boolean | null;
+}
+
 export interface IProfile {
   id: string;
   auth0_id: string;
@@ -52,6 +63,7 @@ export interface EditorProps {
   value: string;
   placeholder?: string;
   setIsTextFieldFocused?: (focused: boolean) => void;
+  autoFocus?: boolean;
 }
 
 export interface IGroup {

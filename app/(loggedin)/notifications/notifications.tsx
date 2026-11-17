@@ -5,12 +5,12 @@ import { Avatar, Box, Button, Skeleton, Typography } from '@mui/material';
 import MustBeLoggedIn from '../../../components/mustBeLoggedIn';
 import { ActivityLoadingMultiSize } from '../../../components/activityLoading';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { getData, getDataWithParams, patchData } from '../../../services/authenticatedApiCalls';
+import { getDataWithParams, patchData } from '../../../services/authenticatedApiCalls';
 import Surface from '../../../components/surface/Surface';
 import { timeAgo } from '../../../utils/time';
-import { IProfile } from '../../../types/types';
 import { useUserContext } from '../../../context/UserContext';
 import { useRouter } from 'next/navigation';
+import { useProfile } from '../../../queries/profile';
 
 export default function Notifications() {
   const queryClient = useQueryClient();
@@ -26,18 +26,7 @@ export default function Notifications() {
     setPage((prevPage) => prevPage + 1);
   };
   
-  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useQuery<IProfile>({
-    queryKey: ['profile'],
-    queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`),
-    staleTime: 1000 * 60 * 60,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    refetchOnMount: false,
-    enabled: !!auth0Id,
-    initialData: () => {
-      return queryClient.getQueryData(['profile']);
-    },
-  });
+  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useProfile();
 
   const { data: notificationData, isFetching: isFetchingNotificationData, isLoading: isLoadingNotificationData, isError: isErrorNotificationData } = useQuery({
     queryKey: ['notifications', page],
