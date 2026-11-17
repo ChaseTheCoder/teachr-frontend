@@ -67,7 +67,7 @@ type Props = {
   isOwner: boolean
 }
 
-export default function CommentItem({ comment, postId, isOwner }: Props) {
+function CommentItem({ comment, postId, isOwner }: Props) {
   return (
     <Box
       id={`comment-${comment.id}`}
@@ -148,3 +148,5 @@ export default function CommentItem({ comment, postId, isOwner }: Props) {
     </Box>
   );
 }
+
+export default React.memo(CommentItem);

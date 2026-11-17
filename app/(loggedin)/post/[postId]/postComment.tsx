@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Box, Button, Skeleton } from '@mui/material';
-import { useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { postOrPatchData } from '../../../../services/authenticatedApiCalls';
 import { useUserContext } from '../../../../context/UserContext';
 import Editor from '../../../../components/editor';
@@ -16,37 +16,32 @@ export default function PostComment({ postId, currentUserId }: Props) {
   const queryClient = useQueryClient();
   const { user, isLoadingUser } = useUserContext();
   const [body, setBody] = useState('');
-  const [isLoading, setLoading] = useState(false);
   const [isTextFieldFocused, setTextFieldFocused] = useState(false);
   // stay open while there's a draft, even after the editor loses focus, so text and the Post button never disappear
   const isExpanded = isTextFieldFocused || body !== '';
 
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
-    
+  const mutationPost = useMutation({
     // need the profile id to attribute the comment
-    if (!currentUserId) {
-      console.error('Profile data not available');
-      return;
-    }
-    
-    setLoading(true);
-
-    const newComment = {
-      user: currentUserId,
-      body: body
-    };
-
-    try {
-      await postOrPatchData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/post/${postId}/comments/`, 'POST', newComment);
-      queryClient.invalidateQueries({ queryKey: ['comments', postId] });
+    mutationFn: (commentBody: string) =>
+      postOrPatchData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/post/${postId}/comments/`, 'POST', {
+        user: currentUserId,
+        body: commentBody,
+      }),
+    // wait for the refetch so the new comment appears as the editor collapses, and Post keeps its spinner until then
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['comments', postId] });
       setBody('');
-    } catch (error) {
-      console.error('Error posting new data:', error);
-    } finally {
-      setLoading(false);
       setTextFieldFocused(false);
-    }
+    },
+    onError: (error) => {
+      console.error('Error posting comment:', error);
+    },
+  });
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!currentUserId || body === '') return;
+    mutationPost.mutate(body);
   };
 
   if (isLoadingUser) return (
@@ -137,7 +132,7 @@ export default function PostComment({ postId, currentUserId }: Props) {
               variant='contained'
               color='success'
               disabled={body === '' || !currentUserId}
-              loading={isLoading}
+              loading={mutationPost.isPending}
             >
               Post
             </Button>

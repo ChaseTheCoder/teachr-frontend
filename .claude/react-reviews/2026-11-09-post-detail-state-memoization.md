@@ -2,7 +2,7 @@
 
 **Subject:** Re-renders & state placement (catalog #1) and memoization (#3), plus linked reconciliation (#4) and data-fetching findings that drive renders in the same code.
 **Scope:** `app/(loggedin)/post/[postId]/{page,layout,userPost,comments,postComment}.tsx`, plus `components/editor.tsx` since the comment form renders it.
-**Mode:** Suggestions, with #1–#5 applied. `tsc --noEmit` passes.
+**Mode:** Suggestions, with #1–#7 applied. `tsc --noEmit` passes.
 **Findings:** 8 (3 bugs, 3 perf, 2 maintainability).
 **Already helps here:** the feed work memoized the `UserContext` value and derived `disabled` in `VoteButtons`, and both apply on this page.
 
@@ -93,16 +93,16 @@ Deleting a comment does the same.
   - `PostComment`: take `currentUserId` as a prop. Keep `useUserContext` only for `user`, which drives the signup button.
   - Destructure only the fields each component reads.
 
-## 6. `PostComment` mirrors request status in state (maintainability)
+## 6. `PostComment` mirrors request status in state (maintainability) — ✅ applied (`onSuccess` awaits the refetch before collapsing the editor)
 `postComment.tsx:19, 37-65`
 
 - **Problem:** `isLoading`/`setLoading` reimplements what `useMutation` provides (`isPending`). The `finally` also runs after finding #2 has already unmounted the component. There are also three `console.log`s, one of which runs on **every render** (every keystroke).
 - **Suggestion:** Move the POST into a `useMutation` (`onSuccess`: invalidate + `setBody('')`) and use `mutation.isPending` for the button's `loading`. Remove the logs.
 
-## 7. Memoization: where it does and doesn't pay off here (perf, measure first)
+## 7. Memoization: where it does and doesn't pay off here (perf, measure first) — ✅ applied (`React.memo(CommentItem)`; the two "don't"s left as is)
 
 - **Do after #3:** `CommentItem` will re-render only when `Comments` does, and after #2/#3 that's mostly on data changes. Its props (`comment`, a boolean, a string) are stable thanks to `structuralSharing`, so `React.memo(CommentItem)` would *work*. Add it only if the Profiler still shows comment renders you don't want (e.g. when `isFetching` toggles, if you add a shimmer).
-- **Don't:** `useCallback` for `Editor`'s `onChange`/`setIsTextFieldFocused`. `Editor` isn't memoized and ReactQuill is controlled, so it must re-render on each keystroke anyway. A stable callback buys nothing.
+- **Don't:** `useCallback` for `Editor`'s `onChange`/`setIsTextFieldFocused`. `Editor` isn't memoized and is controlled by `body`, so it must re-render on each keystroke anyway. A stable callback buys nothing.
 - **Don't:** `useMemo` for `post.body.replace(...)` in `UserPost`. It's a cheap string op, and after #5 `UserPost` rarely re-renders.
 - **Already right:** the editor's `body` state lives in `PostComment`, not in `Comments` or the parent, so typing re-renders only the form, never the comment list. Keep it there.
 
