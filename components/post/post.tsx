@@ -5,6 +5,7 @@ import { IPost, IProfileBatch } from '../../types/types';
 import Link from 'next/link';
 import { timeAgo } from '../../utils/time';
 import TeacherAvatar from './avatar';
+import RichText from '../richText';
 import VoteButtons from './voteButtons';
 import CommentCount from './comment';
 import Tags from '../tag';
@@ -131,9 +132,9 @@ function Post({ post, profile, adminId }: Props) {
                   <Typography
                     sx={{
                       fontWeight: 'bold',
-                      fontSize: { xs: 12, sm: 14 }
+                      fontSize: { xs: 10, sm: 12 }
                     }}>{profile.teacher_name ?? 'User not found'}</Typography>
-                  <Typography sx={{ fontSize: { xs: 12, sm: 14 }, paddingLeft: 1 }} color='textSecondary'>{profile.title ?? ''}</Typography>
+                  <Typography sx={{ fontSize: { xs: 10, sm: 12 }, paddingLeft: 1 }} color='textSecondary'>{profile.title ?? ''}</Typography>
                 </Box>
                 <Typography sx={{ fontSize: { xs: 10, sm: 12 } }} color='textSecondary'>{timeAgo(post.timestamp)}</Typography>
               </Box>
@@ -201,25 +202,7 @@ function Post({ post, profile, adminId }: Props) {
               fontSize: { xs: 16, sm: 18 },
               width: '100%'
             }}>{post.title}</Typography>
-            {post.body && (
-            <Box
-              sx={{ 
-              fontSize: { xs: 12, sm: 14 },
-              color: '#424242',
-              margin: 0,
-              width: '100%',
-              lineHeight: 1.4,
-              '& a': {
-                color: 'blue',
-                textDecoration: 'underline',
-              },
-              '& *': {
-                margin: 0,
-              }
-              }}
-              dangerouslySetInnerHTML={{ __html: post.body }}
-            />
-            )}
+            {post.body && <RichText html={post.body} variant='body2' />}
         </Box>
       </Link>
       <Tags group={post.group} tags={post.tags} grades={post.grades} />

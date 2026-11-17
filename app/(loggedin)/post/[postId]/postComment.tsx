@@ -68,7 +68,7 @@ export default function PostComment({ postId, currentUserId }: Props) {
         gap: 1,
         paddingX: 2,
         paddingTop: 1.5,
-        marginBottom: 1.5,
+        marginBottom: .5,
         borderRadius: 4,
         bgcolor: '#ffffff',
         display: 'flex',

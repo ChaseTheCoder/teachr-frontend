@@ -8,6 +8,7 @@ import { timeAgo } from '../../../../utils/time';
 import TeacherAvatar from '../../../../components/post/avatar';
 import VoteButtons from '../../../../components/post/voteButtons';
 import { IComment } from '../../../../types/types';
+import RichText from '../../../../components/richText';
 
 type MenuProps = {
   commentId: string
@@ -75,68 +76,47 @@ function CommentItem({ comment, postId, isOwner }: Props) {
         gap: 1,
         paddingX: 2,
         paddingY: 1.5,
-        marginBottom: 1.5,
+        marginBottom: .5,
         borderRadius: 4,
         bgcolor: '#ffffff',
         display: 'flex',
         flexDirection: 'column'
       }}>
-      <Box
-        sx={{
-          gap: .5,
-          display: 'flex',
-          flexDirection: 'column'
-        }}>
-        <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link href={`/profile/${comment.user.id}`} passHref>
-            <Box
-              sx={{
-                display: 'flex',
-                flexDirection: 'row',
-                alignItems: 'center',
-                paddingRight: 1,
-                '&:hover': {
-                  cursor: 'pointer',
-                  bgcolor: '#f0f0f0',
-                  borderRadius: '50px',
-                }
-              }}
-            >
-              <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
-                <TeacherAvatar verified={comment.user.verified} profilePicUrl={comment.user.profile_pic_url} />
-                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                  <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
-                    <Typography
-                      sx={{
-                        fontWeight: 'bold',
-                        fontSize: { xs: 12, sm: 14 }
-                      }}>{comment.user.teacher_name ?? 'User not found'}</Typography>
-                    <Typography sx={{ fontSize: { xs: 12, sm: 14 }, paddingLeft: 1 }} color='textSecondary'>{comment.user.title ?? ''}</Typography>
-                  </Box>
-                  <Typography sx={{ fontSize: { xs: 10, sm: 12 } }} color='textSecondary'>{timeAgo(comment.timestamp)}</Typography>
-                </Box>
-              </Box>
-            </Box>
-          </Link>
-          {/* only owners get a menu, so other comments don't create a delete mutation at all */}
-          {isOwner && <CommentMenu commentId={comment.id} postId={postId} />}
-        </Box>
-        {comment.body &&
+      <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Link href={`/profile/${comment.user.id}`} passHref>
           <Box
             sx={{
-              fontSize: { xs: 14, sm: 16 },
-              color: '#424242',
-              '& a': {
-                color: 'blue',
-                textDecoration: 'underline',
-              },
-              margin: 0
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'center',
+              paddingRight: 1,
+              '&:hover': {
+                cursor: 'pointer',
+                bgcolor: '#f0f0f0',
+                borderRadius: '50px',
+              }
             }}
-            dangerouslySetInnerHTML={{ __html: comment.body }}
-            component="p"
-            role='comment'
-          />}
+          >
+            <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+              <TeacherAvatar verified={comment.user.verified} profilePicUrl={comment.user.profile_pic_url} />
+              <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+                  <Typography
+                    sx={{
+                      fontWeight: 'bold',
+                      fontSize: { xs: 10, sm: 12 }
+                    }}>{comment.user.teacher_name ?? 'User not found'}</Typography>
+                  <Typography sx={{ fontSize: { xs: 10, sm: 12 }, paddingLeft: 1 }} color='textSecondary'>{comment.user.title ?? ''}</Typography>
+                </Box>
+                <Typography sx={{ fontSize: { xs: 10, sm: 12 } }} color='textSecondary'>{timeAgo(comment.timestamp)}</Typography>
+              </Box>
+            </Box>
+          </Box>
+        </Link>
+        {/* only owners get a menu, so other comments don't create a delete mutation at all */}
+        {isOwner && <CommentMenu commentId={comment.id} postId={postId} />}
       </Box>
+      {comment.body && <RichText html={comment.body} />}
       <VoteButtons
         upvotes={comment.upvotes}
         downvotes={comment.downvotes}

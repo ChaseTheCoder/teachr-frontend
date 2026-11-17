@@ -46,13 +46,13 @@ const GroupInformation: React.FC<GroupInformationProps> = ({groupData, profileId
           {groupData.title}
         </Typography>
         <Typography
-          sx={{ fontSize: { xs: 12, sm: 14 } }}
+          sx={{ fontSize: { xs: 10, sm: 12 } }}
           color='textSecondary'
         >
           {groupData.is_public ? 'Public' : 'Private'} group
         </Typography>
         <Typography
-          sx={{ fontSize: { xs: 12, sm: 14 } }}
+          sx={{ fontSize: { xs: 10, sm: 12 } }}
           color='textSecondary'
         >
           {groupData.member_count} members

@@ -163,7 +163,7 @@ const MemberCard: React.FC<IMemberCard> = ({ member, groupId, profileId, isPendi
                 {member.teacher_name}
               </Typography>
               <Typography
-                sx={{ fontSize: { xs: 12, sm: 14 } }}
+                sx={{ fontSize: { xs: 10, sm: 12 } }}
                 color='textSecondary'
               >
                 {member.title}

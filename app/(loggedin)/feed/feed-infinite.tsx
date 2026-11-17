@@ -43,14 +43,14 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
     isLoading,
     isFetchingNextPage,
     isPlaceholderData,
+    isFetchNextPageError,
     status,
   } = useInfiniteQuery({
     queryKey: ['postsFeed', feedUrl],
     queryFn: ({ pageParam }) => getDataNoToken(feedUrl + `&page=${pageParam}`),
     initialPageParam: 1,
-    getNextPageParam: (lastPage, allPages) => {
-      return allPages.length + 1;
-    },
+    // an empty page means we're past the end; without this hasNextPage is always true and the sentinel keeps fetching
+    getNextPageParam: (lastPage, allPages) => (lastPage?.length ? allPages.length + 1 : undefined),
     staleTime: 1000 * 60 * 5, // Add stale time to preserve cache
     enabled: isProfileParamReady && !!feedUrl,
     structuralSharing: true, // Enable structural sharing
@@ -76,17 +76,18 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
   // observes a single sentinel after the list, so posts never need a wrapper or ref of their own
   const sentinelRef = useCallback((node: HTMLDivElement | null) => {
     if (observer.current) observer.current.disconnect();
-    // placeholder posts belong to the previous filter, so don't page through them
-    if (isLoading || isFetchingNextPage || isPlaceholderData) return;
+    // placeholder posts belong to the previous filter, so don't page through them.
+    // after a failed page, stop observing too, or the still-visible sentinel would retry in a loop
+    if (isLoading || isFetchingNextPage || isPlaceholderData || isFetchNextPageError || !hasNextPage) return;
     observer.current = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting && hasNextPage) {
+      if (entries[0].isIntersecting) {
         fetchNextPage();
       }
     });
     if (node) observer.current.observe(node);
-  }, [isLoading, isFetchingNextPage, isPlaceholderData, hasNextPage, fetchNextPage]);
+  }, [isLoading, isFetchingNextPage, isPlaceholderData, isFetchNextPageError, hasNextPage, fetchNextPage]);
 
-  if(status === 'error') { return <div>Error</div> }
+  if(status === 'error' && !feedPosts) { return <div>Error</div> }
 
   if(status === 'pending') { return <ActivityLoadingMultiSize /> }
 

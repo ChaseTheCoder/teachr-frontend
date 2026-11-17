@@ -16,7 +16,7 @@ const CommentCount: React.FC<CommentCountProps> = ({ comments }) => {
         alignItems: 'center'
       }}>
       <ChatBubbleOutlineIcon color='disabled' fontSize='small' aria-label='comments icon' />
-      <Typography sx={{ fontSize: { xs: 12, sm: 14 } }} color='textSecondary' aria-label={`${comments} comments`}>{comments}</Typography>
+      <Typography sx={{ fontSize: { xs: 10, sm: 12 } }} color='textSecondary' aria-label={`${comments} comments`}>{comments}</Typography>
     </Box>
   );
 }

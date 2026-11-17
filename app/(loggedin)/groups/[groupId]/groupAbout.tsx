@@ -1,4 +1,5 @@
 import { Box, Typography } from "@mui/material";
+import RichText from "../../../../components/richText";
 
 interface GroupAboutProps {
   about: string;
@@ -21,7 +22,7 @@ const GroupAbout: React.FC<GroupAboutProps> = ({about, rules}) => {
         variant='h2'
         sx={{
           fontWeight: 'bold',
-          fontSize: { xs: 12, sm: 14 },
+          fontSize: { xs: 10, sm: 12 },
           width: '100%',
           marginBottom: .5
         }}>
@@ -41,30 +42,14 @@ const GroupAbout: React.FC<GroupAboutProps> = ({about, rules}) => {
             variant='h2'
             sx={{
               fontWeight: 'bold',
-              fontSize: { xs: 12, sm: 14 },
+              fontSize: { xs: 10, sm: 12 },
               width: '100%',
               marginTop: 2,
               marginBottom: .5
             }}>
             Group Rules
           </Typography>
-          <Box
-            sx={{ 
-            fontSize: { xs: 12, sm: 14 },
-            color: '#424242',
-            margin: 0,
-            width: '100%',
-            lineHeight: 1.4,
-            '& a': {
-              color: 'blue',
-              textDecoration: 'underline',
-            },
-            '& *': {
-              margin: 0,
-            }
-            }}
-            dangerouslySetInnerHTML={{ __html: rules }}
-          />
+          <RichText html={rules} variant='body2' />
         </>
       )}
     </Box>

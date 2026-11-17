@@ -76,7 +76,7 @@ const VoteButtons: React.FC<VoteButtonsProps> = ({ type, upvotes, downvotes, has
       >
         <ArrowUpwardIcon color={hasUpvoted ? 'success' : 'inherit'} fontSize='small' />
       </IconButton>
-      <Typography sx={{ fontSize: { xs: 12, sm: 14 } }} color='textSecondary' >{upvotesCount - downvotesCount}</Typography>
+      <Typography sx={{ fontSize: { xs: 10, sm: 12 } }} color='textSecondary' >{upvotesCount - downvotesCount}</Typography>
       <IconButton
         size='small'
         sx={{ padding: '2px' }}

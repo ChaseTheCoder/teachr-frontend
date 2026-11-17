@@ -11,6 +11,7 @@ import Post404 from './not-found';
 import { timeAgo } from '../../../../utils/time';
 import { getDataNoToken } from '../../../../services/unauthenticatedApiCalls';
 import TeacherAvatar from '../../../../components/post/avatar';
+import RichText from '../../../../components/richText';
 import VoteButtons from '../../../../components/post/voteButtons';
 import CommentCount from '../../../../components/post/comment';
 import Tags from '../../../../components/tag';
@@ -87,7 +88,7 @@ export default function UserPost({ postId, currentUserId }: Props) {
         gap: 1,
         paddingX: 2,
         paddingY: 1.5,
-        marginBottom: 1.5,
+        marginBottom: .5,
         borderRadius: 4,
         bgcolor: '#ffffff',
         display: 'flex',
@@ -124,9 +125,9 @@ export default function UserPost({ postId, currentUserId }: Props) {
                 <Typography
                   sx={{
                     fontWeight: 'bold',
-                    fontSize: { xs: 12, sm: 14 }
+                    fontSize: { xs: 10, sm: 12 }
                   }}>{profile.teacher_name ?? 'User not found'}</Typography>
-                <Typography sx={{ fontSize: { xs: 12, sm: 14 }, paddingLeft: 1 }} color='textSecondary'>{profile.title ?? ''}</Typography>
+                <Typography sx={{ fontSize: { xs: 10, sm: 12 }, paddingLeft: 1 }} color='textSecondary'>{profile.title ?? ''}</Typography>
               </Box>
               <Typography sx={{ fontSize: { xs: 10, sm: 12 } }} color='textSecondary'>{timeAgo(post.timestamp)}</Typography>
             </Box>
@@ -154,20 +155,7 @@ export default function UserPost({ postId, currentUserId }: Props) {
           }}>{post.title}</Typography>
         {post.body && (() => {
           const postBody = post.body.replace(/<a /g, '<a target="_blank" rel="noopener noreferrer" ');
-          return (
-            <Box
-              sx={{ 
-                fontSize: { xs: 14, sm: 16 },
-                color: '#424242',
-                '& a': {
-                  color: 'blue',
-                  textDecoration: 'underline',
-                }
-              }}
-              dangerouslySetInnerHTML={{ __html: postBody }}
-              component="div"
-            />
-          );
+          return <RichText html={postBody} />;
         })()}
         <Tags
           group={post.group ?? null}
