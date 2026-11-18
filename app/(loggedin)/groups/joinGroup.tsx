@@ -65,7 +65,7 @@ const JoinGroup: React.FC<JoinGroupProps> = ({
         <Group color='warning' fontSize='small' />
         <Typography
           sx={{
-            fontSize: { xs: 12, sm: 14 },
+            fontSize: { xs: 10, sm: 12 },
           }}
           color='textSecondary'
         >
@@ -89,7 +89,7 @@ const JoinGroup: React.FC<JoinGroupProps> = ({
           <Group color='success' fontSize='small' />}
         <Typography
           sx={{
-            fontSize: { xs: 12, sm: 14 },
+            fontSize: { xs: 10, sm: 12 },
           }}
           color='textSecondary'
         >

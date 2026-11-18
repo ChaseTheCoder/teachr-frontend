@@ -32,9 +32,8 @@ export default function SearchFeed({
     queryKey: ['searchFeed', searchParam],
     queryFn: ({ pageParam }) => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/search/?page=${pageParam}&page_size=8&search=${encodeURIComponent(searchParam)}`),
     initialPageParam: 1,
-    getNextPageParam: (lastPage, allPages) => {
-      return allPages.length + 1;
-    }
+    // page_size is 8, so a shorter page is the last one
+    getNextPageParam: (lastPage, allPages) => (lastPage?.length === 8 ? allPages.length + 1 : undefined)
   })
 
   const { data: profileData, isFetching: isFetchingBatchProfiles, isLoading: isLoadingBatchProfiles, isError: isErrorBatchProfiles } = useQuery({

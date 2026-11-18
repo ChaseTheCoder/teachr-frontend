@@ -41,11 +41,11 @@ export const PostType: React.FC<PostTypeProps> = ({groupData}) => {
             <Typography
               sx={{
                 fontWeight: 'bold',
-                fontSize: { xs: 12, sm: 14 }
+                fontSize: { xs: 10, sm: 12 }
               }}>
               {groupData.title}
             </Typography>
-            <Typography sx={{ fontSize: { xs: 12, sm: 14 } }} color='textSecondary'>
+            <Typography sx={{ fontSize: { xs: 10, sm: 12 } }} color='textSecondary'>
               Post will be {groupData.is_public ? 'public as this group is public' : 'private to this group'}
             </Typography>
         </Box>

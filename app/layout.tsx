@@ -8,7 +8,13 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import Footer from '../components/footer';
 import "react-day-picker/style.css";
-import { Box } from '@mui/material';
+import { Box, CssBaseline } from '@mui/material';
+import { ThemeProvider } from '@mui/material/styles';
+import '@fontsource/roboto/300.css';
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/500.css';
+import '@fontsource/roboto/700.css';
+import theme from '../theme/theme';
 import { UserProvider } from '../context/UserContext';
 import { usePathname } from 'next/navigation';
 
@@ -30,24 +36,28 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body suppressHydrationWarning>
-        <QueryClientProvider client={queryClient}>
-          <Auth0UserProvider>
-            <UserProvider>
-              <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-                <main>
-                  <ResponsiveAppBar/>
-                  <Box sx={{ display: 'flex', flexDirection: 'column', width: '100%', alignItems: 'center' }}>
-                    <Box sx={{ maxWidth: '1550px', width: '100%' }} >
-                    {children}
+        <ThemeProvider theme={theme}>
+          {/* MUI's baseline: body font, color, background and font smoothing from the theme */}
+          <CssBaseline />
+          <QueryClientProvider client={queryClient}>
+            <Auth0UserProvider>
+              <UserProvider>
+                <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+                  <main>
+                    <ResponsiveAppBar/>
+                    <Box sx={{ display: 'flex', flexDirection: 'column', width: '100%', alignItems: 'center' }}>
+                      <Box sx={{ maxWidth: '1550px', width: '100%' }} >
+                      {children}
+                      </Box>
                     </Box>
-                  </Box>
-                </main>
-              </Box>
-              <Footer/>
-              <ReactQueryDevtools />
-            </UserProvider>
-          </Auth0UserProvider>
-        </QueryClientProvider>
+                  </main>
+                </Box>
+                <Footer/>
+                <ReactQueryDevtools />
+              </UserProvider>
+            </Auth0UserProvider>
+          </QueryClientProvider>
+        </ThemeProvider>
       </body> 
     </html>
   )

@@ -1,10 +1,10 @@
 'use client'
 
-import React, { useEffect, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Avatar, Box, Button, Skeleton, Typography } from '@mui/material';
 import MustBeLoggedIn from '../../../components/mustBeLoggedIn';
 import { ActivityLoadingMultiSize } from '../../../components/activityLoading';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { getDataWithParams, patchData } from '../../../services/authenticatedApiCalls';
 import Surface from '../../../components/surface/Surface';
 import { timeAgo } from '../../../utils/time';
@@ -12,37 +12,55 @@ import { useUserContext } from '../../../context/UserContext';
 import { useRouter } from 'next/navigation';
 import { useProfile } from '../../../queries/profile';
 
+const PAGE_SIZE = 10;
+
 export default function Notifications() {
   const queryClient = useQueryClient();
   const router = useRouter();
   const { auth0Id, isLoadingUser } = useUserContext();
-  const [userIds, setUserIds] = useState<string[]>([]);
-  const [page, setPage] = useState(1);
-  const [currentProfiles, setCurrentProfiles] = useState([]);
-  const [notificationsDisplayed, setNotificationsDisplayed] = useState([]); 
-  const [disableSeeMore, setDisableSeeMore] = useState(false);
 
-  const handleSeeMore = () => {
-    setPage((prevPage) => prevPage + 1);
-  };
-  
-  const { data: profileData, isFetching: isFetchingProfileData, isLoading: isLoadingProfileData, isError: isErrorProfileData } = useProfile();
+  const { data: profileData, isLoading: isLoadingProfileData } = useProfile();
 
-  const { data: notificationData, isFetching: isFetchingNotificationData, isLoading: isLoadingNotificationData, isError: isErrorNotificationData } = useQuery({
-    queryKey: ['notifications', page],
-    queryFn: () => getDataWithParams(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/notifications/user/${profileData.id}/`, 'page', [page]),
+  // pages live in the query cache; a refetch (e.g. after marking one read) replaces them instead of appending again
+  const {
+    data: notificationData,
+    isLoading: isLoadingNotificationData,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useInfiniteQuery({
+    queryKey: ['notifications', profileData?.id],
+    queryFn: ({ pageParam }) => getDataWithParams(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/notifications/user/${profileData.id}/`, 'page', [pageParam]),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage, allPages) => lastPage.length < PAGE_SIZE ? undefined : allPages.length + 1,
     staleTime: 1000 * 60 * 60,
     enabled: !!profileData,
   });
 
-  
-  const { data: batchProfiles, isFetching: isFetchingBatchProfiles, isLoading: isLoadingBatchProfiles, isError: isErrorBatchProfiles } = useQuery({
+  // page-number pagination can repeat an item when new notifications arrive between pages, so dedupe by id
+  const notificationsDisplayed = useMemo(() => {
+    const seen = new Set<string>();
+    return (notificationData?.pages.flat() ?? []).filter((notification) => {
+      if (seen.has(notification.id)) return false;
+      seen.add(notification.id);
+      return true;
+    });
+  }, [notificationData]);
+
+  const userIds = useMemo(
+    () => [...new Set(notificationsDisplayed.map((notification) => notification.initiator).filter(Boolean))] as string[],
+    [notificationsDisplayed]
+  );
+
+  const { data: currentProfiles, isLoading: isLoadingBatchProfiles } = useQuery({
     queryKey: ['batchProfilesNotifications', userIds],
-    queryFn: () => userIds.length > 0 ? getDataWithParams(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_batch/`, 'user_id', userIds) : Promise.resolve([]),
+    queryFn: () => getDataWithParams(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_batch/`, 'user_id', userIds),
     staleTime: 1000 * 60 * 60,
-    enabled: !!userIds,
+    enabled: userIds.length > 0,
+    // keep showing the known names while the profiles for a newly loaded page arrive
+    placeholderData: keepPreviousData,
   });
-  
+
   const mutationNotificationRead = useMutation({
     mutationFn: (notificationId: string) => {
       return patchData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/notification/${notificationId}/`);
@@ -58,28 +76,6 @@ export default function Notifications() {
     }
   });
   
-  useEffect(() => {
-    if (notificationData && notificationData.length > 0) {
-      setNotificationsDisplayed((prevNotifications) => [...prevNotifications, ...notificationData]);
-      let newUserIds = new Set(userIds);
-      notificationData.forEach((notification) => {
-        if (notification.initiator && !userIds.includes(notification.initiator) && notification.initiator !== null) {
-          newUserIds.add(notification.initiator);
-        }
-      });
-      setUserIds(Array.from(newUserIds));
-    }
-    if (notificationData && notificationData.length < 10) {
-      setDisableSeeMore(true);
-    }
-  }, [notificationData]);
-
-  useEffect(() => {
-    if (batchProfiles) {
-      setCurrentProfiles((prevProfiles) => [...prevProfiles, ...batchProfiles]);
-    }
-  }, [batchProfiles]);
-
   const handleNotificationClick = async (notificationId: string, notificationRead: boolean, notificationUrl: string) => {
     if (!notificationRead) {
       try {
@@ -127,7 +123,7 @@ export default function Notifications() {
         flexDirection: 'column'
       }}>
       <Surface>
-        {isLoadingUser || isLoadingProfileData || isFetchingProfileData || (isLoadingNotificationData && page === 1) || (isFetchingNotificationData && page === 1) || isFetchingBatchProfiles || isLoadingBatchProfiles ? 
+        {isLoadingBatchProfiles ? 
           <Box
             sx={{
               gap: 1,
@@ -193,8 +189,9 @@ export default function Notifications() {
             </Box>
             
             <Button 
-              onClick={handleSeeMore} 
-              disabled={disableSeeMore || isFetchingNotificationData || isLoadingNotificationData}
+              onClick={() => fetchNextPage()}
+              disabled={!hasNextPage}
+              loading={isFetchingNextPage}
               sx={{ margin: 2 }}
             >
               See more notifications

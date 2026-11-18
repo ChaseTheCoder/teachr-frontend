@@ -93,7 +93,7 @@ const GroupMembership: React.FC<GroupMembershipProps> = ({ groupId, isAdmin, pro
               Leave Group
             </Button>
             <Typography
-              sx={{ fontSize: { xs: 12, sm: 14 } }}
+              sx={{ fontSize: { xs: 10, sm: 12 } }}
               color='textSecondary'
             >
               {isPublic ? 'You can rejoin this group at any time.' : 'This group is private. You will have to request to join again.'}
@@ -102,7 +102,7 @@ const GroupMembership: React.FC<GroupMembershipProps> = ({ groupId, isAdmin, pro
         )}
         {isAdmin && (
           <Typography
-            sx={{ fontSize: { xs: 12, sm: 14 } }}
+            sx={{ fontSize: { xs: 10, sm: 12 } }}
             color='textSecondary'
           >
             You are an Admin of this group. You must delete the group to leave in ADMIN SETTINGS. More updates coming soon to allow more admin.

@@ -19,7 +19,7 @@ export default function PostView({ postId }: Props) {
   if(isLoadingUser || isLoadingProfileData) return (null);
   
   return (
-    <Grid container spacing={1}>
+    <Grid container>
       <Grid
         size={{
           xs: 12,

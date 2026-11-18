@@ -68,7 +68,7 @@ export default function GroupCard({ group }: { group: IGroup }) {
             alignItems: 'flex-start'
           }}
         >
-          <Typography sx={{ fontSize: { xs: 12, sm: 14 } }}>{group.about}</Typography>
+          <Typography sx={{ fontSize: { xs: 10, sm: 12 } }}>{group.about}</Typography>
           <Box
             sx={{
               display: 'flex',
