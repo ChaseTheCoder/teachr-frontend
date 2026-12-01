@@ -40,7 +40,7 @@ export default function Policy() {
   }
 
   return (
-    <Container maxWidth="md" sx={{ py: 4 }}>
+    <Container maxWidth="md" sx={{ py: 1 }}>
       <Box component="article">
         <Typography 
           variant="h1" 
@@ -48,7 +48,7 @@ export default function Policy() {
           sx={{ 
             fontSize: { xs: '2rem', md: '2.5rem' },
             fontWeight: 'bold',
-            mb: 2 
+            mb: 1
           }}
         >
           {policyData?.type}
@@ -58,7 +58,7 @@ export default function Policy() {
           variant="body2"
           sx={{
             color: "text.secondary",
-            mb: 4
+            mb: 1
           }}>
           Last updated: {policyData?.last_updated && 
             format(new Date(policyData.last_updated), 'MMMM d, yyyy')}
@@ -66,23 +66,13 @@ export default function Policy() {
 
         <Box 
           sx={{ 
-            '& > *': { mb: 2 },
             '& h2': {
               fontSize: '1.5rem',
               fontWeight: 'bold',
-              mt: 4,
-              mb: 2
+              mb: 1
             },
             '& p': {
-              lineHeight: 1.7,
               fontSize: '1rem'
-            },
-            '& ul, & ol': {
-              pl: 3,
-              mb: 2
-            },
-            '& li': {
-              mb: 1
             }
           }}
         >

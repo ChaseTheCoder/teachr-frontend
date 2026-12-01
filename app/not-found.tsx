@@ -7,7 +7,7 @@ import SideNav from '../components/sideNav/SideNav';
 export default function Custom404() {
   return (
     <Stack direction='row' sx={{ width: '100%' }}>
-      <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+      <Box sx={{ display: { xs: 'none', md: 'block' }, flexShrink: 0 }}>
         <SideNav/>
       </Box>
       <Box

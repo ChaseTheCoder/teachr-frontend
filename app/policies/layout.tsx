@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react';
-import { Box, MenuItem, IconButton, Drawer, useMediaQuery, useTheme } from '@mui/material';
+import { Box, MenuItem, MenuList, IconButton, Drawer, useMediaQuery, useTheme } from '@mui/material';
 import { Menu as MenuIcon } from '@mui/icons-material';
 import { getDataNoToken } from '../../services/unauthenticatedApiCalls';
 import { useQuery } from '@tanstack/react-query';
@@ -41,7 +41,7 @@ export default function Policies({ children }: { children: React.ReactNode }) {
   };
 
   const menuContent = (
-    <Box>
+    <MenuList>
       {policiesList?.map((policy: any, index: number) => (
         <MenuItem 
           key={index}
@@ -81,7 +81,7 @@ export default function Policies({ children }: { children: React.ReactNode }) {
           </Link>
         </MenuItem>
       )}
-    </Box>
+    </MenuList>
   );
 
   return (

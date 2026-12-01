@@ -15,10 +15,10 @@ export default function AuthenticatedLayout({
   return (
     <>
       <Stack direction='row'>
-        <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+        <Box sx={{ display: { xs: 'none', md: 'block' }, flexShrink: 0 }}>
           <SideNav/>
         </Box>
-        <Box sx={{ paddingTop: { xs: .5, md: 1}, paddingX: { xs: 0, md: '18px'}, width: '100%' }}>
+        <Box sx={{ paddingTop: { xs: .5, md: .5}, width: '100%' }}>
           {children}
         </Box>
       </Stack>

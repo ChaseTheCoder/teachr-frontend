@@ -1,68 +1,107 @@
 'use client'
 
 import React from 'react';
-import { Box, Button, Stack } from '@mui/material';
-import { Add, Home, Group } from '@mui/icons-material';
+import { Box, Button, ListItemIcon, ListItemText, MenuItem, MenuList, Paper } from '@mui/material';
+import { alpha } from '@mui/material/styles';
+import { Add, Home, HomeOutlined, Group, GroupOutlined } from '@mui/icons-material';
 import { usePathname } from 'next/navigation';
 import { useUserContext } from '../../context/UserContext';
 import Link from 'next/link';
 
+// fixed width so the aside never resizes when the active item changes
+const SIDE_NAV_WIDTH = 200;
+
+type NavItem = {
+  label: string;
+  href: string;
+  // outlined icon when inactive, filled icon when active
+  icon: React.ReactElement;
+  activeIcon: React.ReactElement;
+  isActive: (pathname: string) => boolean;
+  requiresUser?: boolean;
+};
+
+// add future destinations here
+const NAV_ITEMS: NavItem[] = [
+  {
+    label: 'Home',
+    href: '/feed',
+    icon: <HomeOutlined fontSize='small' />,
+    activeIcon: <Home fontSize='small' />,
+    isActive: (pathname) => pathname === '/feed',
+  },
+  {
+    label: 'Groups',
+    href: '/groups',
+    icon: <GroupOutlined fontSize='small' />,
+    activeIcon: <Group fontSize='small' />,
+    isActive: (pathname) => pathname.startsWith('/groups'),
+    requiresUser: true,
+  },
+];
+
 export default function SideNav() {
-  let pathname = usePathname()
+  const pathname = usePathname() ?? '';
   const { user } = useUserContext();
 
   return (
-    <aside>
+    <Box
+      component='aside'
+      sx={{ width: SIDE_NAV_WIDTH, flexShrink: 0 }}
+    >
       <Box
-        sx={{ padding: 2, height: '100vh' }}
+        component='nav'
+        aria-label='Main'
+        sx={{ paddingTop: .5, paddingLeft: .5, paddingRight: 2, height: '100vh', position: 'sticky', top: 0 }}
       >
-        <Stack 
-          style={{textAlign: "center"}}
-          sx={{
-            gap: 2
-          }}
+        <Button
+          component={Link}
+          href='/newpost'
+          variant='contained'
+          color='success'
+          startIcon={<Add />}
+          fullWidth
+          sx={{ marginBottom: 2 }}
         >
-          <Link
-            href='/newpost'
-            passHref
-          >
-            <Button
-              variant='contained'
-              startIcon={<Add />}
-              color='success'
-              sx={{ marginBottom: 3 }}
-            >
-              Post
-            </Button>
-          </Link>
-          <Link
-            href='/feed'
-            passHref
-          >
-            <Button
-              variant={pathname === '/feed' ? 'outlined' : 'text'}
-              startIcon={<Home />}
-              color='success'
-            >
-              Home
-            </Button>
-          </Link>
-          {user && (
-            <Link
-              href='/groups'
-              passHref
-            >
-              <Button
-                variant={pathname.includes('groups') ? 'outlined' : 'text'}
-                startIcon={<Group />}
-                color='success'
-              >
-                Groups
-              </Button>
-            </Link>
-          )}
-        </Stack>
+          Post
+        </Button>
+
+        {/* MUI "Icon menu" pattern: Paper > MenuList > MenuItem(ListItemIcon + ListItemText) */}
+        <Paper elevation={0} sx={{ borderRadius: 2 }}>
+          <MenuList>
+            {NAV_ITEMS.filter((item) => !item.requiresUser || user).map((item) => {
+              const active = item.isActive(pathname);
+              return (
+                <MenuItem
+                  key={item.href}
+                  component={Link}
+                  href={item.href}
+                  selected={active}
+                  aria-current={active ? 'page' : undefined}
+                  sx={(theme) => ({
+                    // MenuItem's selected tint defaults to primary (blue); match the green brand instead
+                    '&.Mui-selected': {
+                      color: theme.palette.success.dark,
+                      backgroundColor: alpha(theme.palette.success.main, theme.palette.action.selectedOpacity),
+                    },
+                    '&.Mui-selected:hover': {
+                      backgroundColor: alpha(
+                        theme.palette.success.main,
+                        theme.palette.action.selectedOpacity + theme.palette.action.hoverOpacity,
+                      ),
+                    },
+                  })}
+                >
+                  <ListItemIcon sx={{ color: active ? 'success.dark' : undefined }}>
+                    {active ? item.activeIcon : item.icon}
+                  </ListItemIcon>
+                  <ListItemText>{item.label}</ListItemText>
+                </MenuItem>
+              );
+            })}
+          </MenuList>
+        </Paper>
       </Box>
-    </aside>
+    </Box>
   );
 }
