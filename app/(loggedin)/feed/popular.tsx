@@ -92,24 +92,6 @@ const Popular: React.FC<FilterProps> = (filterProps) => {
 
   return (
     <>
-      {user && profileData && profileData.verified === false && (
-        isMobile ? (
-          <Accordion>
-            <AccordionSummary
-              expandIcon={<ExpandMoreIcon />}
-              aria-controls="verify-yourself-as-a-teacher-content"
-              id="verify-email-header"
-            >
-              <Typography>Verify Yourself as a Teacher</Typography>
-            </AccordionSummary>
-            <AccordionDetails>
-              <VerifyEmail profileId={profileData.id} />
-            </AccordionDetails>
-          </Accordion>
-        ) : (
-          <VerifyEmail profileId={profileData.id} />
-        )
-      )}
       {
         isMobile ? (
           <Accordion>

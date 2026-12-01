@@ -79,7 +79,7 @@ const Tags: React.FC<TagsProps> = ({group, tags, grades}) => {
   const condensedGrades = condenseGrades(grades);
   
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
+    <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: .25, flexWrap: 'wrap' }}>
       {group && (
         <Link
           href={`/groups/${group.id}`}
