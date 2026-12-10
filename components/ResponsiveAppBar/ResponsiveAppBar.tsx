@@ -24,7 +24,7 @@ import SearchBar from './searchBar';
 const pages = [
   {
     title: 'Feed',
-    link: '/feed'
+    link: '/'
   },
 ];
 
@@ -86,7 +86,7 @@ function ResponsiveAppBar() {
 
           <Box sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', width: '100%' }} >
             <Box sx={{ display: 'flex', mr: 1 }}>
-              <Link href={user ? '/feed' : '/'}>
+              <Link href='/'>
                 <Image
                   priority
                   src={TeacherLogo}
@@ -96,11 +96,11 @@ function ResponsiveAppBar() {
               </Link>
             </Box>
 
-            { pathname !== '/' && <SearchBar /> }
+            { pathname !== '/about' && <SearchBar /> }
             
             <Box sx={{ flexGrow: 0, display: 'flex', alignItems: 'center' }}>
                 { pathname !== '/signup' && (
-                  pathname === '/' ? (
+                  pathname === '/about' ? (
                     <>
                       {!auth0Id && 
                         <Button
@@ -112,7 +112,7 @@ function ResponsiveAppBar() {
                           </a>
                         </Button>
                       }
-                      <Link href='/feed'>
+                      <Link href='/'>
                         <Button
                           variant='outlined'
                           color='success'

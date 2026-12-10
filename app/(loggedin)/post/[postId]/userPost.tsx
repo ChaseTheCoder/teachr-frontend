@@ -54,7 +54,7 @@ export default function UserPost({ postId, currentUserId }: Props) {
       return deleteData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/post/${post.id}/?user_id=${currentUserId}`);
     },
     onSuccess: () => {
-      window.location.href = '/feed';
+      window.location.href = '/';
     },
     onError: (error) => {
       // Handle error (e.g., show an error message)

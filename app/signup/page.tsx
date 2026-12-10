@@ -48,7 +48,7 @@ export default function SignUp() {
       return postOrPatchData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile_auth0/${auth0Id}`, 'POST', body);
     },
     onSuccess: () => {
-      router.push('/feed');
+      router.push('/');
     },
     onError: (error) => {
       console.error('Error posting profile:', error);

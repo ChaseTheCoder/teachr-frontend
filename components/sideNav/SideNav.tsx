@@ -3,7 +3,7 @@
 import React from 'react';
 import { Box, Button, ListItemIcon, ListItemText, MenuItem, MenuList, Paper } from '@mui/material';
 import { alpha } from '@mui/material/styles';
-import { Add, Home, HomeOutlined, Group, GroupOutlined } from '@mui/icons-material';
+import { Add, Home, HomeOutlined, Group, GroupOutlined, Info, InfoOutlined } from '@mui/icons-material';
 import { usePathname } from 'next/navigation';
 import { useUserContext } from '../../context/UserContext';
 import Link from 'next/link';
@@ -25,10 +25,10 @@ type NavItem = {
 const NAV_ITEMS: NavItem[] = [
   {
     label: 'Home',
-    href: '/feed',
+    href: '/',
     icon: <HomeOutlined fontSize='small' />,
     activeIcon: <Home fontSize='small' />,
-    isActive: (pathname) => pathname === '/feed',
+    isActive: (pathname) => pathname === '/',
   },
   {
     label: 'Groups',
@@ -37,6 +37,13 @@ const NAV_ITEMS: NavItem[] = [
     activeIcon: <Group fontSize='small' />,
     isActive: (pathname) => pathname.startsWith('/groups'),
     requiresUser: true,
+  },
+  {
+    label: 'About',
+    href: '/about',
+    icon: <InfoOutlined fontSize='small' />,
+    activeIcon: <Info fontSize='small' />,
+    isActive: (pathname) => pathname === '/about',
   },
 ];
 

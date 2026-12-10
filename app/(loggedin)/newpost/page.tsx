@@ -124,7 +124,7 @@ function NewPost() {
 
       // Add a small delay and redirect
       await new Promise(resolve => setTimeout(resolve, 250));
-      router.push(groupId ? `/groups/${groupId}` : '/feed');
+      router.push(groupId ? `/groups/${groupId}` : '/');
     } catch (error) {
       setLoading(false);
       return;
