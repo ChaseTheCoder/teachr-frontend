@@ -70,15 +70,13 @@ export default function GroupLayout() {
             overflowX: 'auto',
             flexWrap: 'nowrap',
 
+            // hide the scrollbar: Chrome, Safari and Edge
             '&::-webkit-scrollbar': {
               display: 'none',
             },
 
-            // For Internet Explorer and Edge
-            '-ms-overflow-style': 'none',
-
-            // For Firefox
-            'scrollbar-width': 'none'
+            // hide the scrollbar: Firefox (sx keys must be camelCase, not kebab-case)
+            scrollbarWidth: 'none'
           }}>
           <Chip
             label="Activity"

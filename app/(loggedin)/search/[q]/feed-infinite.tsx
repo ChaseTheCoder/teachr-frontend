@@ -14,7 +14,7 @@ export default function SearchFeed({
 }) {
   const [userIds, setUserIds] = useState<string[]>([]);
   const [batchProfiles, setBatchProfiles] = useState([]);
-  const observer = useRef<IntersectionObserver>();
+  const observer = useRef<IntersectionObserver | null>(null);
 
   const {
     data: feedPosts,

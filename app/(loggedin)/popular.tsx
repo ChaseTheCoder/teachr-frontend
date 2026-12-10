@@ -2,12 +2,12 @@
 
 import React from 'react';
 import { Accordion, AccordionDetails, AccordionSummary, Box, Chip, Skeleton, Typography, useMediaQuery, useTheme } from '@mui/material';
-import VerifyEmail from '../../../components/verifyEmail';
-import { useUserContext } from '../../../context/UserContext';
+import VerifyEmail from '../../components/verifyEmail';
+import { useUserContext } from '../../context/UserContext';
 import { useQuery } from '@tanstack/react-query';
-import { getDataNoToken } from '../../../services/unauthenticatedApiCalls';
+import { getDataNoToken } from '../../services/unauthenticatedApiCalls';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { useProfile } from '../../../queries/profile';
+import { useProfile } from '../../queries/profile';
 
 interface FilterProps {
   selectedGrades: string[];

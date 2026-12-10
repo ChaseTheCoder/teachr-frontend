@@ -4,11 +4,11 @@ import React, { useEffect, useRef, useCallback } from 'react';
 import { Box } from '@mui/material';
 import { keyframes } from '@mui/material/styles';
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
-import Post from '../../../components/post/post';
-import { getDataNoToken } from '../../../services/unauthenticatedApiCalls';
-import { ActivityLoading, ActivityLoadingMultiSize } from '../../../components/activityLoading';
-import { useUserContext } from '../../../context/UserContext';
-import { useProfile } from '../../../queries/profile';
+import Post from '../../components/post/post';
+import { getDataNoToken } from '../../services/unauthenticatedApiCalls';
+import { ActivityLoading, ActivityLoadingMultiSize } from '../../components/activityLoading';
+import { useUserContext } from '../../context/UserContext';
+import { useProfile } from '../../queries/profile';
 
 const shimmer = keyframes`
   from { background-position: 100% 0; }
@@ -21,7 +21,7 @@ interface InfiniteFeedProps {
 }
 
 export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteFeedProps) {
-  const observer = useRef<IntersectionObserver>();
+  const observer = useRef<IntersectionObserver | null>(null);
   const { isLoadingUser } = useUserContext();
 
   const { data: profileData, isLoading: isLoadingProfileData } = useProfile();

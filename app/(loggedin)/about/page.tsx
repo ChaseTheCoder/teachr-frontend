@@ -2,10 +2,8 @@
 
 import React from 'react';
 import Image from 'next/image'
-import Surface from '../components/surface/Surface';
-import { Box, Button, Grid, Link, Typography } from '@mui/material';
-import { ArrowForwardIos } from '@mui/icons-material';
-import HomePosts from '../components/homePosts';
+import Surface from '../../../components/surface/Surface';
+import { Box, Button, Grid, Typography } from '@mui/material';
 
 export default function HomePage() {
 
@@ -176,67 +174,6 @@ export default function HomePage() {
               All teacher discussion and answers in one app! Allows teachers to separate work from social media.
             </Typography>
           </Box>
-        </Grid>
-      </Grid>
-      <Grid container spacing={2} sx={{ paddingX: { xs: 1, md: 4 }, marginY: 12 }}>
-        <Grid
-          size={{
-            xs: 12,
-            md: 6
-          }}>
-          <Box
-            sx={{
-              gap: { xs: 2, md:3 },
-              display: 'flex',
-              flexDirection: 'column',
-              paddingX: { xs: 1, md: 4 },
-              paddingTop: { xs: 3, md: 0 },
-              textAlign: { xs: 'center', md: 'left' }
-            }}>
-            <Typography
-              variant='h2'
-              sx={{
-                fontWeight: 'bold',
-                fontSize: { xs: 24, sm: 28, md: 34 }
-              }}>See a Feed of Teacher Posts</Typography>
-            <Typography variant='h3' color='textSecondary' sx={{
-              fontSize: { xs: 18, sm: 22 }
-            }}>
-              Stay up to date to what teachers are discussing.
-            </Typography>
-            <Typography variant='h3' color='textSecondary' sx={{
-              fontSize: { xs: 18, sm: 22 }
-            }}>
-              Verified teachers get a stem and leaf on their avatar.
-            </Typography>
-            <Typography
-              variant='h3'
-              color='textSecondary'
-              sx={{
-                fontSize: { xs: 18, sm: 22 },
-                paddingBottom: 3
-              }}>
-              Share resources with educators.
-            </Typography>
-            <Link href='/feed'>
-              <Button
-                variant='contained'
-                color='success'
-                endIcon={<ArrowForwardIos />}
-                sx={{ marginBottom: 3 }}
-              >
-                Go To Feed
-              </Button>
-            </Link>
-          </Box>
-        </Grid>
-        <Grid
-          sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}
-          size={{
-            xs: 12,
-            md: 6
-          }}>
-          <HomePosts />
         </Grid>
       </Grid>
       <Grid container spacing={2} sx={{ paddingX: { xs: 1, md: 4 }, marginY: 12 }}>

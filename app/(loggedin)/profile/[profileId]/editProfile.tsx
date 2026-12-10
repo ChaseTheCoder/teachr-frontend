@@ -29,7 +29,7 @@ export default function EditProfile({ auth0Id, signUpPage }: props) {
 
   useEffect(() => {
     if (!isLoadingProfileData && profileData && !isErrorProfileData && signUpPage) {
-      router.push('/feed');
+      router.push('/');
     }
   }, [isLoadingProfileData, profileData, router, isErrorProfileData, signUpPage]);
 
@@ -63,7 +63,7 @@ export default function EditProfile({ auth0Id, signUpPage }: props) {
     },
     onSuccess: (data) => {
       if (signUpPage) {
-        window.location.href = '/feed';
+        window.location.href = '/';
       }
     },
     onError: (error) => {

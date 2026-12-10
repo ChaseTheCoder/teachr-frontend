@@ -7,7 +7,7 @@ export const auth0 = new Auth0Client({
     scope: 'openid profile email read:plan delete:plans update:plans read:messages',
   },
   // where /auth/login sends users when no returnTo is given (v3 login handler's returnTo)
-  signInReturnToPath: '/feed',
+  signInReturnToPath: '/',
   // logged-out visitors get 204 instead of 401, so useUser() returns no user rather than an error
   // (UserContext redirects to login on error, which would bounce every anonymous visitor)
   noContentProfileResponseWhenUnauthenticated: true,

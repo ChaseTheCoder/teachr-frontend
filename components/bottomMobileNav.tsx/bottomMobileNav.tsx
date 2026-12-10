@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Badge, BottomNavigation, BottomNavigationAction } from '@mui/material';
 import NotificationsIcon from '@mui/icons-material/Notifications';
-import { Add, Group, Home } from '@mui/icons-material';
+import { Add, Group, Home, Info } from '@mui/icons-material';
 import { useQuery } from '@tanstack/react-query';
 import { getData } from '../../services/authenticatedApiCalls';
 import { useUserContext } from '../../context/UserContext';
@@ -60,10 +60,10 @@ const BottomMobileNav = () => {
       {/* actions must be BottomNavigation's direct children (it injects props into them), so render each as a Link */}
       <BottomNavigationAction
         component={Link}
-        href='/feed'
+        href='/'
         label='Home'
         icon={<Home />}
-        sx={{ color: pathname === '/feed' && 'success.main' }}
+        sx={{ color: pathname === '/' && 'success.main' }}
       />
 
       {profileData ? (
@@ -111,6 +111,14 @@ const BottomMobileNav = () => {
           sx={{ color: '#e0e0e0' }}
         />
       )}
+
+      <BottomNavigationAction
+        component={Link}
+        href='/about'
+        label='About'
+        icon={<Info />}
+        sx={{ color: pathname === '/about' && 'success.main' }}
+      />
     </BottomNavigation>
   );
 };

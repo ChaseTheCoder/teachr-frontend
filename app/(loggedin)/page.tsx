@@ -4,8 +4,11 @@ import React, { useState } from 'react';
 import { Grid } from '@mui/material';
 import InfiniteFeed from './feed-infinite';
 import Popular from './popular';
+import WelcomeBanner from '../../components/welcomeBanner';
+import { useUserContext } from '../../context/UserContext';
 
 export default function Home() {
+  const { user, isLoadingUser } = useUserContext();
   const [selectedGrades, setSelectedGrades] = useState<string[]>([]);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
@@ -19,6 +22,12 @@ export default function Home() {
 
   return (
     <Grid container spacing={{ xs: 1 , md: 2}}>
+      {/* wait for auth to resolve so logged-in users never see the banner flash */}
+      {!isLoadingUser && !user && (
+        <Grid size={12} sx={{ order: 0 }}>
+          <WelcomeBanner />
+        </Grid>
+      )}
       <Grid
         size={{
           xs: 12,
