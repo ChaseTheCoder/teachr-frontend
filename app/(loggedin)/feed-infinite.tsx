@@ -21,7 +21,7 @@ interface InfiniteFeedProps {
 }
 
 export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteFeedProps) {
-  const observer = useRef<IntersectionObserver>();
+  const observer = useRef<IntersectionObserver | null>(null);
   const { isLoadingUser } = useUserContext();
 
   const { data: profileData, isLoading: isLoadingProfileData } = useProfile();
