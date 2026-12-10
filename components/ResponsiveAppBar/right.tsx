@@ -76,12 +76,6 @@ export default function Right({ auth0Id }: { auth0Id: string }) {
     }
   }, [isErrorProfileData, errorProfileData, isLoadingProfileData, isFetchingProfileData])
 
-  const handleLogout = () => {
-    handleCloseUserMenu();
-    // Invalidate profile data before logging out
-    queryClient.removeQueries({ queryKey: ['profile'] });
-  };
-
   return (
     <Box sx={{ flexGrow: 0 }}>
       <Box
@@ -148,18 +142,18 @@ export default function Right({ auth0Id }: { auth0Id: string }) {
               </MenuItem>
             </Link>
           ))}
-          <a
+          {/* plain full-page navigation, no onClick: anything that fires a request here (e.g. a profile refetch)
+              races /auth/logout, and the proxy's rolling session can re-set the cookie logout just cleared.
+              The reload already wipes the in-memory query cache. */}
+          <MenuItem
             key='logout'
+            component='a'
             href='/auth/logout'
           >
-            <MenuItem
-              onClick={handleLogout}
-            >
-              <Typography sx={{
-                textAlign: "center"
-              }}>Logout</Typography>
-            </MenuItem>
-          </a>
+            <Typography sx={{
+              textAlign: "center"
+            }}>Logout</Typography>
+          </MenuItem>
         </Menu>
       </Box>
     </Box>
