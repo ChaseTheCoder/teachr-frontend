@@ -58,7 +58,7 @@ export default function HomePage() {
                     fontSize: { xs: 28, sm: 32, md: 44 },
                     width: '100%'
                   }}>
-                  Q&A Platform Just for Teachers
+                  All Your Teacher Questions, One Place
                 </Typography>
                 <Typography
                   variant='h2'
@@ -67,7 +67,7 @@ export default function HomePage() {
                     fontSize: { xs: 18, sm: 20, md: 22 },
                     width: { xs: '90%', sm: '70%' }
                   }}>
-                  Separate social media from your professional life and get answers from verified teachers
+                  Separate social media from your professional life and get real answers from real teachers.
                 </Typography>
                 <Box
                   sx={{

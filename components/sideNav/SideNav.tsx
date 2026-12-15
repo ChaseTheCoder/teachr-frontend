@@ -7,6 +7,7 @@ import { Add, Home, HomeOutlined, Group, GroupOutlined, Info, InfoOutlined } fro
 import { usePathname } from 'next/navigation';
 import { useUserContext } from '../../context/UserContext';
 import Link from 'next/link';
+import FooterLinks from '../footerLinks';
 
 // fixed width so the aside never resizes when the active item changes
 const SIDE_NAV_WIDTH = 200;
@@ -108,6 +109,8 @@ export default function SideNav() {
             })}
           </MenuList>
         </Paper>
+
+        <FooterLinks />
       </Box>
     </Box>
   );
