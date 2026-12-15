@@ -41,50 +41,17 @@ function ResponsiveAppBar() {
   };
 
   return (
-    <AppBar position="static" elevation={0} sx={{ bgcolor: 'white', borderRadius: 4 }}>
+    <AppBar position="static" elevation={0} sx={{
+      bgcolor: 'white',
+      // corner props aren't scaled by theme.shape like borderRadius is, so 16px = borderRadius: 4
+      borderBottomLeftRadius: 16,
+      borderBottomRightRadius: 16,
+    }}>
       <Container maxWidth="xl">
         <Toolbar disableGutters>
 
-          {/* <Box sx={{  display: { xs: 'flex', md: 'none' } }}>
-            <IconButton
-              size="large"
-              aria-label="account of current user"
-              aria-controls="menu-appbar"
-              aria-haspopup="true"
-              onClick={handleOpenNavMenu}
-            >
-              <MenuIcon />
-            </IconButton>
-            <Menu
-              id="menu-appbar"
-              anchorEl={anchorElNav}
-              anchorOrigin={{
-                vertical: 'bottom',
-                horizontal: 'left',
-              }}
-              keepMounted
-              transformOrigin={{
-                vertical: 'top',
-                horizontal: 'left',
-              }}
-              open={Boolean(anchorElNav)}
-              onClose={handleCloseNavMenu}
-              sx={{
-                display: { xs: 'block', md: 'none' },
-              }}
-            >
-              {pages.map((page) => (
-                <MenuItem key={page.title} onClick={handleCloseNavMenu}>
-                  <Link href={page.link}>
-                    <Typography textAlign="center">{page.title}</Typography>
-                  </Link>
-                </MenuItem>
-              ))}
-            </Menu>
-          </Box> */}
-
-          <Box sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', width: '100%' }} >
-            <Box sx={{ display: 'flex', mr: 1 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: .5, width: '100%' }} >
+            <Box sx={{ display: 'flex' }}>
               <Link href='/'>
                 <Image
                   priority
@@ -105,6 +72,7 @@ function ResponsiveAppBar() {
                   <a href='/auth/login'>
                     <Button
                     color='success'
+                    variant='contained'
                     size='small'
                     sx={{ flex: 'none', whiteSpace: 'nowrap' }}
                     >

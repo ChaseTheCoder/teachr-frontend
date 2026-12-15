@@ -56,7 +56,13 @@ export default function PostComment({ postId, currentUserId }: Props) {
       href={'/auth/login?screen_hint=signup&returnTo=/signup'}
       variant='contained'
       size='large'
-      sx={{ marginBottom: 1.5}}
+      sx={{
+        marginY: 2,
+        // on mobile, make it block-level at its content width so auto margins can center it
+        display: { xs: 'flex', sm: 'inline-flex' },
+        width: { xs: 'fit-content', sm: 'auto' },
+        marginX: { xs: 'auto', sm: 0 },
+      }}
     >
       Signup to join the conversation!
     </Button>
