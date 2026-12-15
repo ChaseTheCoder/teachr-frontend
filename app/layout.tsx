@@ -5,8 +5,7 @@ import React from 'react'
 import './globals.css'
 import ResponsiveAppBar from '../components/ResponsiveAppBar/ResponsiveAppBar';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import Footer from '../components/footer';
+import QueryDevtoolsToggle from '../components/queryDevtoolsToggle';
 import "react-day-picker/style.css";
 import { Box, CssBaseline } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';
@@ -52,8 +51,7 @@ export default function RootLayout({
                     </Box>
                   </main>
                 </Box>
-                <Footer/>
-                <ReactQueryDevtools />
+                <QueryDevtoolsToggle />
               </UserProvider>
             </Auth0UserProvider>
           </QueryClientProvider>

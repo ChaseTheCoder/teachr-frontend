@@ -16,7 +16,6 @@ import Link from 'next/link';
 import TeacherLogo from '../../public/TeacherLogo.svg';
 import { Button } from '@mui/material';
 import Right from './right';
-import { ArrowForwardIos } from '@mui/icons-material';
 import { usePathname } from 'next/navigation';
 import { useUserContext } from '../../context/UserContext';
 import SearchBar from './searchBar';
@@ -96,46 +95,22 @@ function ResponsiveAppBar() {
               </Link>
             </Box>
 
-            { pathname !== '/about' && <SearchBar /> }
+            <SearchBar />
             
             <Box sx={{ flexGrow: 0, display: 'flex', alignItems: 'center' }}>
                 { pathname !== '/signup' && (
-                  pathname === '/about' ? (
-                    <>
-                      {!auth0Id && 
-                        <Button
-                          color='success'
-                          sx={{ marginRight: 2 }}
-                        >
-                          <a href={'/auth/login'}>
-                          Log In
-                          </a>
-                        </Button>
-                      }
-                      <Link href='/'>
-                        <Button
-                          variant='outlined'
-                          color='success'
-                          endIcon={<ArrowForwardIos />}
-                        >
-                        Go to App
-                        </Button>
-                      </Link>
-                    </>
-                  ) : (
-                    auth0Id ? 
-                    <Right auth0Id={auth0Id} /> 
-                    :
-                    <a href='/auth/login'>
-                      <Button
-                      color='success'
-                      size='small'
-                      sx={{ flex: 'none', whiteSpace: 'nowrap' }}
-                      >
-                      Log In
-                      </Button>
-                    </a>
-                  )
+                  auth0Id ? 
+                  <Right auth0Id={auth0Id} /> 
+                  :
+                  <a href='/auth/login'>
+                    <Button
+                    color='success'
+                    size='small'
+                    sx={{ flex: 'none', whiteSpace: 'nowrap' }}
+                    >
+                    Log In
+                    </Button>
+                  </a>
                 )}
             </Box>
           </Box>

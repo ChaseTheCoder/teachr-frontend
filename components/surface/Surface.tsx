@@ -7,7 +7,7 @@ export default function Surface({children}) {
 
   return (
     <Box
-      sx={{ padding: 2, marginBottom: 1.5, borderRadius: 4, bgcolor: '#ffffff' }}
+      sx={{ padding: 2, borderRadius: 4, bgcolor: '#ffffff' }}
     >
       {children}
     </Box>

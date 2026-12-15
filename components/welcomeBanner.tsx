@@ -16,8 +16,8 @@ export default function WelcomeBanner() {
           flexDirection: { xs: 'column', sm: 'row' },
           alignItems: 'center',
           gap: { xs: 1, sm: 3 },
-          paddingY: { xs: 1, md: 2 },
-          paddingX: { xs: 1, md: 3 },
+          // paddingY: { xs: 1, md: 2 },
+          // paddingX: { xs: 1, md: 3 },
           textAlign: { xs: 'center', sm: 'left' },
         }}
       >
@@ -37,14 +37,14 @@ export default function WelcomeBanner() {
             variant='h1'
             sx={{ fontWeight: 'bold', fontSize: { xs: 22, md: 28 } }}
           >
-            Q&A Platform Just for Teachers
+            All Your Teacher Questions, One Place
           </Typography>
           <Typography
             variant='h2'
             color='textSecondary'
             sx={{ fontSize: { xs: 16, md: 18 } }}
           >
-            Separate social media from your professional life and get answers from verified teachers
+            Separate social media from your professional life and get real answers from real teachers.
           </Typography>
         </Box>
         <Box sx={{ display: 'flex', gap: 1, flexShrink: 0, marginTop: { xs: 1, sm: 0 } }}>

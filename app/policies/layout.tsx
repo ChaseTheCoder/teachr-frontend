@@ -7,6 +7,7 @@ import { getDataNoToken } from '../../services/unauthenticatedApiCalls';
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useUserContext } from '../../context/UserContext';
+import FooterLinks from '../../components/footerLinks';
 
 export default function Policies({ children }: { children: React.ReactNode }) {
   const { auth0Id, isLoadingUser } = useUserContext();
@@ -41,6 +42,7 @@ export default function Policies({ children }: { children: React.ReactNode }) {
   };
 
   const menuContent = (
+    <>
     <MenuList>
       {policiesList?.map((policy: any, index: number) => (
         <MenuItem 
@@ -82,6 +84,8 @@ export default function Policies({ children }: { children: React.ReactNode }) {
         </MenuItem>
       )}
     </MenuList>
+    <FooterLinks />
+    </>
   );
 
   return (
