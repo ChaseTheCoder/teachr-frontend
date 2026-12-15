@@ -65,7 +65,7 @@ export default function SideNav() {
         <Button
           component={Link}
           href='/newpost'
-          variant='contained'
+          variant='outlined'
           color='success'
           startIcon={<Add />}
           fullWidth
