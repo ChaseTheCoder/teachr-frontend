@@ -4,7 +4,8 @@ import { Box, Fade, IconButton, List, ListItemButton, Paper, Popper, PopperPlace
 import React from 'react';
 import MoreVert from '@mui/icons-material/MoreVert';
 import { deleteData } from '../../../../services/authenticatedApiCalls';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { getPostPreview } from '../../../../queries/post';
 import { DeleteOutlined } from '@mui/icons-material';
 import Link from 'next/link';
 import Post404 from './not-found';
@@ -35,18 +36,26 @@ export default function UserPost({ postId, currentUserId }: Props) {
       setPlacement(newPlacement);
     };
   
-  const { data: post, isLoading, isError } = useQuery({
+  // set by the post card that was clicked; undefined when the page was opened directly
+  const queryClient = useQueryClient();
+  const [preview] = React.useState(() => getPostPreview(queryClient, postId));
+
+  const { data: post, isLoading, isError, isPlaceholderData } = useQuery({
     // profileParam is in the key because the response has per-user fields (has_upvoted / has_downvoted)
     queryKey: ['post', postId, profileParam],
     queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/post/${postId}/${profileParam}`),
     staleTime: 1000 * 60 * 60,
+    // shown at once while the request still runs, then replaced by the response; never written to the cache,
+    // so a failed request still ends in the 404 view
+    placeholderData: preview?.post,
   })
-  
+
   const { data: profile, isLoading: isLoadingProfile } = useQuery({
     queryKey: ['posterProfile', post?.user],
     queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/profile/${post.user}`),
     staleTime: 1000 * 60 * 60,
     enabled: !!post,
+    placeholderData: preview && post?.user === preview.profile.id ? preview.profile : undefined,
   })
 
   const mutationDelete = useMutation({
@@ -163,7 +172,9 @@ export default function UserPost({ postId, currentUserId }: Props) {
           grades={post.grades}
         />
         <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 3 }}>
+          {/* it copies its props into state on mount, so remount it once the live post replaces the preview */}
           <VoteButtons
+            key={isPlaceholderData ? 'preview' : 'live'}
             upvotes={post.upvotes}
             downvotes={post.downvotes}
             has_upvoted={post.has_upvoted}

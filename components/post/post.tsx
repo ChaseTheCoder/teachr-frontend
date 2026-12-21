@@ -12,6 +12,7 @@ import Tags from '../tag';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { deleteData } from '../../services/authenticatedApiCalls';
+import { setPostPreview } from '../../queries/post';
 
 type Props = {
   post: IPost
@@ -78,6 +79,7 @@ function Post({ post, profile, adminId }: Props) {
         }
         // Prevent navigation if clicking on existing links
         if (!(e.target as HTMLElement).closest('a')) {
+          setPostPreview(queryClient, post, profile);
           router.push(`/post/${post.id}`);
         }
       }}
@@ -187,6 +189,8 @@ function Post({ post, profile, adminId }: Props) {
         key={post.id}
         href={`/post/${post.id}`}
         passHref
+        // the title/body link navigates on its own, bypassing the card's router.push, so it hands over the preview too
+        onClick={() => setPostPreview(queryClient, post, profile)}
       >
         <Box
           sx={{

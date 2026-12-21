@@ -41,7 +41,8 @@ function ResponsiveAppBar() {
   };
 
   return (
-    <AppBar position="static" elevation={0} sx={{
+    <AppBar position="sticky" elevation={0} sx={{
+      // sticky (not fixed) keeps its place in the layout, so content below needs no top padding
       bgcolor: 'white',
       // corner props aren't scaled by theme.shape like borderRadius is, so 16px = borderRadius: 4
       borderBottomLeftRadius: 16,
