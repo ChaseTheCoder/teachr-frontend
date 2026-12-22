@@ -1,13 +1,16 @@
 'use client'
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Surface from '../../../../components/surface/Surface';
 import HistoryEduIcon from '@mui/icons-material/HistoryEdu';
 import { Box, Skeleton, Typography } from '@mui/material';
 import Post from '../../../../components/post/post';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getDataNoToken } from '../../../../services/unauthenticatedApiCalls';
 import { ActivityLoading } from '../../../../components/activityLoading';
+import { fetchPosts, postKeys } from '../../../../queries/post';
+import { useViewer } from '../../../../queries/profile';
+import { IPost } from '../../../../types/types';
 
 type ActivityProps = {
   profileData: any;
@@ -36,24 +39,19 @@ const NoActivity: React.FC = () => {
 
 
 export const Activity: React.FC<ActivityProps> = ({ profileId, profileData }: { profileId: string, profileData: any }) => {
-  const [isProfileParamReady, setIsProfileParamReady] = useState(false);
-  const [profileParam, setProfileParam] = useState<string>('');
+  const queryClient = useQueryClient();
+  const { viewerId, isReady } = useViewer();
+  // user_id is the person looking, not the profile's owner: it decides whose votes the arrows show
+  const viewerParam = viewerId ? `?user_id=${viewerId}` : '';
 
-  useEffect(() => {
-    if(profileId) {
-      setProfileParam(`?user_id=${profileId}`);
-    }
-    setIsProfileParamReady(true);
-  }, [profileId]);
-
-  const { data: posts, isFetching, isLoading, isError } = useQuery({
-    queryKey: ['posts'],
-    queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/user/${profileId}/${profileParam}`),
-    staleTime: 1000 * 60 * 60,
-    enabled: !!isProfileParamReady,
+  const { data: posts, isLoading } = useQuery({
+    queryKey: postKeys.byProfile(profileId, viewerId),
+    queryFn: () => fetchPosts<IPost>(queryClient, () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/user/${profileId}/${viewerParam}`)),
+    staleTime: 1000 * 60 * 5,
+    enabled: isReady,
   })
 
-  if (isLoading || isFetching) return (
+  if (!isReady || isLoading) return (
     <ActivityLoading />
   );
 

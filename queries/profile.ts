@@ -22,3 +22,12 @@ export function useProfile() {
   const { auth0Id } = useUserContext();
   return useQuery(profileQueryOptions(auth0Id));
 }
+
+
+// Who is looking, for requests whose response depends on it (has_upvoted / has_downvoted).
+// Wait for isReady before fetching, or the first request goes out as a logged-out visitor.
+export function useViewer() {
+  const { isLoadingUser } = useUserContext();
+  const { data: profile, isLoading } = useProfile();
+  return { viewerId: profile?.id, isReady: !isLoadingUser && !isLoading };
+}

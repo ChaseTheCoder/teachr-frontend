@@ -29,7 +29,7 @@ export default function PostView({ postId }: Props) {
           postId={postId}
           currentUserId={profileData?.id}
         />
-        <PostComment postId={postId} currentUserId={profileData?.id} />
+        <PostComment postId={postId} currentUser={profileData} />
         <Comments
           postId={postId}
           currentUserId={profileData?.id}

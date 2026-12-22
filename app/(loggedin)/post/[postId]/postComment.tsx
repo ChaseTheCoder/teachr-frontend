@@ -1,47 +1,36 @@
 'use client'
 
 import React, { useState } from 'react';
-import { Box, Button, Skeleton } from '@mui/material';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { postOrPatchData } from '../../../../services/authenticatedApiCalls';
+import { Box, Button, FormHelperText, Skeleton } from '@mui/material';
+import { useAddComment } from '../../../../queries/comments';
 import { useUserContext } from '../../../../context/UserContext';
 import Editor from '../../../../components/editor';
+import { IProfile } from '../../../../types/types';
 
 type Props = {
   postId: string
-  currentUserId: string | undefined
+  currentUser: IProfile | undefined
 }
 
-export default function PostComment({ postId, currentUserId }: Props) {
-  const queryClient = useQueryClient();
+export default function PostComment({ postId, currentUser }: Props) {
   const { user, isLoadingUser } = useUserContext();
   const [body, setBody] = useState('');
   const [isTextFieldFocused, setTextFieldFocused] = useState(false);
   // stay open while there's a draft, even after the editor loses focus, so text and the Post button never disappear
   const isExpanded = isTextFieldFocused || body !== '';
 
-  const mutationPost = useMutation({
-    // need the profile id to attribute the comment
-    mutationFn: (commentBody: string) =>
-      postOrPatchData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/post/${postId}/comments/`, 'POST', {
-        user: currentUserId,
-        body: commentBody,
-      }),
-    // wait for the refetch so the new comment appears as the editor collapses, and Post keeps its spinner until then
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['comments', postId] });
-      setBody('');
-      setTextFieldFocused(false);
-    },
-    onError: (error) => {
-      console.error('Error posting comment:', error);
-    },
+  const addComment = useAddComment(postId, {
+    // give the text back, ahead of anything typed since, so a failed reply is never lost
+    onError: (failedBody) => setBody((draft) => failedBody + draft),
   });
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
-    if (!currentUserId || body === '') return;
-    mutationPost.mutate(body);
+    if (!currentUser || body === '') return;
+    // the reply shows in the list right away, so the editor can clear and collapse without waiting
+    addComment.mutate({ body, author: currentUser });
+    setBody('');
+    setTextFieldFocused(false);
   };
 
   if (isLoadingUser) return (
@@ -121,6 +110,9 @@ export default function PostComment({ postId, currentUserId }: Props) {
             </Box>
           )}
         </Box>
+        {addComment.isError && body !== '' && (
+          <FormHelperText error role='alert'>Your reply wasn&apos;t posted. Please try again.</FormHelperText>
+        )}
         {isExpanded && (
           <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'flex-end', paddingBottom: 1 }}>
             <Button
@@ -128,6 +120,7 @@ export default function PostComment({ postId, currentUserId }: Props) {
                 // discard the draft and collapse back to the one-line box
                 setBody('');
                 setTextFieldFocused(false);
+                addComment.reset(); // clears a failed attempt's message, so it doesn't show on the next draft
               }}
               color='error'
             >
@@ -137,8 +130,7 @@ export default function PostComment({ postId, currentUserId }: Props) {
               type='submit'
               variant='contained'
               color='success'
-              disabled={body === '' || !currentUserId}
-              loading={mutationPost.isPending}
+              disabled={body === '' || !currentUser}
             >
               Post
             </Button>

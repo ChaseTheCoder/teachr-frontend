@@ -1,24 +1,38 @@
 'use client'
 
-import React, { useState } from 'react';
+import React, { Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Grid } from '@mui/material';
 import InfiniteFeed from './feed-infinite';
 import Popular from './popular';
 import WelcomeBanner from '../../components/welcomeBanner';
 import { useUserContext } from '../../context/UserContext';
+import { ActivityLoadingMultiSize } from '../../components/activityLoading';
 
-export default function Home() {
+// useSearchParams() needs a Suspense boundary so the page can be prerendered
+export default function HomePage() {
+  return (
+    <Suspense fallback={<ActivityLoadingMultiSize />}>
+      <Home />
+    </Suspense>
+  );
+}
+
+function toggleFilter(name: 'grade' | 'tag', id: string) {
+  // read the live URL, not the hook, which can lag behind a quick second click
+  const params = new URLSearchParams(window.location.search);
+  if (params.has(name, id)) params.delete(name, id);
+  else params.append(name, id);
+  const query = params.toString();
+  window.history.replaceState(null, '', query ? `?${query}` : window.location.pathname);
+}
+
+function Home() {
   const { user, isLoadingUser } = useUserContext();
-  const [selectedGrades, setSelectedGrades] = useState<string[]>([]);
-  const [selectedTags, setSelectedTags] = useState<string[]>([]);
-
-  const toggleGrade = (id: string) => {
-    setSelectedGrades(prev => prev.includes(id) ? prev.filter(g => g !== id) : [...prev, id]);
-  };
-
-  const toggleTag = (id: string) => {
-    setSelectedTags(prev => prev.includes(id) ? prev.filter(t => t !== id) : [...prev, id]);
-  };
+  // filters live in the URL, so going back to the feed finds the same filtered list and scroll position
+  const searchParams = useSearchParams();
+  const selectedGrades = searchParams.getAll('grade');
+  const selectedTags = searchParams.getAll('tag');
 
   return (
     <Grid container spacing={{ xs: 1 , md: 2}}>
@@ -49,8 +63,8 @@ export default function Home() {
         <Popular
           selectedGrades={selectedGrades}
           selectedTags={selectedTags}
-          onToggleGrade={toggleGrade}
-          onToggleTag={toggleTag}
+          onToggleGrade={(id) => toggleFilter('grade', id)}
+          onToggleTag={(id) => toggleFilter('tag', id)}
         />
       </Grid>
     </Grid>
