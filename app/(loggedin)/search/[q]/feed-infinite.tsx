@@ -2,8 +2,11 @@
 
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { Box, Skeleton } from '@mui/material';
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import Post from '../../../../components/post/post';
+import { fetchPosts, postKeys } from '../../../../queries/post';
+import { useViewer } from '../../../../queries/profile';
+import { IPost } from '../../../../types/types';
 import { getDataNoToken, getDataWithParamsNoToken } from '../../../../services/unauthenticatedApiCalls';
 import { ActivityLoading, ActivityLoadingMultiSize } from '../../../../components/activityLoading';
 
@@ -15,6 +18,9 @@ export default function SearchFeed({
   const [userIds, setUserIds] = useState<string[]>([]);
   const [batchProfiles, setBatchProfiles] = useState([]);
   const observer = useRef<IntersectionObserver | null>(null);
+  const queryClient = useQueryClient();
+  const { viewerId, isReady } = useViewer();
+  const viewerParam = viewerId ? `&user_id=${viewerId}` : '';
 
   const {
     data: feedPosts,
@@ -29,8 +35,9 @@ export default function SearchFeed({
     status,
     ...result
   } = useInfiniteQuery({
-    queryKey: ['searchFeed', searchParam],
-    queryFn: ({ pageParam }) => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/search/?page=${pageParam}&page_size=8&search=${encodeURIComponent(searchParam)}`),
+    queryKey: postKeys.search(searchParam, viewerId),
+    queryFn: ({ pageParam }) => fetchPosts<IPost>(queryClient, () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/search/?page=${pageParam}&page_size=8&search=${encodeURIComponent(searchParam)}${viewerParam}`)),
+    enabled: isReady,
     initialPageParam: 1,
     // page_size is 8, so a shorter page is the last one
     getNextPageParam: (lastPage, allPages) => (lastPage?.length === 8 ? allPages.length + 1 : undefined)

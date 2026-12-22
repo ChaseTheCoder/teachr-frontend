@@ -33,6 +33,11 @@ export interface IProfileBatch {
   profile_pic_url: string | null;
 }
 
+// the feed and group endpoints embed the author, where the other post endpoints return the author's id
+export interface IFeedPost extends Omit<IPost, 'user'> {
+  user: IProfileBatch;
+}
+
 export interface IComment {
   id: string;
   user: IProfileBatch;

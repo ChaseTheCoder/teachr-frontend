@@ -1,63 +1,20 @@
 'use client'
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Box, IconButton, Typography } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
-import { useUserContext } from '../../context/UserContext';
-import { postOrPatchData } from '../../services/authenticatedApiCalls';
-import { useProfile } from '../../queries/profile';
+import { useVote, VoteTarget } from '../../queries/votes';
 
-interface VoteButtonsProps {
-  upvotes: number;
-  downvotes: number;
-  has_upvoted: boolean | null;
-  has_downvoted: boolean | null;
-  postId: string;
-  type: string;
-}
+type VoteButtonsProps = VoteTarget & {
+  disabled?: boolean;
+};
 
-const VoteButtons: React.FC<VoteButtonsProps> = ({ type, upvotes, downvotes, has_upvoted, has_downvoted, postId }) => {
-  const { user, isLoadingUser } = useUserContext();
-  const [upvotesCount, setUpvotesCount] = useState(upvotes);
-  const [downvotesCount, setDownvotesCount] = useState(downvotes);
-  const [hasUpvoted, setHasUpvoted] = useState(has_upvoted);
-  const [hasDownvoted, setHasDownvoted] = useState(has_downvoted);
-
-  const { data: profileData } = useProfile();
-
-  // derived from the profile query, so it's correct on the first render instead of one effect later
-  const disabled = !profileData;
-
-  const handleVote = async (voteType: string) => {
-    if(!profileData) return;
-    if(voteType === 'upvote') {
-      if(hasUpvoted) {
-        setUpvotesCount(upvotesCount - 1);
-        setHasUpvoted(false);
-      } else {
-        setUpvotesCount(upvotesCount + 1);
-        setHasUpvoted(true);
-        if(hasDownvoted) {
-          setDownvotesCount(downvotesCount - 1);
-          setHasDownvoted(false);
-        }
-      }
-    } else {
-      if(hasDownvoted) {
-        setDownvotesCount(downvotesCount - 1);
-        setHasDownvoted(false);
-      } else {
-        setDownvotesCount(downvotesCount + 1);
-        setHasDownvoted(true);
-        if(hasUpvoted) {
-          setUpvotesCount(upvotesCount - 1);
-          setHasUpvoted(false);
-        }
-      }
-    }
-    await postOrPatchData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/${type}/${postId}/vote/`, 'PATCH', { action: voteType, user: profileData.id });
-  }
+// Holds no counts of its own: a vote updates the shared cache, and the new numbers arrive through `item`,
+// here and everywhere else the same post or comment is shown.
+const VoteButtons: React.FC<VoteButtonsProps> = ({ type, item, postId, disabled = false }) => {
+  const { canVote, vote } = useVote({ type, item, postId });
+  const isDisabled = disabled || !canVote;
 
   return (
     <Box
@@ -71,23 +28,22 @@ const VoteButtons: React.FC<VoteButtonsProps> = ({ type, upvotes, downvotes, has
       <IconButton
         size='small'
         sx={{ padding: '2px' }}
-        disabled={disabled}
-        onClick={() => handleVote('upvote')}
+        disabled={isDisabled}
+        onClick={() => vote('up')}
       >
-        <ArrowUpwardIcon color={hasUpvoted ? 'success' : 'inherit'} fontSize='small' />
+        <ArrowUpwardIcon color={item.has_upvoted ? 'success' : 'inherit'} fontSize='small' />
       </IconButton>
-      <Typography sx={{ fontSize: { xs: 10, sm: 12 } }} color='textSecondary' >{upvotesCount - downvotesCount}</Typography>
+      <Typography sx={{ fontSize: { xs: 10, sm: 12 } }} color='textSecondary' >{item.upvotes - item.downvotes}</Typography>
       <IconButton
         size='small'
         sx={{ padding: '2px' }}
-        disabled={disabled}
-        onClick={() => handleVote('downvote')}
+        disabled={isDisabled}
+        onClick={() => vote('down')}
       >
-        <ArrowDownwardIcon color={hasDownvoted ? 'warning' : 'inherit'} fontSize='small' />
+        <ArrowDownwardIcon color={item.has_downvoted ? 'warning' : 'inherit'} fontSize='small' />
       </IconButton>
     </Box>
   );
 };
 
 export default VoteButtons;
-

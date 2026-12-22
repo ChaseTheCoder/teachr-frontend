@@ -60,7 +60,10 @@ export default function SideNav() {
       <Box
         component='nav'
         aria-label='Main'
-        sx={{ paddingTop: .5, paddingLeft: .5, paddingRight: 2, height: '100vh', position: 'sticky', top: 0 }}
+        sx={{ paddingTop: .5, paddingLeft: .5, paddingRight: 2, 
+          // sits below the sticky header (64px: the Toolbar's height at md+, the only sizes this nav shows at)
+          height: 'calc(100vh - 64px)', position: 'sticky', top: 64,
+        }}
       >
         <Button
           component={Link}

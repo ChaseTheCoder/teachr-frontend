@@ -1,8 +1,7 @@
 import { Box, Skeleton, Typography } from '@mui/material';
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { getDataNoToken } from '../../../../services/unauthenticatedApiCalls';
-import { IComment } from '../../../../types/types';
+import { commentsQueryOptions, usePendingComments } from '../../../../queries/comments';
 import CommentItem from './commentItem';
 
 const CommentsSkeleton: React.FC = () => (
@@ -24,25 +23,26 @@ type Props = {
 }
 
 export default function Comments({ postId, currentUserId }: Props) {
-  // derived during render: PostView only mounts this once the user/profile have loaded, so it's final on the first render
-  const profileParam = currentUserId ? `/?user_id=${currentUserId}` : '/';
-
-  const { data: comments, isLoading: isLoadingComments } = useQuery<IComment[]>({
-    queryKey: ['comments', postId, profileParam],
-    queryFn: () => getDataNoToken(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/post/${postId}/comments${profileParam}`),
-    staleTime: 1000 * 60 * 60,
-  })
+  // PostView only mounts this once the user/profile have loaded, so currentUserId is final on the first render
+  const { data: comments, isLoading: isLoadingComments } = useQuery(commentsQueryOptions(postId, currentUserId));
+  const pendingComments = usePendingComments(postId);
+  const hasComments = pendingComments.length > 0 || (comments && comments.length > 0);
 
   return (
     <>
-      {isLoadingComments ? <CommentsSkeleton /> : (comments && comments.length > 0) ? comments.map((comment) => (
+      {isLoadingComments && <CommentsSkeleton />}
+      {comments?.map((comment) => (
         <CommentItem
           key={comment.id}
           comment={comment}
           postId={postId}
           isOwner={!!currentUserId && currentUserId === comment.user?.id}
         />
-      )) :
+      ))}
+      {pendingComments.map((comment) => (
+        <CommentItem key={comment.id} comment={comment} postId={postId} isOwner isPending />
+      ))}
+      {!isLoadingComments && !hasComments &&
         <Box sx={{ display: 'flex', flexDirection: 'column', padding: [2,1] }}>
           <Typography
             variant='h2'

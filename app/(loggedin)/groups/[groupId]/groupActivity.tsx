@@ -1,9 +1,11 @@
 'use client'
 
 import { getData } from "../../../../services/authenticatedApiCalls";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Box, Typography } from "@mui/material";
 import Post from "../../../../components/post/post";
+import { fetchPosts, postKeys } from "../../../../queries/post";
+import { IFeedPost } from "../../../../types/types";
 
 interface GroupActivityProps {
   isPublic: boolean;
@@ -13,9 +15,10 @@ interface GroupActivityProps {
   profileId: string;
 }
 const GroupActivity: React.FC<GroupActivityProps> = ({isPublic, isMember, isAdmin, groupId, profileId}) => {
+  const queryClient = useQueryClient();
   const { data: groupPosts, isLoading: isLoadingGroupPosts, isError: isErrorGroupPosts } = useQuery({
-    queryKey: ['group', 'posts', groupId],
-    queryFn: () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/group/${groupId}/?user_id=${profileId}`),
+    queryKey: postKeys.byGroup(groupId),
+    queryFn: () => fetchPosts<IFeedPost>(queryClient, () => getData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/posts/group/${groupId}/?user_id=${profileId}`)),
     staleTime: 1000 * 60 * 60,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,

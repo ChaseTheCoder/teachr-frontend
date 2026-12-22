@@ -1,7 +1,7 @@
 import { Box, Typography, Popper, IconButton, Fade, List, ListItemButton, Paper, PopperPlacementType, CircularProgress } from '@mui/material';
 import { DeleteOutlined, MoreVert } from '@mui/icons-material';
 import React, { useState, useMemo } from 'react';
-import { IPost, IProfileBatch } from '../../types/types';
+import { IFeedPost, IPost, IProfileBatch } from '../../types/types';
 import Link from 'next/link';
 import { timeAgo } from '../../utils/time';
 import TeacherAvatar from './avatar';
@@ -12,9 +12,10 @@ import Tags from '../tag';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { deleteData } from '../../services/authenticatedApiCalls';
+import { setPostPreview } from '../../queries/post';
 
 type Props = {
-  post: IPost
+  post: IPost | IFeedPost
   profile: IProfileBatch
   adminId?: string | null;
 }
@@ -78,6 +79,7 @@ function Post({ post, profile, adminId }: Props) {
         }
         // Prevent navigation if clicking on existing links
         if (!(e.target as HTMLElement).closest('a')) {
+          setPostPreview(queryClient, post, profile);
           router.push(`/post/${post.id}`);
         }
       }}
@@ -187,6 +189,8 @@ function Post({ post, profile, adminId }: Props) {
         key={post.id}
         href={`/post/${post.id}`}
         passHref
+        // the title/body link navigates on its own, bypassing the card's router.push, so it hands over the preview too
+        onClick={() => setPostPreview(queryClient, post, profile)}
       >
         <Box
           sx={{
@@ -207,14 +211,7 @@ function Post({ post, profile, adminId }: Props) {
       </Link>
       <Tags group={post.group} tags={post.tags} grades={post.grades} />
       <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 3 }}>
-        <VoteButtons
-          upvotes={post.upvotes}
-          downvotes={post.downvotes}
-          has_upvoted={post.has_upvoted}
-          has_downvoted={post.has_downvoted}
-          postId={post.id}
-          type='post'
-        />
+        <VoteButtons type='post' item={post} postId={post.id} />
         <CommentCount comments={post.comments} />
       </Box>
     </Box>

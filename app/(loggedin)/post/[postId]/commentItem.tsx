@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { Box, IconButton, Menu, MenuItem, Typography } from '@mui/material';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { DeleteOutlined, MoreVert } from '@mui/icons-material';
 import Link from 'next/link';
-import { deleteData } from '../../../../services/authenticatedApiCalls';
+import { useDeleteComment } from '../../../../queries/comments';
 import { timeAgo } from '../../../../utils/time';
 import TeacherAvatar from '../../../../components/post/avatar';
 import VoteButtons from '../../../../components/post/voteButtons';
@@ -11,25 +10,15 @@ import { IComment } from '../../../../types/types';
 import RichText from '../../../../components/richText';
 
 type MenuProps = {
-  commentId: string
+  comment: IComment
   postId: string
 }
 
 // Owns its own open state and delete mutation, so opening one comment's menu re-renders only this menu
-function CommentMenu({ commentId, postId }: MenuProps) {
-  const queryClient = useQueryClient();
+function CommentMenu({ comment, postId }: MenuProps) {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
-  const mutationDelete = useMutation({
-    mutationFn: () => deleteData(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/comment/${commentId}/`),
-    onSuccess: () => {
-      setAnchorEl(null);
-      queryClient.invalidateQueries({ queryKey: ['comments', postId] });
-    },
-    onError: (error) => {
-      console.error('Error deleting comment:', error);
-    },
-  });
+  const deleteComment = useDeleteComment(postId);
 
   return (
     <>
@@ -50,12 +39,12 @@ function CommentMenu({ commentId, postId }: MenuProps) {
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
       >
         <MenuItem
-          onClick={() => mutationDelete.mutate()}
-          disabled={mutationDelete.isPending}
+          // the comment leaves the list at once, and comes back if the delete fails
+          onClick={() => deleteComment.mutate(comment)}
           sx={{ gap: 3, fontSize: 'small' }}
         >
           <DeleteOutlined fontSize='small' />
-          {mutationDelete.isPending ? 'Deleting...' : 'Delete Comment'}
+          Delete Comment
         </MenuItem>
       </Menu>
     </>
@@ -66,9 +55,11 @@ type Props = {
   comment: IComment
   postId: string
   isOwner: boolean
+  // still being sent, so it has no id on the server to vote on or delete yet
+  isPending?: boolean
 }
 
-function CommentItem({ comment, postId, isOwner }: Props) {
+function CommentItem({ comment, postId, isOwner, isPending = false }: Props) {
   return (
     <Box
       id={`comment-${comment.id}`}
@@ -114,17 +105,10 @@ function CommentItem({ comment, postId, isOwner }: Props) {
           </Box>
         </Link>
         {/* only owners get a menu, so other comments don't create a delete mutation at all */}
-        {isOwner && <CommentMenu commentId={comment.id} postId={postId} />}
+        {isOwner && !isPending && <CommentMenu comment={comment} postId={postId} />}
       </Box>
       {comment.body && <RichText html={comment.body} />}
-      <VoteButtons
-        upvotes={comment.upvotes}
-        downvotes={comment.downvotes}
-        has_upvoted={comment.has_upvoted}
-        has_downvoted={comment.has_downvoted}
-        postId={comment.id}
-        type='comment'
-      />
+      <VoteButtons type='comment' item={comment} postId={postId} disabled={isPending} />
     </Box>
   );
 }

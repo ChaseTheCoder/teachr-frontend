@@ -3,12 +3,13 @@
 import React, { useEffect, useRef, useCallback } from 'react';
 import { Box } from '@mui/material';
 import { keyframes } from '@mui/material/styles';
-import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import Post from '../../components/post/post';
 import { getDataNoToken } from '../../services/unauthenticatedApiCalls';
 import { ActivityLoading, ActivityLoadingMultiSize } from '../../components/activityLoading';
-import { useUserContext } from '../../context/UserContext';
-import { useProfile } from '../../queries/profile';
+import { fetchPosts, postKeys } from '../../queries/post';
+import { IFeedPost } from '../../types/types';
+import { useViewer } from '../../queries/profile';
 
 const shimmer = keyframes`
   from { background-position: 100% 0; }
@@ -22,13 +23,10 @@ interface InfiniteFeedProps {
 
 export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteFeedProps) {
   const observer = useRef<IntersectionObserver | null>(null);
-  const { isLoadingUser } = useUserContext();
-
-  const { data: profileData, isLoading: isLoadingProfileData } = useProfile();
-
-  // isLoading (not isFetching) so a background profile refetch doesn't pause the feed
-  const isProfileParamReady = !isLoadingUser && !isLoadingProfileData;
-  const profileParam = profileData?.id ? `&user_id=${profileData.id}` : '';
+  const preloadedImages = useRef(new Set<string>());
+  const queryClient = useQueryClient();
+  const { viewerId, isReady } = useViewer();
+  const profileParam = viewerId ? `&user_id=${viewerId}` : '';
 
   const gradeParams = selectedGrades.map(grade => `&grade_ids=${grade}`).join('');
   const tagParams = selectedTags.map(tag => `&tag_ids=${tag}`).join('');
@@ -46,13 +44,15 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
     isFetchNextPageError,
     status,
   } = useInfiniteQuery({
-    queryKey: ['postsFeed', feedUrl],
-    queryFn: ({ pageParam }) => getDataNoToken(feedUrl + `&page=${pageParam}`),
+    queryKey: postKeys.feed(feedUrl),
+    queryFn: ({ pageParam }) => fetchPosts<IFeedPost>(queryClient, () => getDataNoToken(feedUrl + `&page=${pageParam}`)),
     initialPageParam: 1,
     // an empty page means we're past the end; without this hasNextPage is always true and the sentinel keeps fetching
     getNextPageParam: (lastPage, allPages) => (lastPage?.length ? allPages.length + 1 : undefined),
     staleTime: 1000 * 60 * 5, // Add stale time to preserve cache
-    enabled: isProfileParamReady && !!feedUrl,
+    // outlives a long read on a post page; once the feed is dropped, going back reloads it from the top
+    gcTime: 1000 * 60 * 30,
+    enabled: isReady && !!feedUrl,
     structuralSharing: true, // Enable structural sharing
     placeholderData: keepPreviousData,
   });
@@ -64,9 +64,12 @@ export default function InfiniteFeed({ selectedGrades, selectedTags }: InfiniteF
     if (feedPosts?.pages) {
       feedPosts.pages.forEach(page => {
         page?.forEach(post => {
-          if (post.user.profile_pic_url) {
+          const url = post.user.profile_pic_url;
+          // pages also change on every vote, so skip the images already requested
+          if (url && !preloadedImages.current.has(url)) {
+            preloadedImages.current.add(url);
             const img = new Image();
-            img.src = post.user.profile_pic_url;
+            img.src = url;
           }
         });
       });
